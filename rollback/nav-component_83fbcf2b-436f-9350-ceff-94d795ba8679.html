@@ -1,0 +1,37 @@
+<style data-pf-polish>
+/* Polish fixes (Ken, Nov 16 2026): finer figure lead lines, italic proof words, steady button arrows, logo strips that load together. */
+.w-embed:has(>style[data-pf-polish]){display:none}
+/* Figure lead lines: hairline strokes, solid dots, no rings when lit */
+html:not(#z):not(#y):not(#x) .c2ld path{stroke-width:1!important;stroke-linecap:round;transition:stroke .3s ease,stroke-width .3s ease}
+html:not(#z):not(#y):not(#x) .c2ld path.c2rd{stroke-width:1.25!important}
+html:not(#z):not(#y):not(#x) .c2ld circle{r:2.25px;stroke:none!important;transition:fill .3s ease}
+html:not(#z):not(#y):not(#x) .c2ld circle.c2rd{stroke:none!important;fill:#047A48!important}
+/* Primary button arrows: no redraw on hover (it read as a blink), a short nudge instead */
+html:not(#z):not(#y):not(#x) .button-primary svg path{stroke-dasharray:none!important;stroke-dashoffset:0!important;transition:none!important}
+.button-primary .icon-embed-xxsmall{transition:transform .2s ease}
+.button-primary:hover .icon-embed-xxsmall{transform:translateX(3px)}
+/* "Hours, not months" style proof lines: the kept word in italic, no underline; the dropped word keeps its strike */
+html:not(#z):not(#y):not(#x) ins.c2rl{text-decoration:none!important;font-style:italic}
+/* Advisor portraits: Amar K. Mehta's photo is shot wider than the others, so it is cropped in to match (Home and About) */
+.hp-adv-i:has(img[alt="Waymo"])::before{background-size:auto 126%!important;background-position:50% 4%!important}
+img.about-team-img[src*="Mehta"]{scale:1.26;transform-origin:50% 6%}
+/* No middot separators (Anna and Ken, Nov 16): meta lines, kickers, bylines and figure tags use a thin vertical rule; lists read as words */
+html:not(#z):not(#y):not(#x) .pf-sep{display:inline-block!important;width:1px!important;height:.78em!important;margin:0 .62em!important;padding:0!important;border:0!important;background:currentColor!important;opacity:.32!important;vertical-align:-.06em!important}
+html:not(#z):not(#y):not(#x) .pf-sep>span{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+/* Logo strip labels (Ken, Nov 16): sentence case, normal tracking, no accent color; uppercase stays for section eyebrows only */
+html:not(#z):not(#y) .logo-wr{text-transform:none!important;letter-spacing:-.005em!important;font-size:15px!important;font-weight:500!important}
+html:not(#z):not(#y) .logo-wr .text-primary-accent{color:inherit!important}
+html:not(#z):not(#y) .logo-wr.light-bg{color:#3D443F!important}
+html:not(#z):not(#y) .logo-wr:not(.light-bg) .text-muted{color:rgba(255,255,255,.72)!important}
+/* Logo strips: hidden until every logo in the strip has loaded */
+.logo-list.pf-wait{opacity:0}
+.logo-list.pf-in{transition:opacity .4s ease}
+@media (prefers-reduced-motion:reduce){.logo-list.pf-in{transition:none}}
+</style>
+<script>
+(function(){function go(){document.querySelectorAll('.logo-list').forEach(function(l){var im=[].slice.call(l.querySelectorAll('img'));if(!im.length)return;im.forEach(function(i){if(i.loading==='lazy')i.loading='eager'});var p=im.filter(function(i){return!i.complete});if(!p.length)return;l.classList.add('pf-wait','pf-in');var d=0;function show(){if(d)return;d=1;l.classList.remove('pf-wait')}Promise.all(p.map(function(i){return new Promise(function(r){if(i.complete)return r();i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}).then(function(){return i.decode?i.decode().catch(function(){}):0})})).then(show);setTimeout(show,2500)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+</script>
+<script>
+/* Middot separators become a thin rule (kickers, bylines, event and role meta, figure tags). Product windows keep their own UI text. */
+(function(){var S='.hp-kicker,.pp-kick,.kk,.pp-eyebrow,.pf-kicker,.skills-byline,.c2tb,.cap,.eyebrow.event,.c2em,.cr-meta';function sep(){var s=document.createElement('span');s.className='pf-sep';var t=document.createElement('span');t.textContent=', ';s.appendChild(t);return s}function fix(){document.querySelectorAll(S).forEach(function(el){var w=document.createTreeWalker(el,4),n,a=[];while((n=w.nextNode()))if(n.nodeValue.indexOf('·')>-1)a.push(n);a.forEach(function(n){var p=n.nodeValue.split(/[\s ]*·[\s ]*/),f=document.createDocumentFragment();p.forEach(function(x,i){if(i)f.appendChild(sep());if(x)f.appendChild(document.createTextNode(x))});n.parentNode.replaceChild(f,n)})})}var q=0;function later(){if(q)return;q=1;setTimeout(function(){q=0;fix()},120)}function go(){fix();new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+</script>

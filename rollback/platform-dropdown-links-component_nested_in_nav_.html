@@ -1,0 +1,41 @@
+<style id="pf-navmenu-style">
+/* Nav menus, Nov 16: matches the Nav before/after mock (Platform Pages canvas). Applies to every dropdown link: mint icons, Integrations on one line. */
+.navbar2_dropdown-link .icon-embed-xsmall.icon-embed-xsmall{color:#9FE0AC;opacity:1}
+.navbar2_dropdown-link>.navbar2_dropdown-arrow.navbar2_dropdown-arrow{display:none}
+[data-pf-navplat] .pf-navplat-agent .navbar2_dropdown-link>div:nth-child(2)>div:first-child{font-size:1.25rem;letter-spacing:-.01em}
+[data-pf-navplat] .pf-navplat-foot .navbar2_dropdown-link{align-items:center}
+[data-pf-navplat] .pf-navplat-foot .navbar2_dropdown-link>div:nth-child(2){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;row-gap:2px}
+[data-pf-navplat] .pf-navplat-foot .navbar2_dropdown-link>div:nth-child(2)>.text-size-small{max-width:none;margin-top:0}
+/* No arrows in the menus (Ken, Nov 16 2026): the diagonal arrow after every menu title was distracting. Menu items show the icon, title and description only; hover turns the title mint. */
+html:not(#z):not(#y):not(#x) .navbar2_dropdown-link>div:nth-child(2)>div:first-child::after,html:not(#z):not(#y):not(#x) [data-pf-navplat] .pf-navplat-foot .navbar2_dropdown-link>div:nth-child(2)::after,html:not(#z):not(#y):not(#x) [data-pf-navplat] .pf-navplat-foot .navbar2_dropdown-link>div:nth-child(2)>div:first-child::after,html:not(#z):not(#y):not(#x) .navbar2_dropdown-link::after{content:none!important;display:none!important}
+html:not(#z):not(#y):not(#x) .navbar2_dropdown-link .pf-arr{display:none!important}
+/* The two exceptions (Ken, Nov 16 2026): Integrations (Platform menu footer) and All solutions (Solutions menu) lead to an overview page, so they keep a short mint diagonal arrow after the title. */
+html:not(#z):not(#y):not(#x) [data-pf-navplat] .pf-navplat-foot a.navbar2_dropdown-link[href$="/partners"]>div:nth-child(2)>div:first-child::after{content:""!important;display:inline-block!important;width:.6em;height:.6em;margin-left:.4em;vertical-align:.02em;background:#9FE0AC;-webkit-mask:var(--pf-ne) center/contain no-repeat;mask:var(--pf-ne) center/contain no-repeat}
+html:not(#z):not(#y):not(#x) a.navbar2_dropdown-link.is-sol-all .pf-arr{display:inline-block!important;color:#9FE0AC!important;margin-left:.4em}
+html:not(#z):not(#y):not(#x) a.navbar2_dropdown-link.is-sol-all .pf-arr::before{background-color:#9FE0AC!important}
+/* Icons never shrink (Ken, Nov 16 2026): in every menu the icon keeps its full size and only the text beside it wraps. */
+html:not(#z):not(#y):not(#x) .navbar2_dropdown-link>.icon-embed-xsmall{flex:0 0 auto!important;min-width:1.5rem}
+/* Menu text wraps (Irene, Ken, Nov 16 2026): the nav set every link inside the menu to stay on one line, so at narrow desktop widths (1024px) long titles ran into the next column (Invention Disclosures into Office Actions) or past the panel edge (Infringement, Consumer products and manufacturing). Titles and descriptions inside the dropdowns now wrap inside their own column; the top-level nav labels still stay on one line. From 992 to 1279px the Platform columns sit a little closer so more of each title fits on its first line. */
+html:not(#z):not(#y):not(#x) .navbar2_dropdown-link,html:not(#z):not(#y):not(#x) .navbar2_dropdown-link *{white-space:normal!important}
+@media (min-width:992px){
+html:not(#z):not(#y):not(#x) .navbar2_dropdown-link{min-width:0}
+html:not(#z):not(#y):not(#x) .navbar2_dropdown-link>div:nth-child(2){flex:1 1 0%;min-width:0;overflow-wrap:break-word}
+html:not(#z):not(#y):not(#x) .sol-dd-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html:not(#z):not(#y):not(#x) .sol-dd-col{min-width:0}
+}
+@media (min-width:992px) and (max-width:1279px){
+html:not(#z):not(#y):not(#x) .pf-navplat{column-gap:1.25rem!important}
+html:not(#z):not(#y):not(#x) .pf-navplat-agent{padding-right:1.25rem!important}
+}
+/* Phone menu (Irene and Ken, Nov 16 2026). 1) Integrations reads like every other item, with the icon at the top like the rest. 2) Descriptions use the full width of the menu, so none wrap early while others run long. 3) Resources and Company lists line up with Platform: full width, not a centred 20rem box that pushed their items in. Link padding is left to the Refresh layer phone rule (12px padding with a matching -12px margin, so the hover box bleeds while the icon stays on the text edge); overriding only the padding slid every icon 12px off the edge. The language picker and the Solutions panel keep their own layout. */
+@media (max-width:991px){
+html:not(#z):not(#y):not(#x) .navbar2_dropdown-link .text-size-small{max-width:none!important}
+html:not(#z):not(#y):not(#x) .navbar2_dropdown-link>div:nth-child(2){flex:1 1 0%;min-width:0}
+html:not(#z):not(#y):not(#x) [data-pf-navplat] .pf-navplat-foot .navbar2_dropdown-link{align-items:flex-start!important}
+html:not(#z):not(#y):not(#x) [data-pf-navplat] .pf-navplat-foot .navbar2_dropdown-link>div:nth-child(2){display:block!important}
+}
+@media (max-width:767px){
+html:not(#z):not(#y):not(#x) .navbar2_dropdown-links:not(.locale),html:not(#z):not(#y):not(#x) .navbar2_dropdown-links-platform:not(.is-sol-panel){min-width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding:.25rem!important}
+html:not(#z):not(#y):not(#x) .pf-navplat-label{margin-left:0!important;margin-right:0!important}
+}
+</style>

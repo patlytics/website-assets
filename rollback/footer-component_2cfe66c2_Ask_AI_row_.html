@@ -1,0 +1,23 @@
+<!-- Ask AI row (the footer row just above this embed). Edit here only.
+     1. A filter that shows the Perplexity and Grok icons as white marks: their published icons are white on a black tile.
+     2. Hover for the icons.
+     3. A script that hides the row on the demo page, the ad landing pages and the meeting-booking pages, in every language.
+        Everywhere else it puts this page's live address into each link, with a plain summary prompt in the page's language.
+        Nothing else is added to the prompt. Without the script the links ask about the home page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ask-ai-knockout" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/></filter></svg>
+<style>
+.footer-ask-ai-icon.is-tile{filter:url(#ask-ai-knockout)}
+.footer-ask-ai-icon{transition:opacity .2s ease}
+.footer-ask-ai-link:hover .footer-ask-ai-icon{opacity:.7}
+.footer-ask-ai-link:focus-visible{outline:2px solid #9FE0AC;outline-offset:-6px;border-radius:4px}
+</style>
+<script id="ask-ai-links">
+(function(){var r=document.querySelector('[data-ask-ai="row"]');if(!r)return;
+var p=location.pathname.replace(/^\/(jp|kr|tw)(?=\/|$)/,"");
+if(/^\/(demo|bookademo|aob-meeting|outbound-meeting)\/?$|^\/(lp|book-a-meeting)(\/|$)/.test(p)){r.style.display="none";return}
+var c=document.querySelector('link[rel="canonical"]'),u=(c&&c.href)||"https://www.patlytics.ai"+location.pathname,
+g=(document.documentElement.lang||"en").slice(0,2),
+T={ja:"次のページの要点を要約し、分析してください: ",ko:"다음 페이지의 핵심 내용을 요약하고 분석해 주세요: ",zh:"請摘要並分析這個頁面的重點："},
+q=encodeURIComponent((T[g]||"Summarize and analyze the key insights from ")+u);
+[].forEach.call(r.querySelectorAll("a[data-ask-ai-link]"),function(a){a.href=a.getAttribute("href").replace(/([?&]q=).*$/,"$1"+q)})})();
+</script>

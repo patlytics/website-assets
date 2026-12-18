@@ -1,0 +1,443 @@
+<style>
+
+/* Ensure all elements inherit the color from its parent */
+body * {
+    color: inherit;
+}
+
+a,
+.w-input,
+.w-select,
+.w-tab-link,
+.w-nav-link,
+.w-slider-arrow-left,
+.w-slider-arrow-right,
+.w-dropdown-btn,
+.w-dropdown-toggle,
+.w-dropdown-link {
+  color: inherit;
+  text-decoration: inherit;
+  font-size: inherit;
+}
+
+/* Focus state style for keyboard navigation for the focusable elements */
+*[tabindex]:focus-visible,
+  input[type="file"]:focus-visible {
+   outline: 0.125rem solid #01BBF3;
+   outline-offset: 0.125rem;
+}
+
+/* Get rid of top margin on first element in any rich text element */
+.w-richtext > :not(div):first-child, .w-richtext > div:first-child > :first-child {
+  margin-top: 0 !important;
+}
+
+/* Get rid of bottom margin on last element in any rich text element */
+.w-richtext>:last-child, .w-richtext ol li:last-child, .w-richtext ul li:last-child {
+	margin-bottom: 0 !important;
+}
+
+/* Prevent all click and hover interaction with an element */
+.pointer-events-off {
+	pointer-events: none;
+}
+
+/* Enables all click and hover interaction with an element */
+.pointer-events-on {
+  pointer-events: auto;
+}
+
+/* Apply "..." after 3 lines of text */
+.text-3lines {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+/* Apply "..." after 2 lines of text */
+.text-2lines {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+/* These classes are never overwritten */
+.hide {
+  display: none !important;
+}
+
+@media screen and (max-width: 991px) {
+    .hide, .hide-tablet {
+        display: none !important;
+    }
+}
+  @media screen and (max-width: 767px) {
+    .hide-mobile-landscape{
+      display: none !important;
+    }
+}
+  @media screen and (max-width: 479px) {
+    .hide-mobile{
+      display: none !important;
+    }
+}
+
+/* Removes native scrollbar */
+.no-scrollbar {
+    -ms-overflow-style: none;
+    overflow: -moz-scrollbars-none; 
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Button primary - initial SVG setup */ 
+.button-primary svg path {
+    stroke-dasharray: 15; /* Adjust to match the length of the path */
+    stroke-dashoffset: 0; /* Start fully visible */
+    transition: stroke-dashoffset .5s ease;
+}
+
+/* Apply the animation on hover */
+.button-primary:hover svg path {
+    stroke-dashoffset: -30;
+}
+
+/* Card hover */
+.card-wr .image-item {
+  filter: grayscale(100%);
+  transition: filter 0.3s ease;
+}
+
+.card-wr:hover .image-item {
+  filter: grayscale(0%);
+}
+
+/* Navbar */
+.pre-navbar {
+  height: 2.5rem;
+  overflow: hidden;
+  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pre-navbar.is-hidden {
+  height: 0;
+}
+
+/* Selection */
+::selection {
+  background: #57dc30;
+  color: #0e1c15;
+}
+
+@media screen and (min-width: 992px) and (max-width: 1236px) {
+  .navbar-dd-toggle,
+  .navbar-link {
+    font-size: 0.75rem;
+  }
+
+  .navbar_menu.is-page-height-tablet.v2 {
+    gap: 0.25rem;
+  }
+}
+</style>
+
+<style>
+/* Published site: remove the section background */
+html:not(.wf-design-mode) .animated-bg-section {
+  background-color: transparent !important;
+}
+
+/* Webflow Designer: keep a dark background so light text is readable */
+html.wf-design-mode .animated-bg-section {
+  background-color: #13251A !important;
+}
+</style>
+
+<style>
+/* Refresh layer (Nov 2026). The system: white and dark green, Newsreader and Inter only,
+   sharp 4px surfaces, pill controls, no outlines or frames, frosted glass on dark green.
+   Delete this block and the script below it to roll the layer back. */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Frosted navigation once the page scrolls */
+.nav-2-background.is-scrolled {
+  background-color: rgba(14, 28, 21, 0.72) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Frosted glass cards on dark green sections: no outline, light comes from the top edge */
+:is(.animated-bg-section, .background-primary-dark, .background-secondary-dark, .background-tertiary-dark, .green-section) .grid-item.with-light-bg {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 48px -28px rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+
+:is(.animated-bg-section, .background-primary-dark, .background-secondary-dark, .background-tertiary-dark, .green-section) .grid-item.with-light-bg .grid-item-inner {
+  background: transparent;
+}
+
+:is(.animated-bg-section, .background-primary-dark, .background-secondary-dark, .background-tertiary-dark, .green-section) .grid-item.with-light-bg :is(p, li, [class*="paragraph"], [class*="text-secondary"], [class*="text-tertiary"]) {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+:is(.animated-bg-section, .background-primary-dark, .background-secondary-dark, .background-tertiary-dark, .green-section) .grid-item.with-light-bg :is(h2, h3, h4, [class*="heading"]) {
+  color: #fff;
+}
+
+/* Neutral gray in place of leftover cream in inline-styled product mockups */
+[style*="#e0dacb" i] {
+  border-color: #E1E4E1 !important;
+}
+
+[style*="background-color:#e0dacb" i] {
+  background-color: #E1E4E1 !important;
+}
+
+[style*="background-color:#f3f0e8" i],
+[style*="background:#f3f0e8" i] {
+  background-color: #EEF0EE !important;
+}
+
+[style*="background-color:#fbfaf5" i],
+[style*="background:#fbfaf5" i] {
+  background-color: #F5F6F5 !important;
+}
+
+/* Module tabs: one straight rule marks the active tab, no pill */
+.tab-link.w--current {
+  border-left: 1px solid #0e1c15;
+  box-shadow: inset 1px 0 0 #0e1c15;
+  background-color: transparent;
+  border-radius: 0;
+  color: #0e1c15;
+}
+
+/* Two fonts only: Inter replaces the mono face hardcoded in page embeds */
+.tools-pill,
+.skills-solution,
+[class^="ac-"], [class*=" ac-"], [class^="ac-"] *, [class*=" ac-"] *,
+[class^="cc-"], [class*=" cc-"], [class^="cc-"] *, [class*=" cc-"] * {
+  font-family: Inter, sans-serif !important;
+}
+
+/* Sharp 4px corners wherever a class or embed still carries an in-between radius */
+.tabs-container, .product-image-wrapper, .highlight-casse, .video-wr, .case_study,
+.section_cs-template-left, .patlytics-default-form,
+.patlytics-default-form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+.patlytics-default-form select, .patlytics-default-form textarea,
+.ac-wrap, .ac-inner, .ac-panel, .ac-file, .ac-badge, .cc-wrap, .cc-inner, .cc-composer,
+.navbar2_dropdown-links, .navbar2_dropdown-links-platform,
+.cell-2, .cell-3, .cell-9, .cell-9-copy, .cell-9-copy-copy, .cell-12, .cell-13,
+.div-block-5, .div-block-6, .div-block-11, .div-block-30,
+.rich-text-block, .rich-text-block-copy, .image-8, .image-12, .image-13,
+.logo-template-big-image, .team-img__wrapper, .home-about_image-wrapper-2, .arrow_wrapper,
+.rich-text-blog figure, .in-this-session-list figure {
+  border-radius: 4px !important;
+}
+
+/* Pills for controls */
+.ac-pill, .ac-run-btn, .pdf-submit,
+.patlytics-default-form [type="submit"], .patlytics-default-form button {
+  border-radius: 999px !important;
+}
+
+/* No thin outlines on boxes: structure comes from space, fill, and single hairlines */
+.white-card, .grid-item.with-light-bg, .grid-item-inner, .horizontal-item, .horizontal-item-icon,
+.highlight-casse, .form-wrap, .skills-tab-pane, .skills-tab-link, .purpuse-wr,
+.video-wr.is-border, .video-embed, .circular-icon-wr, .skills-solution, .tools-pill, .badge-agent,
+.event-participant-card, .event-participant-img, .session-card-wr, .speaking-card-wr,
+.flip-card-front, .flip-card-back, .callout-white-wr, .callout-img-wr, .callout-wr.with-border,
+.callout-wr.booth, .proof-hero-wrap, .proof-bg-video-wr, .security-lf, .time-tag,
+.navbar-dd-list, .navbar2_dropdown-links-platform.v2-dropdown, .in-this-session-list li,
+.blog34_image-wrapper, .background-gradient-wr.is-video, .ac-file, .ac-panel, .cc-composer,
+.image, .cell-3, .cell-9, .cell-12, .cell-13, .div-block-5, .rich-text-block,
+.rich-text-block-copy, .section_cs-template-left, .flex-block-9, .consent_banner {
+  border-color: transparent !important;
+}
+
+.video-wr.with-border {
+  border-width: 0 !important;
+}
+
+/* No rings around circular portraits */
+.quote-author-img, .event-participant-img, .author-img, .about-team-img-wr {
+  outline: none !important;
+}
+
+/* Icons stand on their own: no tile behind them, one hairline above the item */
+.icon-wr-with-bg {
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  padding: 0 !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  background-color: transparent !important;
+}
+
+.icon-wr-with-bg img {
+  width: 1.75rem !important;
+  height: 1.75rem !important;
+}
+
+.grid-item:has(> .icon-wr-with-bg) {
+  padding-top: 1.5rem;
+  border-top: 1px solid #E1E4E1;
+}
+
+:is(.animated-bg-section, .background-primary-dark, .background-secondary-dark, .background-tertiary-dark, .green-section) .grid-item:has(> .icon-wr-with-bg) {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+:is(.animated-bg-section, .background-primary-dark, .background-secondary-dark, .background-tertiary-dark, .green-section) .icon-wr-with-bg img {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+/* No boxed frame around forms: fields sit directly on their surface */
+.form-embed, .patlytics-default-form {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.patlytics-default-form {
+  padding: 0 !important;
+}
+
+/* Demo page split: proof on the dark side, the form on a white panel */
+.demo-split .form-wr {
+  max-width: none;
+  margin: 0;
+  padding: 2.75rem;
+  background-color: #ffffff;
+  border-radius: 4px;
+}
+
+.demo-split .patlytics-default-form label {
+  color: #0e1c15 !important;
+}
+
+.demo-split .patlytics-default-form input:not([type="submit"]),
+.demo-split .patlytics-default-form select,
+.demo-split .patlytics-default-form textarea {
+  background-color: #F5F6F5 !important;
+  border-color: transparent !important;
+  color: #0e1c15 !important;
+}
+
+.demo-split .pdf-submit {
+  background-color: #13251A !important;
+  color: #ffffff !important;
+}
+
+@media screen and (max-width: 991px) {
+  /* Small screens: headline, then the form, then the proof */
+  .demo-split {
+    row-gap: 1.75rem;
+  }
+
+  .demo-copy {
+    display: contents;
+  }
+
+  .demo-split .form-wr {
+    order: 1;
+  }
+
+  .demo-evidence {
+    order: 2;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .demo-split .form-wr {
+    padding: 1.5rem;
+  }
+}
+
+/* Feature rows whose illustration is retired: the copy runs in columns under the section title */
+.flex-container:has(.image-wrapper > img:is([src*="68be6b90e365"], [src*="68ba9c6e0139"], [src*="68ba9df249f5"], [src*="68be70053e6e"], [src*="68be72d678c7"], [src*="68ba991885ee"], [src*="68ba99d6cf3a"], [src*="68ba90b5202f"], [src*="68ba9356b5d2"])) {
+  & > .flex-column.order-first {
+    display: none;
+  }
+
+  & > .flex-column {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  & .w-richtext {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: auto 1fr;
+    grid-auto-columns: 1fr;
+    column-gap: 3rem;
+    row-gap: 0.75rem;
+    text-align: left;
+  }
+
+  & .w-richtext::before,
+  & .w-richtext::after {
+    display: none;
+  }
+
+  & .w-richtext > h3 {
+    margin: 0 !important;
+    padding-top: 1.5rem;
+    border-top: 1px solid #E1E4E1;
+  }
+
+  & .w-richtext > p {
+    margin: 0 !important;
+  }
+
+  @media screen and (max-width: 767px) {
+    & .w-richtext {
+      grid-auto-flow: row;
+      grid-template-rows: none;
+      grid-template-columns: 1fr;
+    }
+
+    & .w-richtext > p {
+      margin-bottom: 1.5rem !important;
+    }
+  }
+}
+</style>
+
+<script>
+/* Refresh layer: carries the same rules into the product mock components, which render in shadow DOM.
+   The lasting fix is in the component source; remove this once the components are updated. */
+(function () {
+  var css = '[style*="Besley"]{font-family:Newsreader,Georgia,serif!important}[style*="Mono"],[class*="font-mono"]{font-family:Inter,sans-serif!important}[class*="rounded-"]:not([class*="rounded-full"]),[style*="border-radius"]:not([style*="999"]):not([style*="50%"]),.pac-card,.pac-bubble,.pac-input{border-radius:4px!important}[style*="solid #e0dacb" i]{border-color:transparent!important;background-color:#F5F6F5!important}[class*="bg-[#e8e2d8]" i],[style*="#e8e2d8" i]{background-color:#E1E4E1!important}[class*="bg-[#f5f0e8]" i],.pac-bubble{background-color:#ECEEEC!important}[class*="text-[#6b5e4b]" i]{color:#3D4A41!important}[class*="border-[#e8e2d8]" i]{border-color:transparent!important}.pac-header{border-bottom-color:#E1E4E1!important}.pac-input{border-color:#E1E4E1!important}*:not([class*="marquee"]):not([class*="track"]){animation-iteration-count:1!important}';
+  function patch() {
+    var n = document.querySelectorAll('code-island');
+    for (var i = 0; i < n.length; i++) {
+      var r = n[i].shadowRoot;
+      if (r && !r.querySelector('style[data-rl]')) {
+        var s = document.createElement('style');
+        s.setAttribute('data-rl', '1');
+        s.textContent = css;
+        r.appendChild(s);
+      }
+    }
+  }
+  patch();
+  document.addEventListener('DOMContentLoaded', patch);
+  window.addEventListener('load', patch);
+  var t = 0, iv = setInterval(function () { patch(); if (++t > 60) clearInterval(iv); }, 250);
+})();
+</script>

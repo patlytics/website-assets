@@ -1,0 +1,41 @@
+<style id="ev-shared-layout-2">
+/* Event pages, second layout pass (Nov 16): the session card takes its own full-width row and reads across; the points list is one column with the number beside the title; date and time read as label and value on one line, so the register button stays in view. */
+@media (min-width:768px){
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2):has(>.container-wr .flip-card)>.container-wr:has(.speaking-card-wr){grid-column:1 / -1 !important;grid-row:2 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2):has(>.container-wr .speaking-card-wr)>.container-wr:has(.flip-card){grid-row:1 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card-wr{display:grid !important;grid-template-columns:11rem minmax(0,1fr) !important;align-items:stretch !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card-date{width:auto !important;padding:1.5rem 1rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card{display:grid !important;grid-template-columns:minmax(0,7fr) minmax(0,5fr) !important;column-gap:3rem !important;row-gap:.375rem !important;align-content:center !important;padding:1.75rem 2.25rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card>.eyebrow{grid-column:1 / -1 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card>h2{grid-column:1 !important;grid-row:2 / span 4 !important;font-size:1.75rem !important;line-height:1.2 !important;margin:0 !important;max-width:none !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card>p{grid-column:2 !important;margin:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-status-wrap>.event-info-wr .event-info-item{display:grid !important;grid-template-columns:5.25rem minmax(0,1fr) !important;column-gap:.75rem !important;align-items:baseline !important;padding:.1875rem 0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-status-wrap>.event-info-wr .event-info-item>*{margin:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-status-wrap>.event-info-wr .paragraph-rg{font-size:1.1875rem !important}
+}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .flip-cards-wr{grid-template-columns:minmax(0,1fr) !important;gap:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .flip-card{padding:.875rem 0 1rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .flip-card .flip-card-back{display:grid !important;grid-template-columns:2.5rem minmax(0,1fr) !important;column-gap:.5rem !important;row-gap:.25rem !important;align-items:baseline !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .flip-card .flip-card-back::before{grid-column:1 !important;grid-row:1 !important;margin:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .flip-card .flip-card-back>*{grid-column:2 !important;margin:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .flip-card .flip-card-back p{max-width:34rem}
+@media (max-width:767px){
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card-wr{display:block !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card-date{display:flex !important;flex-direction:row !important;flex-wrap:wrap !important;align-items:baseline !important;justify-content:flex-start !important;gap:.25rem .75rem !important;width:auto !important;padding:.75rem 1rem !important;text-align:left !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card-date .speaking-date{font-size:1.5rem !important;line-height:1 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card-date .speaking-divider{display:none !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card-date>*{margin:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card{padding:1rem 1rem 1.125rem !important;gap:.375rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card>h2{font-size:1.375rem !important;line-height:1.2 !important;margin:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speaking-card>p{margin:0 !important;font-size:.9375rem !important}
+}
+/* Nov 17: event pages with no intro paragraph (IPIFC, RelFest, Legal Geek and 10 more). The topics take the full row in three columns, so no empty column is left beside them. */
+@media (min-width:768px){
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2):is(:has(>.container-wr:first-child .flip-card),:has(>.container-wr:first-child .speaking-card-wr)){grid-template-columns:minmax(0,1fr) !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2):is(:has(>.container-wr:first-child .flip-card),:has(>.container-wr:first-child .speaking-card-wr))>.container-wr:has(.flip-card){grid-column:1 / -1 !important;grid-row:1 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2):is(:has(>.container-wr:first-child .flip-card),:has(>.container-wr:first-child .speaking-card-wr))>.container-wr:has(.flip-card) .flip-cards-wr{grid-template-columns:repeat(3,minmax(0,1fr)) !important;column-gap:2.5rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2):is(:has(>.container-wr:first-child .flip-card),:has(>.container-wr:first-child .speaking-card-wr))>.container-wr:has(.speaking-card-wr){grid-area:auto / 1 / auto / -1 !important}
+}
+/* Nov 17: topics that share a block with the intro keep the normal topic type, not the large intro serif (RelFest and others). */
+html:not(#z):not(#y):not(#x):not(#w) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2)>.container-wr:nth-child(1) .flip-card p{font-family:Inter,Arial,sans-serif !important;letter-spacing:normal !important;color:rgb(61,68,63) !important;font-size:1rem !important;line-height:1.55 !important}
+</style>

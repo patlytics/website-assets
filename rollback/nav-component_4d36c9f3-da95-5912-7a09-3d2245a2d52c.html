@@ -1,0 +1,19 @@
+<style id="ev-shared-styles">
+/* Event pages, shared (lives in the navigation component so every event page gets it), Nov 16.
+   1. Closing band: the older band on event pages carried about 300px of stacked padding and spacers, which also kept it over the height at which the site gives the last band its black-green closing colorway. Compact, it takes that colorway like every other page.
+   2. Speaker bios: smaller text, because the columns are narrow. */
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .section_cta>.padding-global{padding-top:0 !important;padding-bottom:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .section_cta .padding-section-large{padding-top:5rem !important;padding-bottom:4.5rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .section_cta .max-width-large{display:flex !important;flex-direction:column !important;align-items:center !important;text-align:center !important;gap:1.25rem !important;margin:0 auto !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .section_cta .max-width-large>*{position:static !important;margin:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .section_cta [class*=spacer-]{display:none !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .section_cta h2{font-size:clamp(2rem,3.4vw,3rem) !important;line-height:1.1 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .section_cta .button-group{display:flex !important;justify-content:center !important;width:100% !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .section_cta .button-group>*{margin:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-participant-card.with-bio .rich-text,html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-participant-card.with-bio .rich-text p{font-size:.8125rem !important;line-height:1.55 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-participant-card.with-bio .rich-text p{margin-bottom:.625rem !important}
+@media (max-width:767px){
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .section_cta .padding-section-large{padding-top:3.5rem !important;padding-bottom:3rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-participant-card.with-bio .rich-text,html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-participant-card.with-bio .rich-text p{font-size:.875rem !important}
+}
+</style>

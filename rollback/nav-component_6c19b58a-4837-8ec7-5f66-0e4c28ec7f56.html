@@ -1,0 +1,23 @@
+<style>
+/* Refresh layer B: arrows (Nov 15 2026, Ken). Links that go to another page carry the diagonal arrow (↗). The horizontal arrow (→) stays only in the Book a Demo button and in forward controls (pagination Next, carousels), where it means "go forward" on the same page. Arrow icons in buttons and cards are tilted here; text arrows at the end of a link are swapped by the script below. Product mock windows (.hpa, .hpu, .pf-mock) are left alone. */
+a:not([href*="/demo"]):not([href*="demo-request"]):not(.w-pagination-next):not(.w-pagination-previous) .icon-embed-xxsmall svg{transform:rotate(-45deg);transition:transform .2s ease}
+a:not([href*="/demo"]):not([href*="demo-request"]):not(.w-pagination-next):not(.w-pagination-previous):hover .icon-embed-xxsmall svg{transform:rotate(-45deg) translateX(2px)}
+a:not([href*="/demo"]):not([href*="demo-request"]):not(.w-pagination-next):not(.w-pagination-previous):hover .icon-embed-xxsmall{transform:none!important}
+.pf-arr{display:inline-block;transition:transform .2s ease}
+a:hover .pf-arr{transform:translate(2px,-2px)}
+@media (prefers-reduced-motion:reduce){.pf-arr,a .icon-embed-xxsmall svg{transition:none}}
+</style>
+<script>
+!function(){if(window.pfArrowsInit)return;window.pfArrowsInit=1;
+var SKIP='.hpa,.hpu,.pf-mock,.w-pagination-next,.w-pagination-previous,[data-pf-keep-arrow]';
+function isDemo(a){var h=a.getAttribute('href')||'';return /\/demo(\b|$|\?|#)|demo-request/.test(h)}
+function fix(root){var links=(root||document).querySelectorAll('a');for(var i=0;i<links.length;i++){var a=links[i];if(isDemo(a)||a.closest(SKIP))continue;
+var w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT,null),n,hits=[];while(n=w.nextNode()){if(/→\s*$/.test(n.nodeValue))hits.push(n)}
+hits.forEach(function(t){if(t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains('pf-arr'))return;var v=t.nodeValue,m=v.match(/^([\s\S]*?)\s*→\s*$/);if(!m)return;
+if(/→/.test(m[1]))return;var p=t.parentNode;
+if(!m[1].trim()&&p&&p!==a&&p.childNodes.length===1){t.nodeValue='↗';p.classList.add('pf-arr');return}
+var s=document.createElement('span');s.className='pf-arr';s.setAttribute('aria-hidden','true');s.textContent='↗';t.nodeValue=m[1]+(m[1]?' ':'');p.insertBefore(s,t.nextSibling)})}}
+fix();document.readyState==='loading'?document.addEventListener('DOMContentLoaded',function(){fix()}):fix();
+if(window.MutationObserver){var mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var x=ms[i].addedNodes[j];if(x.nodeType===1){var r=x.closest?x.closest('a'):null;fix(r&&r.parentNode?r.parentNode:(x.parentNode||x))}}});var go=function(){mo.observe(document.body,{childList:true,subtree:true})};document.body?go():document.addEventListener('DOMContentLoaded',go)}
+}();
+</script>

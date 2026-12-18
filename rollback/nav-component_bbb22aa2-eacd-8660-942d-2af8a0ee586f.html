@@ -1,0 +1,38 @@
+<style>
+/* Refresh layer B, legal pages (Nov 14 2026): Terms, ToS, Privacy, DPA and their locales read as one document style on the site scale. Wording and casing inside the agreements stay as drafted. Sits next to the main Refresh layer B embed. */
+.section_simple-page-copy .max-width-content-xl{max-width:760px!important}
+.section_simple-page-copy .text-rich-text{color:#3D443F}
+.section_simple-page-copy .text-rich-text :is(p,li){font-size:1rem;line-height:1.7;color:#3D443F}
+.section_simple-page-copy .text-rich-text p{margin:0 0 1rem}
+.section_simple-page-copy .text-rich-text :is(ul,ol){margin:.25rem 0 1.25rem;padding-left:1.5rem}
+.section_simple-page-copy .text-rich-text li{margin:0 0 .625rem;padding-left:.25rem}
+.section_simple-page-copy .text-rich-text li::marker{color:#5A625D}
+.section_simple-page-copy .text-rich-text strong{font-weight:600;color:#13251A}
+.section_simple-page-copy .text-rich-text a{color:#047A48;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;word-break:break-word}
+.section_simple-page-copy .text-rich-text a:hover{color:#1B9A5F}
+.section_simple-page-copy .text-rich-text .lg-meta{font-size:.8125rem;line-height:1.4;color:#5A625D;margin:0 0 2.5rem}
+.section_simple-page-copy .text-rich-text .lg-meta em{font-style:normal}
+.section_simple-page-copy .text-rich-text .lg-empty{display:none}
+.section_simple-page-copy .text-rich-text :is(h2,h3,.lg-a){font-family:Newsreader,Georgia,serif;font-size:1.875rem;line-height:1.2;font-weight:400;letter-spacing:-.025em;text-transform:none;color:#13251A;margin:3.5rem 0 1.25rem;padding-top:2rem;border-top:1px solid #E5E8E6}
+.section_simple-page-copy .text-rich-text .lg-a.lg-caps{font-size:1.5rem;letter-spacing:.01em}
+.section_simple-page-copy .text-rich-text :is(h4,.lg-b){font-family:Newsreader,Georgia,serif;font-size:1.375rem;line-height:1.28;font-weight:400;letter-spacing:-.02em;text-transform:none;color:#13251A;margin:2.25rem 0 .75rem}
+.section_simple-page-copy .text-rich-text :is(h2,h3,h4,.lg-a,.lg-b) strong{font-weight:400}
+.section_simple-page-copy .text-rich-text :is(h5,h6,.lg-c){font-family:Inter,sans-serif;font-size:1rem;line-height:1.5;font-weight:600;letter-spacing:0;text-transform:none;color:#13251A;margin:1.75rem 0 .5rem}
+.section_simple-page-copy .text-rich-text>:first-child{margin-top:0;padding-top:0;border-top:0}
+.section_simple-page-copy .text-rich-text .legal-2col{gap:2.5rem}
+.section_simple-page-copy .button-primary.green{background-color:#13251A!important;border-color:#13251A!important;color:#fff!important}
+.section_simple-page-copy .button-primary.green:hover{background-color:#047A48!important;border-color:#047A48!important}
+@media (max-width:900px){.section_simple-page-copy .text-rich-text :is(h2,h3,.lg-a){font-size:1.625rem;margin-top:2.75rem;padding-top:1.5rem}.section_simple-page-copy .text-rich-text .lg-a.lg-caps{font-size:1.3125rem}.section_simple-page-copy .text-rich-text :is(h4,.lg-b){font-size:1.25rem}}
+</style>
+<script>
+(function(){
+  /* a paragraph set entirely in bold acts as a heading: tag it so it reads and announces as one (text unchanged). Annexes and numbered sections are level 2, numbered parts inside an annexed document level 3, other bold labels level 4 */
+  function lg(){[].slice.call(document.querySelectorAll('.section_simple-page-copy .text-rich-text')).forEach(function(rt){if(rt.getAttribute('data-lg'))return;rt.setAttribute('data-lg','1');
+    var T=function(e){return e.textContent.replace(/[\s‍ ]+/g,' ').trim()},ps=[].slice.call(rt.children).filter(function(e){return e.tagName==='P'});
+    ps.forEach(function(p){if(!T(p)&&!p.querySelector('img,iframe,video,svg'))p.classList.add('lg-empty')});
+    var f=ps.filter(function(p){return T(p)})[0];if(f&&/^last updated/i.test(T(f)))f.classList.add('lg-meta');
+    var B=ps.filter(function(p){var t=T(p),b=[].slice.call(p.querySelectorAll('strong,b')).map(T).join(' ');return t&&b.trim()&&t.replace(/\s/g,'')===b.replace(/\s/g,'')}),ax=B.some(function(p){return /^annex\b/i.test(T(p))});
+    B.forEach(function(p){var t=T(p),c=/^annex\b/i.test(t)?'a':/^(\d+|[A-Z])\.\s/.test(t)?(ax?'b':'a'):'c';p.classList.add('lg-'+c);if(t===t.toUpperCase()&&/[A-Z]{3}/.test(t))p.classList.add('lg-caps');p.setAttribute('role','heading');p.setAttribute('aria-level',c==='a'?'2':c==='b'?'3':'4')})})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lg);else lg();
+})();
+</script>

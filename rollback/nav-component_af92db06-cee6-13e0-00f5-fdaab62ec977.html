@@ -1,0 +1,42 @@
+<style>
+/* Refresh layer B: mega menu (Nov 15 2026, Ken: full-width dropdowns on desktop, the way Harvey does it, in the same frosted glass as the phone menu). On desktop each dropdown is one frosted sheet that spans the whole window under the nav bar: the page shows through, blurred, and is dimmed below the sheet. The bar takes the same frost while a menu is open so bar and sheet read as one piece (the bar's frost lives on its ::before, which is what lets the sheet blur the page too). Content sits on the nav's own 1360px line so the first column starts under the logo. Platform, Learn and Company lay their links out three across; Solutions keeps its three groups. Phone and tablet menus are untouched. Also here: nav labels never wrap (fixes the Japanese nav; on narrow desktops the JP, KR and TW navs tighten and drop the Log in pill so Book a Demo always fits), and the phone menu icon follows the menu's real open state.
+Nov 15 2026, later (Ken: too spread out vertically, make it tighter): rows with a description use 12px vertical padding (was 16px), single-line Solutions rows 8px, the sheet 24px top and 32px bottom (was 32px and 52px). Every row title is 18px, including rows whose text wrapper has no class (Partners, Contact). */
+@media (min-width:992px){
+.navbar_menu.v2 .navbar-dd{position:static!important}
+.navbar_menu.v2 .navbar-dd-toggle::after{content:'';position:absolute;left:-8px;right:-8px;top:100%;height:32px}
+.navbar_menu.v2 .navbar-dd-list{position:absolute!important;left:0!important;right:0!important;top:100%!important;width:100%!important;min-width:0!important;max-width:none!important;padding:0!important;margin:0!important;border-radius:0!important;overflow:visible!important;transform:none!important;background:linear-gradient(180deg,rgba(14,28,21,.8),rgba(13,28,20,.88))!important;-webkit-backdrop-filter:blur(24px) saturate(160%)!important;backdrop-filter:blur(24px) saturate(160%)!important;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 100vh 0 100vh rgba(6,14,10,.36)}
+.navbar2-container:has(.navbar_menu.v2 .navbar-dd-toggle.w--open){background-color:transparent!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important}
+.navbar2-container:has(.navbar_menu.v2 .navbar-dd-toggle.w--open)::before{opacity:1!important;bottom:-1px!important;background:rgba(14,28,21,.8)!important;-webkit-backdrop-filter:blur(24px) saturate(160%)!important;backdrop-filter:blur(24px) saturate(160%)!important}
+.navbar_menu.v2 .navbar-dd-list.w-dropdown-list>*{max-width:1360px;width:100%!important;margin:0 auto!important;padding:24px 14px 32px!important;box-sizing:border-box;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;box-shadow:none!important}
+.navbar_menu.v2 .navbar-dd-list.w--open>*{animation:pfmm .28s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pfmm{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.navbar_menu.v2 .navbar-dd-list .quick-stack-23{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto;gap:2px 24px!important;width:100%;padding:0!important;margin:0!important}
+.navbar_menu.v2 .navbar-dd-list>.navbar2_dropdown-links{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto;gap:2px 24px!important}
+.navbar_menu.v2 .navbar-dd-list .w-layout-cell{grid-column:auto!important;grid-row:auto!important}
+.navbar_menu.v2 .navbar-dd-list .sol-dd-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px 24px!important;width:100%}
+.navbar_menu.v2 .navbar-dd-list .navbar2_dropdown-link{width:100%;padding:12px 16px!important;gap:14px!important;align-items:flex-start;border-radius:4px;transition:background-color .2s ease}
+.navbar_menu.v2 .navbar-dd-list .sol-dd-col .navbar2_dropdown-link{padding-top:8px!important;padding-bottom:8px!important;align-items:center}
+.navbar_menu.v2 .navbar-dd-list .sol-dd-col .navbar2_dropdown-link .icon-embed-xsmall{margin-top:0}
+.navbar_menu.v2 .navbar-dd-list .sol-dd-head{margin-bottom:4px!important}
+.navbar_menu.v2 .navbar-dd-list .navbar2_dropdown-link:hover{background-color:rgba(255,255,255,.08)}
+.navbar_menu.v2 .navbar-dd-list .navbar2_dropdown-link .w-layout-vflex>div:first-child,.navbar_menu.v2 .navbar-dd-list .navbar2_dropdown-link div:has(>.text-size-small)>div:first-child{font-size:18px;line-height:1.35;font-weight:500;color:#FBFAF5}
+.navbar_menu.v2 .navbar-dd-list .navbar2_dropdown-link .text-size-small{font-size:14px;line-height:1.5;opacity:.74!important;margin-top:2px;max-width:34ch;white-space:normal}
+.navbar_menu.v2 .navbar-dd-list .icon-embed-xsmall{margin-top:3px;flex:none}
+.navbar_menu.v2 .navbar-dd-list .navbar2_dropdown-arrow{margin-left:auto}
+.navbar_menu.v2 a,.navbar_menu.v2 .navbar-dd-toggle{white-space:nowrap}
+}
+@media (min-width:992px) and (max-width:1279px){
+:lang(ja) .navbar_menu.v2,:lang(ko) .navbar_menu.v2,:lang(zh) .navbar_menu.v2{gap:6px!important}
+:lang(ja) .navbar_menu.v2 a,:lang(ja) .navbar_menu.v2 .navbar-dd-toggle,:lang(ko) .navbar_menu.v2 a,:lang(ko) .navbar_menu.v2 .navbar-dd-toggle,:lang(zh) .navbar_menu.v2 a,:lang(zh) .navbar_menu.v2 .navbar-dd-toggle{font-size:14px}
+}
+@media (min-width:992px) and (max-width:1219px){
+:lang(ja) .navbar_container>.navbar_button-wrapper>.button-secondary-on-nav,:lang(ko) .navbar_container>.navbar_button-wrapper>.button-secondary-on-nav,:lang(zh) .navbar_container>.navbar_button-wrapper>.button-secondary-on-nav{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){.navbar_menu.v2 .navbar-dd-list.w--open>*{animation:none}}
+/* Phone menu icon: driven by the menu's open state, so a tap on the button's edge can no longer leave the icon out of step with the menu */
+.navbar_menu-button .menu-icon2>div{transition:transform .25s ease,opacity .2s ease}
+.navbar_menu-button:not(.w--open) .menu-icon2>div{transform:none!important;opacity:1!important}
+.navbar_menu-button.w--open .menu-icon2_line-top-2{transform:translateY(8px) rotate(45deg)!important}
+.navbar_menu-button.w--open .menu-icon2_line-middle-2{opacity:0!important}
+.navbar_menu-button.w--open .menu-icon2_line-bottom-2{transform:translateY(-8px) rotate(-45deg)!important}
+</style>

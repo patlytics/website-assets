@@ -1,0 +1,31 @@
+<style data-pf-events>
+.w-embed:has(>style[data-pf-events]){display:none}
+/* Event pages (Ken, Nov 16 2026): easy to scan. Topics read as an open numbered list instead of flip cards that hide the copy; speakers sit in aligned rows (photo, name, role, then bio) with nothing cropped. */
+html:not(#z):not(#y):not(#x) .flip-cards-wr{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 40px!important;counter-reset:pfc;height:auto!important}
+html:not(#z):not(#y):not(#x) .flip-card{width:auto!important;height:auto!important;min-height:0!important;perspective:none!important;counter-increment:pfc;border-top:1px solid rgba(16,40,28,.14);padding:20px 0 0!important;margin:0!important;background:none!important}
+html:not(#z):not(#y):not(#x) .flip-card-inner{display:block!important;height:auto!important;transform:none!important;transition:none!important}
+html:not(#z):not(#y):not(#x) .flip-card:hover .flip-card-inner{transform:none!important}
+html:not(#z):not(#y):not(#x) .flip-card-front{display:none!important}
+html:not(#z):not(#y):not(#x) .flip-card-back{position:static!important;inset:auto!important;transform:none!important;-webkit-backface-visibility:visible!important;backface-visibility:visible!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:8px!important;height:auto!important;padding:0!important;background:none!important;opacity:1!important;visibility:visible!important}
+html:not(#z):not(#y):not(#x) .flip-card-back::before{content:counter(pfc,decimal-leading-zero);font-size:13px;line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#047A48;margin-bottom:8px}
+html:not(#z):not(#y):not(#x) .flip-card-back .heading-xs{font-size:20px!important;line-height:1.3!important;letter-spacing:-.01em;text-align:left!important;margin:0!important}
+html:not(#z):not(#y):not(#x) .flip-card-back p{color:#3D443F!important;opacity:1!important;text-align:left!important;font-size:16px!important;line-height:1.55!important;margin:0!important;max-width:42ch}
+/* Speakers */
+html:not(#z):not(#y):not(#x) .event-representing-list{gap:0!important}
+html:not(#z):not(#y):not(#x) .event-representing-list>.collection-item{padding:32px 0!important;margin:0!important;border:0!important;border-top:1px solid rgba(16,40,28,.12)!important}
+html:not(#z):not(#y):not(#x) .event-representing-list>.collection-item:last-child{border-bottom:1px solid rgba(16,40,28,.12)!important}
+html:not(#z):not(#y):not(#x) .event-participant-card.with-bio{display:grid!important;grid-template-columns:64px minmax(0,1fr)!important;grid-template-areas:'img who' 'bio bio';column-gap:16px!important;row-gap:0!important;align-items:center!important;padding:0!important;background:none!important;overflow:visible!important;border:0!important;box-shadow:none!important;height:auto!important}
+@media (min-width:992px){html:not(#z):not(#y):not(#x) .event-participant-card.with-bio{grid-template-columns:64px minmax(0,248px) minmax(0,1fr)!important;grid-template-areas:'img who bio';align-items:start!important}}
+html:not(#z):not(#y):not(#x) .event-participant-card.with-bio>img,html:not(#z):not(#y):not(#x) .event-participant-card.with-bio>.event-participant-img{grid-area:img;width:64px!important;height:64px!important;min-width:64px;border-radius:50%!important;object-fit:cover;margin:0!important;align-self:start}
+html:not(#z):not(#y):not(#x) .event-participant-card.with-bio>.w-layout-vflex{grid-area:who;align-items:flex-start!important;text-align:left!important;gap:2px!important;margin:0!important;padding-top:6px}
+html:not(#z):not(#y):not(#x) .event-participant-card.with-bio>.w-layout-vflex>*:first-child{font-size:18px!important;line-height:1.35!important}
+html:not(#z):not(#y):not(#x) .event-participant-card.with-bio>.w-layout-vflex>*+*{font-size:15px!important;line-height:1.45!important;color:#5E665F!important;opacity:1!important}
+html:not(#z):not(#y):not(#x) .event-participant-card.with-bio>.w-richtext,html:not(#z):not(#y):not(#x) .event-participant-card.with-bio>.rich-text{grid-area:bio;opacity:1!important;color:#3D443F!important;max-width:68ch;margin:20px 0 0!important;padding:0!important;font-size:16px;line-height:1.6;text-align:left!important}
+@media (min-width:992px){html:not(#z):not(#y):not(#x) .event-participant-card.with-bio>.w-richtext,html:not(#z):not(#y):not(#x) .event-participant-card.with-bio>.rich-text{margin:0 0 0 32px!important}}
+html:not(#z):not(#y):not(#x) .event-participant-card.with-bio .w-richtext p{color:inherit!important;margin:0 0 12px!important}
+html:not(#z):not(#y):not(#x) .event-participant-card.with-bio .w-richtext p:last-child{margin-bottom:0!important}
+/* Intro paragraph above the topics: a readable measure instead of a full-width block */
+html:not(#z):not(#y):not(#x) body:has(.flip-cards-wr) .rich-text-flex-p-md{max-width:760px}
+html:not(#z):not(#y):not(#x) body:has(.flip-cards-wr) .rich-text-flex-p-md p{font-size:20px;line-height:1.55}
+@media (max-width:767px){html:not(#z):not(#y):not(#x) body:has(.flip-cards-wr) .rich-text-flex-p-md p{font-size:18px}}
+</style>

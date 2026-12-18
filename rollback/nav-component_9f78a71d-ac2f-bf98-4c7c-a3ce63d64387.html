@@ -1,0 +1,9 @@
+<style data-pf-imgsizes>
+.w-embed:has(>style[data-pf-imgsizes]){display:none}
+/* Blog and news images on phones (Ken, Nov 16 2026): Webflow caps rich text figures at 60% of the column, which left diagrams tiny on phones. Below 768px, article images fill the text column; small images (under the column width) show at their own size, centered, never stretched. Desktop keeps the authored sizes, so vendor logos in comparison posts stay modest. Floated figures and wide scroll figures (inline min-width) keep their own layout. */
+@media (max-width:767px){
+html:not(#z):not(#y):not(#x) .w-richtext figure:not([style*='min-width']):not(.w-richtext-align-floatleft):not(.w-richtext-align-floatright){display:block!important;width:auto!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important;text-align:center}
+html:not(#z):not(#y):not(#x) .w-richtext figure:not([style*='min-width']):not(.w-richtext-align-floatleft):not(.w-richtext-align-floatright)>div{display:block!important;max-width:100%!important}
+html:not(#z):not(#y):not(#x) .w-richtext figure:not([style*='min-width']):not(.w-richtext-align-floatleft):not(.w-richtext-align-floatright) img{display:block!important;width:auto!important;max-width:100%!important;height:auto!important;margin-left:auto!important;margin-right:auto!important}
+}
+</style>

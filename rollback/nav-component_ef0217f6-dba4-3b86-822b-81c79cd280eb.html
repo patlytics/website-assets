@@ -1,0 +1,44 @@
+<style data-pf-phonefix>
+/* Phone layout fixes (Ken, Nov 16 2026): module hero logo rows, About and page-end link rows, Careers leader tabs. Phones only. */
+.w-embed:has(>style[data-pf-phonefix]){display:none}
+@media (max-width:767px){
+/* Module hero "Used by" logo rows: a tidy grid, no logo alone on a row, less dead space above */
+html:not(#z):not(#y):not(#x) .pp .pp-g12:has(+* .pp-trust){padding-bottom:40px!important}
+html:not(#z):not(#y):not(#x) .pp div:has(>.pp-trust){padding-top:28px!important;padding-bottom:44px!important;row-gap:20px!important}
+html:not(#z):not(#y):not(#x) .pp .pp-trust{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px!important;align-items:center;justify-items:start;width:100%}
+html:not(#z):not(#y):not(#x) .pp .pp-trust:has(>li:nth-child(3):last-child),html:not(#z):not(#y):not(#x) .pp .pp-trust:has(>li:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px!important}
+html:not(#z):not(#y):not(#x) .pp .pp-trust>li{display:flex;align-items:center;min-width:0;max-width:100%;margin:0!important}
+html:not(#z):not(#y):not(#x) .pp .pp-trust img{max-width:100%!important;max-height:48px!important;height:auto!important;width:auto!important;object-fit:contain}
+/* Slim link rows above the closing band (About and others): left-aligned with the page gutter */
+html:not(#z):not(#y):not(#x) .section-wr:has(+.section_cta) .content-center,html:not(#z):not(#y):not(#x) .section-wr:has(+.section-wr+.section_cta) .content-center{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;gap:12px!important;padding:36px 20px!important}
+html:not(#z):not(#y):not(#x) .section-wr:has(+.section_cta) .content-center>*,html:not(#z):not(#y):not(#x) .section-wr:has(+.section-wr+.section_cta) .content-center>*{text-align:left!important;width:auto!important}
+html:not(#z):not(#y):not(#x) .section-wr:has(+.section_cta) .button-group,html:not(#z):not(#y):not(#x) .section-wr:has(+.section-wr+.section_cta) .button-group{justify-content:flex-start!important;margin-top:8px!important}
+/* Careers leader tabs: bleed to the screen edge so the next name peeks in, with a fade that says "more" */
+html:not(#z):not(#y):not(#x) .cr-lx-nav{margin:0 -20px!important;padding:0 20px 6px!important;scroll-padding:0 20px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+html:not(#z):not(#y):not(#x) .cr-lx-nav::-webkit-scrollbar{display:none}
+html:not(#z):not(#y):not(#x) .cr-lx-nav.pf-end{-webkit-mask-image:none;mask-image:none}
+html:not(#z):not(#y):not(#x) .cr-lx-tab{flex:0 0 auto!important;min-width:148px}
+
+/* Careers open roles: compact rows. Department, title, then location, work mode and pay on one line; a round arrow on the right (the whole row is the link) */
+html:not(#z):not(#y):not(#x) .cr-role{grid-template-columns:minmax(0,1fr) 36px!important;grid-template-rows:auto!important;column-gap:16px!important;row-gap:6px!important;padding:18px 4px!important;align-items:center!important}
+html:not(#z):not(#y):not(#x) .cr-role>div:first-child{grid-column:1!important;grid-row:1!important;margin:0!important}
+html:not(#z):not(#y):not(#x) .cr-role .cr-kicker{margin:0 0 4px!important;font-size:12px!important}
+html:not(#z):not(#y):not(#x) .cr-role .cr-rtitle{font-size:22px!important;line-height:1.2!important;margin:0!important}
+html:not(#z):not(#y):not(#x) .cr-role .cr-meta{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:0!important;margin:0!important;font-size:14px!important;line-height:1.4!important}
+html:not(#z):not(#y):not(#x) .cr-role .cr-meta>span{display:inline!important;font-size:14px!important;margin:0!important}
+html:not(#z):not(#y):not(#x) .cr-role .cr-meta>span+span::before{content:"";display:inline-block;width:1px;height:.78em;margin:0 9px;background:currentColor;opacity:.32;vertical-align:-.06em}
+html:not(#z):not(#y):not(#x) .cr-role .cr-meta>.pf-comp-m{color:#13251A}
+html:not(#z):not(#y):not(#x) .cr-role .cr-comp{display:none!important}
+html:not(#z):not(#y):not(#x) .cr-role .cr-apply{grid-column:2!important;grid-row:1/span 2!important;align-self:center!important;justify-self:end!important;width:36px!important;height:36px!important;min-width:0!important;padding:0!important;margin:0!important;border-radius:50%!important;font-size:0!important;display:flex!important;align-items:center;justify-content:center}
+html:not(#z):not(#y):not(#x) .cr-role .cr-apply::after{content:"";width:15px;height:15px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 11.5l7-7M6 4.5h5.5V10'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 11.5l7-7M6 4.5h5.5V10'/%3E%3C/svg%3E") center/contain no-repeat}
+}
+.pf-comp-m{display:none}
+@media (max-width:767px){.cr-role .cr-meta>.pf-comp-m{display:inline!important}}
+</style>
+<script>
+(function(){function go(){var n=document.querySelectorAll('.cr-lx-nav');n.forEach(function(el){function u(){el.classList.toggle('pf-end',el.scrollLeft+el.clientWidth>=el.scrollWidth-4)}el.addEventListener('scroll',u,{passive:true});u();el.addEventListener('click',function(e){var t=e.target.closest('.cr-lx-tab');if(t&&window.innerWidth<768)t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})})});document.querySelectorAll('.cr-role').forEach(function(r){var c=r.querySelector('.cr-comp'),m=r.querySelector('.cr-meta');if(!c||!m||m.querySelector('.pf-comp-m'))return;var t=c.textContent.replace(/ /g,' ').trim();if(!t)return;var x=document.createElement('span');x.className='pf-comp-m';x.textContent=t;m.appendChild(x)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+</script>
+<script>
+/* Arrow glyphs (Ken, Nov 16 2026): iPhones draw the diagonal arrow as a blue emoji unless it carries the text-style marker (U+FE0E). Add it to every arrow in stylesheets and text, on every page. */
+(function(){var A=/([↖-↙])(?!︎)/g,T=/[↖-↙](?!︎)/;function walk(l){for(var i=0;i<l.length;i++){var r=l[i];if(r.cssRules)walk(r.cssRules);if(r.style){var c=r.style.getPropertyValue('content');if(c&&T.test(c))r.style.setProperty('content',c.replace(A,'$1︎'),r.style.getPropertyPriority('content'))}}}function fix(x){var ss=document.styleSheets;for(var i=0;i<ss.length;i++){var l;try{l=ss[i].cssRules}catch(e){continue}if(l)walk(l)}if(!x)return;var w=document.createTreeWalker(document.body,4),n;while((n=w.nextNode())){if(T.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(A,'$1︎')}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){fix()});else fix();window.addEventListener('load',function(){setTimeout(function(){fix(1)},300);setTimeout(function(){fix(1)},1800)})})();
+</script>

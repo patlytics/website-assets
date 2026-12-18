@@ -1,0 +1,99 @@
+<style id="ev-shared-layout">
+/* Event pages, shared layout (lives in the navigation component, so every page with an event register card gets it), Nov 16: the hero carries the event on the left and one action card on the right, the session sits beside its points, and the people show once with bios behind a tap. The html:not(#z) prefix is needed to beat the site-wide phone rules. Section two is placed by what each block holds (intro first, a Patlytics speaking card under it, the points beside them, everything else at full width), because event pages do not all carry the same blocks. */
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(1){padding-top:2.5rem;padding-bottom:0}
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(1) .flex-container{align-items:center;padding-bottom:3.5rem}
+body:has(.event-status-wrap) .event-status-wrap>.event-info-wr{display:block;margin:0 0 1.25rem;padding:0 0 1rem;border:0;border-bottom:1px solid rgba(255,255,255,.16)}
+body:has(.event-status-wrap) .event-status-wrap>.event-info-wr .event-info-item{padding:.25rem 0}
+body:has(.event-status-wrap) .event-status-wrap>.event-info-wr .event-info-divider{display:none}
+body:has(.event-status-wrap) .event-status-wrap>.event-info-wr .paragraph-rg{font-family:Newsreader,Georgia,serif;font-size:1.3125rem;line-height:1.2;letter-spacing:-.02em;color:#FBFAF5}
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(2){display:grid;grid-template-columns:minmax(0,1fr);row-gap:2.5rem;padding:5rem max(2.5rem,calc((100% - 75rem)/2)) 5.5rem;box-sizing:border-box}
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(2):has(>.container-wr .flip-card){grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:4rem}
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(2)>.container-wr{max-width:none;width:auto;margin:0;padding:0;grid-column:1 / -1}
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(2):has(>.container-wr .flip-card)>.container-wr:first-child{grid-column:1;grid-row:1}
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(2):has(>.container-wr .flip-card)>.container-wr:has(.speaking-card-wr){grid-column:1;grid-row:2}
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(2):has(>.container-wr .flip-card)>.container-wr:has(.flip-card){grid-column:2;grid-row:1}
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(2):has(>.container-wr .speaking-card-wr)>.container-wr:has(.flip-card){grid-row:1 / span 2}
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(2)>.container-wr:not(:first-child):not(:has(.flip-card)):not(:has(.speaking-card-wr)){margin-top:2rem}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2)>.container-wr:nth-child(1) p:not(.session-card-wr p){font-family:Newsreader,Georgia,serif;font-size:1.625rem !important;line-height:1.32 !important;letter-spacing:-.02em;color:#13251A}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-representing-list{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)) !important;gap:0 3rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-representing-list>.collection-item{border:0 !important;border-top:1px solid #13251A !important;padding:1.25rem 0 0;margin:0}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-participant-card.with-bio{display:grid !important;grid-template-columns:3.5rem minmax(0,1fr) !important;grid-template-areas:"img who" "tog tog" "bio bio" !important;gap:.25rem 1rem !important;align-items:center !important;padding:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-participant-card.with-bio>.event-participant{grid-area:1 / 1 / 2 / 3 !important;display:flex !important;flex-direction:row !important;align-items:center !important;gap:1rem !important;text-align:left !important;min-width:0}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-participant-card.with-bio .content-center-mob{align-items:flex-start !important;text-align:left !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-participant-card.with-bio .event-participant-img.is-md{width:3.5rem !important;min-width:3.5rem !important;max-width:3.5rem !important;height:3.5rem !important;border-radius:999px;object-fit:cover}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-participant-card.with-bio .rich-text{grid-area:bio;margin:.75rem 0 0 !important;padding-left:0 !important}
+body:has(.event-status-wrap) .ev2-fold .rich-text{display:none}
+body:has(.event-status-wrap) .ev2-fold.is-open .rich-text{display:block}
+body:has(.event-status-wrap) .ev2-tog{grid-area:tog;justify-self:start !important;display:inline-flex;align-items:center;gap:.375rem;min-height:2.75rem;margin-left:4.5rem;padding:0;border:0;background:none;color:#047A48;font:500 .875rem Inter,system-ui,sans-serif;cursor:pointer}
+body:has(.event-status-wrap) .ev2-tog::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+body:has(.event-status-wrap) .is-open>.ev2-tog::after{transform:rotate(225deg) translate(-2px,-1px)}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .w-dyn-list{display:block !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .w-dyn-list+.divider{display:none !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .divider:has(+.w-dyn-list){display:block !important;margin:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .w-dyn-items{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:.875rem 1rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .w-dyn-item{margin:0 !important;padding:0 !important;border:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .quote-author{display:flex !important;flex-direction:row !important;align-items:flex-start !important;gap:.625rem !important;text-align:left !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .quote-author-img{width:2.25rem !important;height:2.25rem !important;min-width:2.25rem !important;border-radius:999px;object-fit:cover}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .quote-author .gap-tiny{gap:.125rem !important;align-items:flex-start !important;min-width:0}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .quote-author .heading-xs{font-family:Inter,system-ui,sans-serif !important;font-size:.9375rem !important;line-height:1.3 !important;font-weight:600 !important;letter-spacing:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .quote-author .paragraph-sm{font-size:.8125rem !important;line-height:1.35 !important}
+@media (min-width:768px){body:has(.event-status-wrap) .ev2-fold-sm>.ev2-tog{display:none}}
+@media (max-width:767px){
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(1){padding-top:1rem}
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(1) .flex-container{padding-bottom:1.5rem !important;row-gap:1.5rem}
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(1) .flex-column.gap-md{gap:.875rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(1) h1{font-size:2.125rem !important;line-height:1.1 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(1) .flex-column.gap-md>p{font-size:1rem !important;line-height:1.5 !important}
+body:has(.event-status-wrap) .event-cta-open h2{display:none}
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(1) .event-status-wrap{padding:1rem 1.125rem 1.125rem !important;gap:.875rem !important}
+body:has(.event-status-wrap) .event-status-wrap>.event-info-wr{display:grid !important;grid-template-columns:1.4fr 1fr;gap:0 1rem;margin:0 !important;padding-bottom:.75rem !important}
+body:has(.event-status-wrap) .event-status-wrap>.event-info-wr .paragraph-rg{font-size:1.125rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speakers-logos{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:1rem !important;padding:1rem 0 1.25rem !important;align-items:center !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .speakers-logos .speakers-logo{width:100% !important;height:1.25rem !important;object-fit:contain !important;max-width:none !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2){grid-template-columns:minmax(0,1fr) !important;row-gap:1.75rem;padding:2.5rem 1.25rem 2.75rem}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2)>.container-wr{grid-column:1 !important;grid-row:auto !important;margin-top:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2)>.container-wr:nth-child(1) p:not(.session-card-wr p){font-size:1.125rem !important;line-height:1.4 !important}
+body:has(.event-status-wrap) .main-wr>section:nth-of-type(2) .eyebrow.margin-bot-lg{margin-bottom:.75rem}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2) .content-center.gap-md{padding:0 !important;gap:.5rem !important;align-items:flex-start !important;text-align:left !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2) .collection-list-wr{margin-top:1rem !important;margin-bottom:1rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .main-wr>section:nth-of-type(2) .event-status-wrap{padding:0 !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-representing-list{grid-template-columns:minmax(0,1fr) !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-representing-list>.collection-item{padding:.625rem 0 .25rem}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-participant-card.with-bio{grid-template-columns:3rem minmax(0,1fr) auto !important;grid-template-areas:"img who tog" "bio bio bio" !important;gap:.25rem .75rem !important;text-align:left !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-participant-card.with-bio>.event-participant{gap:.75rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-participant-card.with-bio .event-participant-img.is-md{width:3rem !important;min-width:3rem !important;max-width:3rem !important;height:3rem !important}
+body:has(.event-status-wrap) .ev2-tog{margin-left:0;justify-self:end !important}
+body:has(.event-status-wrap) .ev2-fold-sm .rich-text{display:none}
+body:has(.event-status-wrap) .ev2-fold-sm.is-open .rich-text{display:block}
+body:has(.event-status-wrap) .ev2-pt{cursor:pointer}
+body:has(.event-status-wrap) .ev2-pt p{display:none}
+body:has(.event-status-wrap) .ev2-pt.is-open p{display:block}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .divider:has(+.w-dyn-list){display:none !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .w-dyn-items{gap:.5rem .75rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .quote-author{align-items:center !important;gap:.5rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .quote-author-img{width:1.75rem !important;height:1.75rem !important;min-width:1.75rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .quote-author .heading-xs{font-size:.875rem !important}
+html:not(#z):not(#y):not(#x) body:has(.event-status-wrap) .event-cta-open .quote-author .paragraph-sm{display:none !important}
+}
+</style>
+<script id="ev-shared-behaviour">
+/* Event pages behaviour, shared, Nov 16: bios behind a tap (always on phones; on desktop when there are more than two people), and the points fold on phones. Does nothing on pages without an event register card. */
+(function(){var d=document;function run(){
+  if(!d.querySelector('.event-status-wrap'))return;
+  var q=function(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))};
+  var lang=(d.documentElement.lang||'en').toLowerCase();
+  var word=lang.indexOf('ja')===0?'経歴':lang.indexOf('ko')===0?'약력':lang.indexOf('zh')===0?'簡介':'Bio';
+  q('.event-representing-list').forEach(function(list){
+    var cards=q('.event-participant-card.with-bio',list);
+    cards.forEach(function(c){
+      if(c.querySelector('.ev2-tog'))return;var bio=c.querySelector('.rich-text');if(!bio)return;
+      c.classList.add(cards.length>2?'ev2-fold':'ev2-fold-sm');
+      var b=d.createElement('button');b.type='button';b.className='ev2-tog';b.setAttribute('aria-expanded','false');b.textContent=word;
+      b.addEventListener('click',function(){var o=c.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false')});
+      c.insertBefore(b,bio);
+    });
+  });
+  var mq=window.matchMedia('(max-width:767px)');
+  q('.flip-card').forEach(function(c,i){if(c.classList.contains('ev2-pt'))return;c.classList.add('ev2-pt');if(i===0)c.classList.add('is-open');c.addEventListener('click',function(){if(mq.matches)c.classList.toggle('is-open')})});
+}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',run);else run()})();
+</script>

@@ -1,0 +1,32 @@
+<style>
+/* Motion layer (Ken, Nov 15; mockups 12 and 13). Pages crossfade; the page headline rises into focus; below the fold, each block rises once as it scrolls into view and its hairlines draw from the left. Nothing above the fold is ever hidden, nothing is hidden without the script, and everything is off under reduced motion. To keep a block still, add data-pf-still to it or a parent. */
+@property --pf-lp{syntax:'<percentage>';inherits:false;initial-value:0%}
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:ease}
+:where(main,.main-wr,.main-wrapper) :where(h1){animation:pf-up .9s cubic-bezier(.16,.84,.24,1) both}
+.pf-rv{opacity:0;transform:translateY(18px)}
+.pf-rv.pf-h{filter:blur(6px)}
+.pf-rv.pf-in{opacity:1;transform:none;filter:none;transition:opacity .8s cubic-bezier(.16,.84,.24,1) var(--pf-d,0s),transform .8s cubic-bezier(.16,.84,.24,1) var(--pf-d,0s),filter .8s ease var(--pf-d,0s)}
+.pf-ln{border-image:linear-gradient(90deg,var(--pf-lc) var(--pf-lp),transparent var(--pf-lp)) 1!important}
+.pf-ln.pf-ln-in{--pf-lp:100%;transition:--pf-lp 1s cubic-bezier(.65,0,.35,1) calc(var(--pf-d,0s) + .1s)}
+.pf-rv.pf-in.pf-ln.pf-ln-in{transition:opacity .8s cubic-bezier(.16,.84,.24,1) var(--pf-d,0s),transform .8s cubic-bezier(.16,.84,.24,1) var(--pf-d,0s),filter .8s ease var(--pf-d,0s),--pf-lp 1s cubic-bezier(.65,0,.35,1) calc(var(--pf-d,0s) + .1s)}
+}
+@keyframes pf-up{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media print{.pf-rv{opacity:1!important;transform:none!important;filter:none!important}}
+</style>
+<script>
+!function(){if(!window.IntersectionObserver||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function go(){var main=document.querySelector('main,.main-wr,.main-wrapper');if(!main||document.documentElement.getAttribute('data-pf-motion')=='off')return;
+var vh=window.innerHeight,items=[],GS=function(e){return getComputedStyle(e)};
+function vis(e){var r=e.getBoundingClientRect();return r.width>40&&r.height>8}
+function leaf(e){return/^(H[1-6]|P|A|SPAN|UL|OL|BLOCKQUOTE|IMG|svg|PICTURE|VIDEO|BUTTON|FORM|TABLE|IFRAME)$/i.test(e.tagName)}
+function kids(e){return[].filter.call(e.children,function(k){return!/^(STYLE|SCRIPT|LINK|NOSCRIPT|TEMPLATE)$/.test(k.tagName)&&vis(k)&&!/absolute|fixed|sticky/.test(GS(k).position)})}
+function blocks(el,d){var ks=kids(el);if(ks.length==1&&!leaf(ks[0])&&d<7)return blocks(ks[0],d+1);var out=[];ks.forEach(function(k){var kk=leaf(k)?[]:kids(k);if(kk.length>=2&&kk.length<=12&&/grid|flex/.test(GS(k).display))kk.forEach(function(x){out.push(x)});else out.push(k)});return out}
+var secs=[];[].forEach.call(main.children,function(c){if(c.classList.contains('w-embed'))[].forEach.call(c.children,function(x){secs.push(x)});else secs.push(c)});
+secs.forEach(function(s){if(/^(STYLE|SCRIPT)$/.test(s.tagName)||!vis(s))return;blocks(s,0).forEach(function(b){if(b.getBoundingClientRect().top<vh*.92)return;if(b.closest('[data-pf-still],.w-slider,.w-tab-content')||b.hasAttribute('data-w-id')||GS(b).animationName!='none')return;b.classList.add('pf-rv');if(/^H[1-3]$/.test(b.tagName))b.classList.add('pf-h');items.push(b)})});
+function lines(b){var c=[b],out=[];[].forEach.call(b.children,function(k){c.push(k);[].forEach.call(k.children,function(g){if(c.length<48)c.push(g)})});c.forEach(function(e){var s=GS(e),t=parseFloat(s.borderTopWidth);if(t>=.5&&t<=2&&s.borderTopStyle=='solid'&&!parseFloat(s.borderLeftWidth)&&!parseFloat(s.borderRightWidth)&&!parseFloat(s.borderBottomWidth)&&s.borderImageSource=='none'&&!parseFloat(s.borderTopLeftRadius)){e.style.setProperty('--pf-lc',s.borderTopColor);e.classList.add('pf-ln');out.push(e)}});return out}
+var io=new IntersectionObserver(function(es){var n=0;es.forEach(function(en){if(!en.isIntersecting)return;var b=en.target,d=Math.min(n,5)*70;n++;io.unobserve(b);var ls=lines(b);b.style.setProperty('--pf-d',d+'ms');ls.forEach(function(e){if(e!==b)e.style.setProperty('--pf-d',d+'ms')});void b.offsetWidth;b.classList.add('pf-in');ls.forEach(function(e){e.classList.add('pf-ln-in')});setTimeout(function(){b.classList.remove('pf-rv','pf-in','pf-h');ls.concat([b]).forEach(function(e){e.classList.remove('pf-ln','pf-ln-in');e.style.removeProperty('--pf-lc');e.style.removeProperty('--pf-d')})},1500+d)})},{rootMargin:'0px 0px -8% 0px'});
+items.forEach(function(b){io.observe(b)})}
+if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go()}();
+</script>

@@ -1,0 +1,13 @@
+<style>
+/* Refresh layer B: CJK type (Nov 15 2026, Ken approved; needs a native reader's check). Before this, Japanese, Korean and Chinese text fell back to whatever font each device had. Now, on the JP, KR and TW pages only, the script below loads Noto Sans (JP, KR or TC) for everything set in Inter and Noto Serif for everything set in Newsreader. It does this by adding the Noto files as extra faces of the Inter and Newsreader families, limited to CJK characters, so every existing style picks them up and Latin letters and numerals stay in Inter and Newsreader. English pages load nothing. The rules here loosen headings for CJK: no negative tracking, taller line height. */
+:lang(ja) :is(h1,h2,h3,h4,blockquote),:lang(ko) :is(h1,h2,h3,h4,blockquote),:lang(zh) :is(h1,h2,h3,h4,blockquote){letter-spacing:0!important;line-height:1.3!important}
+:lang(ja) :is(h1,h2,h3,h4){font-feature-settings:'palt' 1}
+:lang(ja) body{line-break:strict}
+:lang(ko) body{word-break:keep-all}
+</style>
+<script>
+!function(){var m={ja:'JP',ko:'KR',zh:'TC'}[(document.documentElement.lang||'').slice(0,2).toLowerCase()];if(!m||!window.fetch)return;
+fetch('https://fonts.googleapis.com/css2?family=Noto+Sans+'+m+':wght@100..900&family=Noto+Serif+'+m+':wght@200..800&display=swap').then(function(r){return r.ok?r.text():''}).then(function(c){if(!c)return;var sans='',serif='';
+c.replace(/\/\*[^*]*\*\/\s*@font-face\s*\{[^}]*\}/g,'').replace(/@font-face\s*\{[^}]*\}/g,function(b){if(/Serif/.test(b))serif+=b.replace(/font-family:[^;]+;/,"font-family:'Newsreader';");else sans+=b.replace(/font-family:[^;]+;/,"font-family:'Inter';");return''});
+var s=document.createElement('style');s.setAttribute('data-pf-cjk',m);s.textContent=serif+sans+sans.replace(/font-weight: 100 900/g,'font-weight: 500')+sans.replace(/font-weight: 100 900/g,'font-weight: 600');document.head.appendChild(s)}).catch(function(){})}();
+</script>

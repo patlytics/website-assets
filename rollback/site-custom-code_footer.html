@@ -1,0 +1,93 @@
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const highlightColor = "#57dc30";
+    const defaultColor = "#2c4f3c";
+    const dotsToHighlight = 3;
+    document.querySelectorAll("#dotsWrapper").forEach(wrapper => {
+        const dots = Array.from(wrapper.querySelectorAll("rect"));
+        let previousDots = [];
+        dots.forEach(dot => { dot.style.transition = "fill 0.2s ease"; });
+        function highlightRandomDots() {
+            previousDots.forEach(dot => dot.setAttribute("fill", defaultColor));
+            let newDots = [];
+            while (newDots.length < dotsToHighlight) {
+                let randomDot = dots[Math.floor(Math.random() * dots.length)];
+                if (!newDots.includes(randomDot)) { newDots.push(randomDot); }
+            }
+            newDots.forEach(dot => dot.setAttribute("fill", highlightColor));
+            previousDots = newDots;
+        }
+        highlightRandomDots();
+        setInterval(highlightRandomDots, 2000);
+    });
+});
+</script>
+<script>
+(function(){
+  function init(){
+    document.querySelectorAll('.feature-tabs').forEach(function(el){
+      var isDown=false,moved=false,startX,scrollLeft;
+      el.addEventListener('dragstart',function(e){e.preventDefault()});
+      el.addEventListener('mousedown',function(e){isDown=true;moved=false;startX=e.pageX-el.offsetLeft;scrollLeft=el.scrollLeft;el.classList.add('is-dragging')});
+      ['mouseup','mouseleave'].forEach(function(ev){el.addEventListener(ev,function(){isDown=false;el.classList.remove('is-dragging')})});
+      el.addEventListener('mousemove',function(e){if(!isDown)return;e.preventDefault();var w=e.pageX-el.offsetLeft-startX;if(Math.abs(w)>3)moved=true;el.scrollLeft=scrollLeft-w});
+      el.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const nav = document.querySelector(".navbar2-container.nav-2-background");
+  if (!nav) return;
+  window.addEventListener("scroll", () => {
+    nav.classList.toggle("is-scrolled", window.scrollY > 20);
+  });
+});
+</script>
+<script>
+document.querySelectorAll('.flip-card').forEach(function(card){card.addEventListener('click',function(){card.classList.toggle('is-flipped')})});
+</script>
+<!-- Agent star on cover art (Ken, Nov 18) -->
+<script>
+(function(){
+  var SEL='svg.pf-cover,.ph>svg,.glassph>svg,svg.pf-art';
+  var D='M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z';
+  var NS='http://www.w3.org/2000/svg';
+  function star(x,y,R,fill,op){
+    var k=R/9.5,p=document.createElementNS(NS,'path');
+    p.setAttribute('d',D);p.setAttribute('class','pf-star');
+    p.setAttribute('transform','translate('+(x-12*k).toFixed(2)+' '+(y-12*k).toFixed(2)+') scale('+k.toFixed(3)+')');
+    p.setAttribute('fill',fill);p.setAttribute('stroke','none');
+    if(op&&op!=='1')p.setAttribute('opacity',op);
+    return p;
+  }
+  function dress(svg){
+    if(svg.getAttribute('data-pf-star'))return;
+    var dots=[].slice.call(svg.querySelectorAll('circle')).filter(function(c){
+      if(c.closest('pattern,defs,clipPath,mask'))return false;
+      var f=c.getAttribute('fill')||'',s=c.getAttribute('stroke')||'',r=+c.getAttribute('r');
+      return s==='none'&&f&&f!=='none'&&f.indexOf('url(')<0&&r>=2.5&&r<=7;
+    });
+    var g=svg.querySelector('g[transform]')||svg.querySelector('g');
+    if(!dots.length&&!g)return;
+    svg.setAttribute('data-pf-star','1');
+    if(dots.length){
+      var m=Math.max.apply(null,dots.map(function(c){return +c.getAttribute('r');}));
+      var big=dots.filter(function(c){return +c.getAttribute('r')===m;});
+      (big.length>2?big.slice(0,1):big).forEach(function(d){
+        d.parentNode.replaceChild(star(+d.getAttribute('cx'),+d.getAttribute('cy'),m*2,d.getAttribute('fill'),d.getAttribute('opacity')),d);
+      });
+      return;
+    }
+    var sc=((svg.querySelector('g[stroke]')||g).getAttribute('stroke')||'').replace('#',''),lt=sc.length===6&&(parseInt(sc.slice(0,2),16)+parseInt(sc.slice(2,4),16)+parseInt(sc.slice(4,6),16))>540;
+    var fill=(lt||svg.closest('.glassph'))?'#FFFFFF':'#13251A',sw=+(g.getAttribute('stroke-width')||1),R=7*Math.max(1,sw);
+    g.appendChild(star(0,0,R,fill));
+  }
+  function run(){document.querySelectorAll(SEL).forEach(dress);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  window.addEventListener('load',run);
+  var q=0;new MutationObserver(function(m){if(q)return;for(var i=0;i<m.length;i++){if(m[i].addedNodes.length){q=1;requestAnimationFrame(function(){q=0;run();});return;}}}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>

@@ -1,0 +1,78 @@
+<style id="post-shared-styles">
+/* News and blog posts, shared, Nov 16: topics in the blog hero, a share row and a short related list under the article. The list is a native collection list; the script only drops the current post, ranks blog posts by shared topics and keeps three. Without the script the first three show. */
+.w-embed:has(>#post-shared-styles){display:none}
+[data-post="more"]{margin-top:3rem;border-top:1px solid #13251A}
+[data-post="share"]{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.5rem;padding:1rem 0 1.125rem;border-bottom:1px solid rgba(19,37,26,.16);font:500 .875rem/1.4 Inter,system-ui,sans-serif}
+[data-nw2="more"]>[data-post="share"]{padding-top:0}
+[data-post="share-label"]{font:500 .75rem/1.4 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4A5A50}
+[data-post="share"] a{color:#047A48;text-decoration:none}
+[data-post="share"] a:hover{text-decoration:underline;text-underline-offset:3px}
+html:not(#z):not(#y):not(#x) [data-post="rel-head"]{font-family:Newsreader,Georgia,serif !important;font-weight:400 !important;font-size:1.75rem !important;line-height:1.15 !important;letter-spacing:-.02em !important;color:#13251A !important;text-align:left !important;margin:4rem 0 .5rem !important}
+/* More room between the share row and "Latest from Patlytics" (Irene, Ken, Nov 16 2026): 64px on desktop, 48px on phones, so the related list reads as its own section. */
+[data-post="rel"] .w-dyn-item{border-bottom:1px solid rgba(19,37,26,.16)}
+[data-post="rel"] .w-dyn-item:nth-child(n+4){display:none}
+[data-post="rel"].is-ranked .w-dyn-item{display:none}
+[data-post="rel"].is-ranked .w-dyn-item.is-rel{display:block}
+[data-post="rel-row"]{display:grid;grid-template-columns:8.5rem minmax(0,1fr) auto;gap:1.5rem;align-items:baseline;padding:1rem 0;color:#13251A;text-decoration:none}
+[data-post="rel-row"]::after{content:"\2197";font:400 1rem/1 Inter,system-ui,sans-serif;color:#047A48;transition:transform .2s ease}
+[data-post="rel-row"]:hover::after{transform:translate(2px,-2px)}
+[data-post="rel-row"]:hover [data-post="rel-title"]{color:#047A48}
+[data-post="rel-date"]{font:400 .8125rem/1.4 Inter,system-ui,sans-serif;color:#4A5A50;white-space:nowrap}
+[data-post="rel-title"]{font-family:Newsreader,Georgia,serif;font-size:1.25rem;line-height:1.3;letter-spacing:-.01em;transition:color .2s ease}
+[data-post="rel-tags"]{display:none}
+[data-post="all"]{display:inline-block;margin-top:1.25rem;font:500 1rem/1.3 Inter,system-ui,sans-serif;color:#047A48;text-decoration:none}
+[data-post="all"]:hover{text-decoration:underline;text-underline-offset:3px}
+[data-nw2="more"]>[data-nw2="all"]{display:inline-block;margin-top:1.25rem}
+[data-post="tags"]{display:flex;flex-wrap:wrap;gap:.375rem;margin:0;font:400 .8125rem/1.4 Inter,system-ui,sans-serif;color:rgba(251,250,245,.72)}
+[data-post="tags"].w-dyn-bind-empty{display:none}
+[data-post="tags"] .post-chip{padding:.1875rem .625rem;border:1px solid rgba(251,250,245,.28);border-radius:999px;color:rgba(251,250,245,.86);white-space:nowrap}
+@media (max-width:767px){
+[data-post="more"]{margin-top:2.25rem}
+[data-post="rel-row"]{grid-template-columns:minmax(0,1fr) auto;gap:.125rem 1rem;padding:.875rem 0}
+[data-post="rel-date"]{grid-column:1 / -1}
+[data-post="rel-title"]{font-size:1.125rem}
+html:not(#z):not(#y):not(#x) [data-post="rel-head"]{font-size:1.5rem !important;margin-top:3rem !important}
+}
+</style>
+<script id="post-shared-behaviour">
+/* News and blog posts, shared: topic chips, related list (drop the current post, rank by shared topics, keep three), share links. */
+(function(){var d=document;function run(){
+  if(!d.querySelector('[data-post]'))return;
+  var q=function(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))};
+  var split=function(t){return (t||'').split(',').map(function(s){return s.trim()}).filter(Boolean)};
+  var mine=[];
+  q('[data-post="tags"]').forEach(function(el){
+    if(el.querySelector('.post-chip'))return;
+    var t=split(el.textContent);mine=t;if(!t.length){el.style.display='none';return}
+    el.textContent='';t.forEach(function(s){var c=d.createElement('span');c.className='post-chip';c.textContent=s;el.appendChild(c)});
+  });
+  var here=location.pathname.replace(/\/$/,'');
+  q('[data-post="rel"]').forEach(function(wrap){
+    var list=wrap.querySelector('.w-dyn-items');if(!list||wrap.classList.contains('is-ranked'))return;
+    var items=q('.w-dyn-item',list).map(function(it,i){
+      var a=it.querySelector('[data-post="rel-row"]'),p='';
+      try{p=new URL(a.getAttribute('href'),location.href).pathname.replace(/\/$/,'')}catch(e){}
+      var tags=it.querySelector('[data-post="rel-tags"]'),sc=0;
+      split(tags?tags.textContent:'').forEach(function(t){if(mine.indexOf(t)>-1)sc++});
+      return {it:it,i:i,cur:p===here,sc:sc};
+    });
+    items.filter(function(x){return !x.cur}).sort(function(a,b){return b.sc-a.sc||a.i-b.i}).slice(0,3)
+      .forEach(function(x){x.it.classList.add('is-rel');list.appendChild(x.it)});
+    wrap.classList.add('is-ranked');
+  });
+  var can=d.querySelector('link[rel="canonical"]');
+  var url=(can&&can.href)||(location.origin+location.pathname);
+  var h1=d.querySelector('h1');var title=((h1&&h1.textContent)||d.title).replace(/\s+/g,' ').trim();
+  var lang=(d.documentElement.lang||'en').toLowerCase();
+  var word=lang.indexOf('ja')===0?'コピーしました':lang.indexOf('ko')===0?'복사됨':lang.indexOf('zh')===0?'已複製':'Copied';
+  q('[data-post-share]').forEach(function(a){
+    var k=a.getAttribute('data-post-share');
+    if(k==='linkedin')a.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);
+    else if(k==='x')a.href='https://x.com/intent/post?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title);
+    else if(k==='copy'&&!a.getAttribute('data-ready')){a.setAttribute('data-ready','1');a.addEventListener('click',function(e){
+      e.preventDefault();if(!(navigator.clipboard&&navigator.clipboard.writeText))return;
+      navigator.clipboard.writeText(url).then(function(){var o=a.textContent;a.textContent=word;setTimeout(function(){a.textContent=o},1800)},function(){});
+    })}
+  });
+}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',run);else run()})();
+</script>

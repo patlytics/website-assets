@@ -1,0 +1,30 @@
+<script data-pf-skills-count>
+/* Skills count-up (Ken, Nov 16 2026): the "245" in any large heading or stat counts up from 0 once when it scrolls into view. About 1.5s, eased, fixed-width digits so nothing shifts. Off under reduced motion. Change the figure here if the approved Skills number changes. */
+(function(){
+if(window.__pfSkC)return;window.__pfSkC=1;
+var N=245,RE=/(^|[^\d.,])245(?!\d)/;
+function run(sp){var t0=performance.now(),D=1500;(function f(t){var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);sp.textContent=String(Math.round(N*e));if(p<1)requestAnimationFrame(f);else sp.textContent=String(N);})(t0);}
+function setup(){
+ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var list=[];
+ document.querySelectorAll('h1,h2,h3,[class*="heading"],[class*="stat"],[class*="display"]').forEach(function(el){
+  if(el.closest('nav,footer,.w-nav,[data-pf-still]'))return;
+  if(parseFloat(getComputedStyle(el).fontSize)<28)return;
+  var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,hits=[];
+  while((n=tw.nextNode())){if(RE.test(n.nodeValue)&&!n.parentElement.closest('.pf-sk'))hits.push(n);}
+  hits.forEach(function(n){
+   var m=n.nodeValue.match(RE),i=m.index+m[1].length,mid=n.splitText(i);mid.splitText(3);
+   var sp=document.createElement('span');sp.className='pf-sk';sp.textContent=String(N);
+   sp.style.cssText='display:inline-block;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap';
+   mid.parentNode.replaceChild(sp,mid);
+   sp.style.minWidth=Math.ceil(sp.getBoundingClientRect().width)+'px';
+   if(!rm)list.push(sp);
+  });
+ });
+ if(!list.length||!('IntersectionObserver' in window))return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);run(e.target);}});},{threshold:0.6});
+ list.forEach(function(sp){sp.textContent='0';io.observe(sp);});
+}
+if(document.readyState==='complete')setTimeout(setup,300);else window.addEventListener('load',function(){setTimeout(setup,300);});
+})();
+</script>

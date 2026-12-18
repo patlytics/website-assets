@@ -1,0 +1,12 @@
+<style>
+/* Refresh layer B, background (Nov 15 2026): one subtle gradient everywhere, no lit-from-within glow (Ken).
+   1. JP, KR and TW keep a locale copy of the original Animated BG embed (orbs and a WebGL field), which the API cannot overwrite. These rules draw the English gradient over it. Remove them once the three locale copies of Animated BG are reset to the English embed in the Designer.
+   2. The dark event intro card (component variant of session-card-wr) had a bright corner glow; it now uses the same gradient as callout-wr. */
+.animated-bg > div[data-print-hide]{background:radial-gradient(120% 90% at 22% 0%,#234730 0%,#1B3825 38%,#13251A 100%)!important}
+.animated-bg > div[data-print-hide] > *{display:none!important}
+.session-card-wr[class*="w-variant-b0184885"]{background-image:radial-gradient(120% 90% at 22% 0%,#234730 0%,#1B3825 38%,#13251A 100%)!important}
+</style>
+<script>
+/* stop the old locale background from starting its hidden WebGL loop */
+(function(){var g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(){if(this.id==='pl-field')return null;return g.apply(this,arguments)}})();
+</script>

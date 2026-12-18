@@ -1,0 +1,143 @@
+<style>
+/* Refresh layer B v12 (Nov 14 2026): one system for every page. Thin-line icons, nav dropdowns, feature rows, one content card, filled buttons, eyebrows, balanced headings, advisors, demo tablet */
+:root{--rl-sprite:url("https://cdn.prod.website-files.com/6799236636ce53b60c8d8ba8/6af8a9ef710269b9ec88dffb_rl-icons-sprite.svg")}
+.rl-ico{display:block;flex:none;width:1.75rem;height:1.75rem;background-color:var(--rl-ic,#047A48);-webkit-mask:var(--rl-sprite) var(--p,0 0)/600% 600% no-repeat;mask:var(--rl-sprite) var(--p,0 0)/600% 600% no-repeat}
+.rl-i-search{--p:0% 0%}.rl-i-doc{--p:20% 0%}.rl-i-docs{--p:40% 0%}.rl-i-upload{--p:60% 0%}.rl-i-download{--p:80% 0%}.rl-i-pen{--p:100% 0%}.rl-i-chat{--p:0% 20%}.rl-i-chats{--p:20% 20%}.rl-i-sparkle{--p:40% 20%}.rl-i-check{--p:60% 20%}.rl-i-layout{--p:80% 20%}.rl-i-sliders{--p:100% 20%}.rl-i-folder{--p:0% 40%}.rl-i-briefcase{--p:20% 40%}.rl-i-chart{--p:40% 40%}.rl-i-shield{--p:60% 40%}.rl-i-users{--p:80% 40%}.rl-i-globe{--p:100% 40%}.rl-i-history{--p:0% 60%}.rl-i-target{--p:20% 60%}.rl-i-grid{--p:40% 60%}.rl-i-nodes{--p:60% 60%}.rl-i-calendar{--p:80% 60%}.rl-i-news{--p:100% 60%}.rl-i-book{--p:0% 80%}.rl-i-clock{--p:20% 80%}.rl-i-scale{--p:40% 80%}.rl-i-layers{--p:60% 80%}.rl-i-tag{--p:80% 80%}.rl-i-filter{--p:100% 80%}.rl-i-image{--p:0% 100%}.rl-i-heart{--p:20% 100%}.rl-i-home{--p:40% 100%}.rl-i-trend{--p:60% 100%}.rl-i-bolt{--p:80% 100%}.rl-i-award{--p:100% 100%}
+/* nav dropdowns */
+.navbar-dd-list{border-radius:4px!important}
+.navbar2_dropdown-link{border-radius:4px;transition:background-color .15s ease}
+.navbar2_dropdown-link:hover{background-color:rgba(255,255,255,.06)}
+.navbar2_dropdown-link.w--current,.navbar-dd-list .w--current{border-color:transparent!important;outline:0!important;box-shadow:none!important;background-color:rgba(255,255,255,.06)}
+.navbar2_dropdown-arrow{font-size:0;line-height:1;opacity:0;transform:translateX(-4px);transition:opacity .15s ease,transform .15s ease}
+.navbar2_dropdown-arrow::after{content:"\2192";font-size:1rem;font-weight:300}
+.navbar2_dropdown-link:hover .navbar2_dropdown-arrow{opacity:.7;transform:none}
+.navbar2_dropdown-link .icon-embed-xsmall{width:1.25rem;height:1.25rem;margin-top:.125rem;opacity:.72;transition:opacity .15s ease}
+.navbar2_dropdown-link:hover .icon-embed-xsmall{opacity:1}
+.navbar_menu-button,.menu-icon2{border-color:transparent!important}
+/* feature rows: sans headings, icons, tablet two-up */
+.rich-text-flex-h3-md h3{font-family:Inter,sans-serif!important;font-weight:500!important;font-size:1.125rem!important;line-height:1.35!important;letter-spacing:-.01em!important}
+.w-richtext>h3>.rl-ico{margin-bottom:.875rem}
+@media screen and (min-width:768px) and (max-width:991px){.rl-textrow .w-richtext{grid-auto-flow:row!important;grid-template-rows:none!important;grid-template-columns:1fr 1fr!important;column-gap:2.5rem!important}.rl-textrow .w-richtext>:nth-child(1){grid-area:1/1}.rl-textrow .w-richtext>:nth-child(2){grid-area:2/1}.rl-textrow .w-richtext>:nth-child(3){grid-area:1/2}.rl-textrow .w-richtext>:nth-child(4){grid-area:2/2}.rl-textrow .w-richtext>:nth-child(5){grid-area:3/1;margin-top:1.5rem!important}.rl-textrow .w-richtext>:nth-child(6){grid-area:4/1}.rl-textrow .w-richtext>:nth-child(7){grid-area:3/2;margin-top:1.5rem!important}.rl-textrow .w-richtext>:nth-child(8){grid-area:4/2}}
+/* one content card site-wide (the blog card): gray fill, no frame, topic line, sans title, three-line summary, date */
+.card-wr{background-color:#F5F6F5!important;border:0!important;box-shadow:none!important;border-radius:4px!important;gap:.75rem!important;transition:background-color .2s ease}
+.card-wr:hover{background-color:#EEF0EE!important}
+.card-wr .card-image-wr{border-radius:4px!important;aspect-ratio:3/2;margin-bottom:.5rem!important}
+.card-wr .card-image-wr img{width:100%;height:100%;object-fit:cover}
+.card-wr .card-image-overlay{display:none!important}
+.pf-kicker{margin:0;font-size:.8125rem;line-height:1.3;font-weight:600;letter-spacing:0;text-transform:none;color:#047A48}
+.card-wr .heading-xs{margin:0;font-weight:400!important;font-size:1.4375rem;line-height:1.22;letter-spacing:-.02em;color:#13251A;transition:color .2s ease}
+a.card-wr:hover .heading-xs{color:#047A48}
+.card-wr .paragraph-rg{margin:0;font-size:.9375rem;line-height:1.55;color:#4A524D;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+a.card-wr .button-primary{display:none!important}
+.pf-when{font-size:.8125rem;color:#5A625D}
+/* buttons on white are filled, never outlined */
+.button-primary[class*="w-variant-d1a1a43c"],.button-primary.swiper-btn-prev,.button-primary.swiper-btn-next,.w-pagination-next,.w-pagination-previous{background-color:#EEF0EE!important;border-color:transparent!important;color:#0E1C15!important;box-shadow:none!important}
+.button-primary[class*="w-variant-d1a1a43c"]:hover,.button-primary.swiper-btn-prev:hover,.button-primary.swiper-btn-next:hover,.w-pagination-next:hover,.w-pagination-previous:hover{background-color:#E1E4E1!important}
+.button-primary[class*="w-variant-d1a1a43c"] .icon-green,.button-primary[class*="swiper-btn"] .icon-green{color:#0E1C15!important}
+/* type: one eyebrow, h2s never at the H1 size, one ink for headings, no bold sans titles */
+.eyebrow,.text-style-tagline,.rl-strip-label{font-size:.75rem!important;font-weight:600!important;letter-spacing:.1em!important}
+.why-stat,.rl-strip-label,.rl-strip-link:hover{color:#047A48!important}
+h2.heading-xxl{font-size:var(--_typography-jul-2026---heading-xl--text-size)!important;letter-spacing:-.025em!important}
+.heading-style-h5{color:#14271C!important}
+.heading-xs.text-weight-bold{font-weight:500!important}
+[class*="block-quote"]{font-family:Newsreader,Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em}
+/* no orphan lines: headings balance, body copy avoids a lone last word */
+h1,h2,h3,h4,h5,h6,[class*="heading-"],.pf-kicker,blockquote,.quote{text-wrap:balance}
+p,li{text-wrap:pretty}
+/* flat on white: no drop shadows, no dark table frames */
+.flip-card-front,.flip-card-back,.event-participant-card{box-shadow:none!important;background-color:#F5F6F5!important}
+.w-richtext table{border-collapse:collapse}
+.w-richtext th,.w-richtext td{border:0!important;border-bottom:1px solid #E1E4E1!important}
+.w-richtext th{border-bottom-color:#13251A!important}
+/* quotes without a portrait */
+.quote-author-img:not([src]),.quote-author-img[src=""]{display:none!important}
+/* advisory board (about): photo treatment only. Layout, type and spacing live in Webflow classes (.adv-compact, .adv-formerly), approved by Ken Nov 14 2026 */
+#advisory-board .about-team-img-wr{width:100%!important;height:auto!important;aspect-ratio:4/5;border-radius:4px!important;overflow:hidden;background-color:#ECEEEC}
+#advisory-board .about-team-img{width:100%!important;height:100%!important;object-fit:cover;object-position:50% 20%;border-radius:0!important;filter:grayscale(1);transition:filter .3s ease}
+#advisory-board .about-team_item:hover .about-team-img,.rl-adv-card:hover .rl-adv-img{filter:none}
+/* advisors (home): same heading size and serif names as the About board */
+.rl-adv-title{font-size:var(--_typography-jul-2026---heading-xl--text-size)!important;letter-spacing:-.025em!important;color:#14271C!important}
+.rl-adv .rl-adv-name{font-family:Newsreader,Georgia,serif!important;font-weight:400!important;font-size:1.4375rem!important;line-height:1.2!important;letter-spacing:-.01em!important}
+/* icons: one thin-line set, no tiles. Older tile and raster icon images are drawn from the sprite instead (matched by asset) */
+.animated-bg-section,.rl-dark{--rl-ic:#9FE0AC}
+:is(img[src*="icon-hiw-"],img[src*="icon-tile-"],img[src*="68afe864b869a3e6f5c010da"],img[src*="68afea35e2bbff3f1f728e75"],img[src*="68afea3ff7ad2345ec982f33"],img[src*="68afea497311e10abc3d9b53"],img[src*="68afea7054f1e969bf3f06d5"],img[src*="68afddb70b1a35cdf21b4287"],img[src*="689a893f6cea0465d40accfe"],img[src*="689a893f91e3807b05d82f2e"],img[src*="689a7bcef5bcb41edea524f8"],img[src*="689a6f418ba7b61da685fab8"],img[src*="689a6f41fde7cde53f93ba5a"]){box-sizing:border-box!important;flex:none;width:1.75rem!important;height:1.75rem!important;min-width:0!important;max-width:none!important;padding:0 0 0 1.75rem!important;border-radius:0!important;filter:none!important;opacity:1!important;background-color:var(--rl-ic,#047A48);-webkit-mask:var(--rl-sprite) var(--p,0 0)/600% 600% no-repeat;mask:var(--rl-sprite) var(--p,0 0)/600% 600% no-repeat}
+img[src*="icon-hiw-start-claim"],img[src*="icon-tile-file."]{--p:20% 0%}
+img[src*="icon-hiw-sliders"]{--p:100% 20%}
+img[src*="icon-hiw-scan"],img[src*="icon-tile-search-doc"],img[src*="68afe864b869a3e6f5c010da"],img[src*="689a893f6cea0465d40accfe"]{--p:0% 0%}
+img[src*="icon-hiw-checklist"]{--p:60% 20%}
+img[src*="icon-tile-files"]{--p:40% 0%}
+img[src*="icon-tile-target"]{--p:20% 60%}
+img[src*="icon-tile-layers"],img[src*="68afea497311e10abc3d9b53"]{--p:60% 80%}
+img[src*="icon-tile-briefcase"],img[src*="689a893f91e3807b05d82f2e"]{--p:20% 40%}
+img[src*="icon-tile-branch"]{--p:60% 60%}
+img[src*="68afea35e2bbff3f1f728e75"],img[src*="689a6f41fde7cde53f93ba5a"]{--p:40% 60%}
+img[src*="68afea3ff7ad2345ec982f33"],img[src*="689a6f418ba7b61da685fab8"]{--p:100% 0%}
+img[src*="68afea7054f1e969bf3f06d5"]{--p:80% 0%}
+img[src*="68afddb70b1a35cdf21b4287"]{--p:40% 80%}
+img[src*="689a7bcef5bcb41edea524f8"]{--p:0% 40%}
+.content-center:has(>img[src*="icon-hiw-"]){margin:1rem 0 0 1rem!important;align-items:flex-start!important}
+/* certification badges: no disc behind the icon */
+.circular-icon-wr{background-color:transparent!important;box-shadow:none!important;width:auto!important;height:auto!important}
+/* security cards: lighter fill, icon above the heading */
+.grid-item[class*="w-variant-16de968c"]{background-color:#F5F6F5!important}
+.grid-item>.rl-ico{margin-bottom:.5rem}
+/* demo split on small laptops and landscape tablets */
+@media screen and (min-width:992px) and (max-width:1279px){.demo-copy{padding-right:2.5rem!important}.demo-quotes{grid-template-columns:1fr!important}.demo-stat-num{font-size:1.25rem!important}}
+/* motion: still background in every locale; logo rows pause under reduced motion */
+.animated-bg canvas{display:none!important}
+.animated-bg *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.track-horizontal,.track-horizontal-reverse,.tools-marquee-row{animation-play-state:paused!important}}
+/* v6: Solutions pages follow the system. Icons without tiles, one column and a 36px h2 on small screens, and the home glow holds still */
+.pfs .ri,.pfs .wi,.pfs .pri{background:transparent!important;width:auto!important;height:auto!important;justify-content:flex-start!important}
+.pfs .ri svg,.pfs .wi svg{width:28px;height:28px}
+.pfs .pri svg{width:24px;height:24px}
+.hp-glow{animation:none!important}
+@media (max-width:900px){.pfs .g12{grid-template-columns:minmax(0,1fr)!important;column-gap:0!important}.pfs h2{font-size:2.25rem!important;line-height:1.12!important}}
+/* v7: touch targets on phones, skip link */
+@media (max-width:767px){.footer-link{padding-top:.625rem!important;padding-bottom:.625rem!important}.footer-links{row-gap:0!important}.navbar-dd-toggle{min-height:2.75rem;display:flex;align-items:center}a.button-primary.tertiary{min-height:2.75rem}}
+.rl-skip{position:fixed;left:1rem;top:-5rem;z-index:10000;padding:.75rem 1.25rem;border-radius:999px;background:#fff;color:#0E1C15;font-weight:500;text-decoration:none;transition:top .15s ease}
+.rl-skip:focus{top:1rem}
+#main:focus{outline:0}
+/* v8: home advisors on phones show four names, then the link to the full board */
+@media (max-width:479px){.hp-adv-i~.hp-adv-i~.hp-adv-i~.hp-adv-i~.hp-adv-i{display:none!important}}
+/* v9: advisory board logos sit under the role on every screen size (an element-level phone setting had pinned them above the photo) */
+#advisory-board .about-team-logo{order:0!important}
+/* v9: Solutions hero art is centered in its box on phones, with less empty space under it */
+@media (max-width:767px){.sol-art-img{object-position:center center!important}.sol-hero-grid{padding-bottom:1.5rem!important}}
+/* v10: phone fixes. Read more followed by Case studies shares one gap; demo proof is a glass stat panel and one quote; nav dropdown highlight has room left of the icon */
+@media (max-width:767px){.section-wr:has(a.card-wr[href*="/blog/"])+.section-wr:has(.swiper-btn-next){padding-top:0!important}.demo-stats{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);border:0!important;border-radius:4px;padding:1.25rem!important;gap:0!important;-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%)}.demo-stat{padding:.875rem 0;border-top:1px solid rgba(255,255,255,.12)}.demo-stat:first-child{padding-top:0;border-top:0}.demo-stat:last-child{padding-bottom:0}.demo-stat-num{color:#9FE0AC!important}.demo-quotes .demo-q:first-child{display:none}.demo-q{padding-left:1rem;border-left:1px solid rgba(159,224,172,.55)}}
+@media (max-width:991px){.navbar2_dropdown-link{padding-left:.75rem!important;padding-right:.75rem!important;margin-left:-.75rem;margin-right:-.75rem}}
+/* v11: on phones every icon sits on the same line as its heading (security and module cards, how-it-works cards, workflow tiles, Solutions cards) */
+@media (max-width:767px){.grid-item:has(>.icon-wr-with-bg){display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:.75rem;align-items:center}.grid-item:has(>.icon-wr-with-bg)>*{grid-column:1/-1}.grid-item>.rl-ico,.grid-item>.icon-wr-with-bg{grid-column:1;margin-bottom:0!important}.grid-item>.rl-ico+.heading-xs,.grid-item>.icon-wr-with-bg+.heading-xs{grid-column:2}.grid-item:has(>.content-center>.icon-1x1-lg){display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:.75rem;row-gap:.625rem;align-items:center;padding:1.5rem 1.375rem 1.375rem!important}.grid-item:has(>.content-center>.icon-1x1-lg)>.content-center{grid-column:1;margin:0!important}.grid-item:has(>.content-center>.icon-1x1-lg)>.grid-item-inner{display:contents}.grid-item:has(>.content-center>.icon-1x1-lg)>.grid-item-inner>*{grid-column:1/-1}.grid-item:has(>.content-center>.icon-1x1-lg)>.grid-item-inner>.heading-xs{grid-column:2}.grid-item.content-center:has(>.icon-1x1-md){flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:.75rem!important;padding:1rem 1.375rem!important}.sol-card:has(>.sol-ri){display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:.75rem;align-items:center}.sol-card:has(>.sol-ri)>*{grid-column:1/-1}.sol-card>.sol-ri{grid-column:1;margin-bottom:.75rem!important}.sol-card>.sol-ri+.sol-h3{grid-column:2}}
+/* v12: same on the Solutions "why" rows */
+@media (max-width:767px){.sol-why>div:has(>.sol-wi){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.75rem;align-items:center}.sol-why>div:has(>.sol-wi)>*{grid-column:1/-1}.sol-why>div>.sol-wi{grid-column:1;margin-bottom:.75rem!important}.sol-why>div>.sol-wi+.sol-h3{grid-column:2}}
+</style>
+<script>
+(function(){
+  /* one font source: the site hosts Inter and Newsreader itself, so a second copy from Google Fonts is dropped before it downloads */
+  try{var fo=new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType!==1)return;if(n.tagName==='LINK'&&/fonts\.googleapis\.com/.test(n.href||''))n.parentNode&&n.parentNode.removeChild(n);else if(n.querySelectorAll)[].forEach.call(n.querySelectorAll('link[href*="fonts.googleapis.com"]'),function(l){l.parentNode&&l.parentNode.removeChild(l)})})})});fo.observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('load',function(){fo.disconnect()})}catch(e){}
+  var R=[[/chat/i,'chat'],[/download|export/i,'download'],[/upload|bring|materials|import/i,'upload'],[/search|retriev|prior art/i,'search'],[/filter/i,'filter'],[/template|field|workspace built/i,'layout'],[/version|track/i,'history'],[/workspace|project/i,'folder'],[/matter|client/i,'briefcase'],[/audit|privacy|secur|governance|access/i,'shield'],[/report|usage|analytic|score/i,'chart'],[/classif|taxonom|categor/i,'tag'],[/\bdates?\b|deadline/i,'calendar'],[/handoff|lifecycle|integrat/i,'nodes'],[/word|editor|\bedit|draft/i,'pen'],[/summary|document/i,'doc'],[/insight|strateg/i,'target'],[/group|chart|limitation|mapping/i,'grid'],[/control|structure|rules|custom|setting/i,'sliders'],[/review|submit|verif/i,'check'],[/team|collab|shar/i,'users'],[/language|jurisdiction|global/i,'globe'],[/scale|bulk|portfolio/i,'layers']];
+  function ico(t){for(var i=0;i<R.length;i++)if(R[i][0].test(t))return R[i][1];return 'sparkle'}
+  var C=[[/encrypt/i,'shield'],[/segregat/i,'layers'],[/monitor/i,'clock'],[/assessment/i,'award'],[/operations/i,'check'],[/privacy/i,'users']];
+  function icoC(t){for(var i=0;i<C.length;i++)if(C[i][0].test(t))return C[i][1];return ico(t)}
+  function cards(){document.querySelectorAll('.grid-item').forEach(function(gi){var w=gi.querySelector(':scope > .icon-wr-with-bg'),h=gi.querySelector(':scope > .heading-xs');if(!w||!h||getComputedStyle(w).display!=='none'||gi.querySelector('.rl-ico'))return;var s=document.createElement('span');s.className='rl-ico rl-i-'+icoC(h.textContent);s.setAttribute('aria-hidden','true');gi.insertBefore(s,h)})}
+  /* blog cards outside the blog listing get the same topic line and date as /blog */
+  function rm(){var cs=[].slice.call(document.querySelectorAll('a.card-wr[href*="/blog/"]')).filter(function(c){return !c.closest('[fs-list-element]')});if(!cs.length)return;var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function go(){fetch('/blog').then(function(r){return r.text()}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html');
+      var M={};[].slice.call(d.querySelectorAll('.w-dyn-item')).forEach(function(it){var a=it.querySelector('a.card-wr');if(a)M[a.getAttribute('href')]=[(it.querySelector('[fs-list-field="practice"]')||{}).textContent||'',(it.querySelector('[fs-list-field="date"]')||{}).textContent||'']});
+      cs.forEach(function(c){if(c.getAttribute('data-pf'))return;c.setAttribute('data-pf','1');var href=c.getAttribute('href'),m=M[href]||['',''],h=c.querySelector('.heading-xs'),tags=m[0].split(',').map(function(s){return s.trim()}).filter(Boolean);
+        if(tags.length&&h){var p=document.createElement('p');p.className='pf-kicker';p.textContent=tags.slice(0,2).join(' · ');h.parentNode.insertBefore(p,h)}
+        var ft=c.querySelector('.margin-top-auto'),dt=new Date(m[1].trim());if(ft&&m[1].trim()&&!isNaN(dt)){var s=document.createElement('span');s.className='pf-when';s.textContent=MON[dt.getMonth()]+' '+dt.getDate()+', '+dt.getFullYear();ft.appendChild(s)}})}).catch(function(){})}
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){for(var k=0;k<es.length;k++)if(es[k].isIntersecting){io.disconnect();go();break}},{rootMargin:'1500px'});io.observe(cs[0])}else go()}
+  /* demo form: sentence case labels and the site's one call to action (display only; field names sent to the form service are unchanged) */
+  function fl(){var f=document.getElementById('patlytics-demo-form');if(!f)return;var M={'First Name':'First name','Last Name':'Last name','Work Email':'Work email','Request a Demo':'Book a Demo'};[].slice.call(f.querySelectorAll('label,button[type="submit"]')).forEach(function(l){var w=document.createTreeWalker(l,4),n;while(n=w.nextNode()){var x=n.nodeValue.trim();if(M[x])n.nodeValue=n.nodeValue.replace(x,M[x])}});[].slice.call(f.querySelectorAll('input[placeholder]')).forEach(function(i){if(M[i.placeholder])i.placeholder=M[i.placeholder]})}
+  /* older browsers without balanced wrapping: keep the last two words of a heading together */
+  function nb(){if(window.CSS&&CSS.supports&&CSS.supports('text-wrap','balance'))return;[].slice.call(document.querySelectorAll('h1,h2,h3,.heading-xs')).forEach(function(el){var w=document.createTreeWalker(el,4),n,last=null;while(n=w.nextNode()){if(n.nodeValue.trim())last=n}if(!last)return;var v=last.nodeValue.replace(/\s+$/,''),i=v.lastIndexOf(' ');if(i<1)return;var a=v.slice(0,i),b=v.slice(i+1),p=a.slice(a.lastIndexOf(' ')+1);if((p+b).length>22)return;last.nodeValue=a+' '+b})}
+  /* sentence case for names and labels still stored in title case (display only) */
+  function sc(){var M={'In-House IP Teams':'In-house IP teams','Law Firms':'Law firms','IP Boutiques & Mid-Size Firms':'IP boutiques & mid-size firms','Life Sciences & Biotech':'Life sciences & biotech','Semiconductors & Electronics':'Semiconductors & electronics','Telecom & Standards':'Telecom & standards','Automotive & Mobility':'Automotive & mobility','Chemicals & Materials':'Chemicals & materials','Consumer Products & Manufacturing':'Consumer products & manufacturing','Prep & Prosecution':'Prep & prosecution','Portfolio Management':'Portfolio management','Licensing & Transactions':'Licensing & transactions','See Open Roles':'See open roles','Read Full Case Study':'Read the case study','Show More':'Show more','About Us':'About us','Security Overview':'Security overview','Trust & Security':'Trust & security','Whistleblower Hotline':'Whistleblower hotline','Log In':'Log in'};var w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode()){var v=n.nodeValue,x=v.replace(/\s+/g,' ').trim();if(x&&M.hasOwnProperty(x)){var t=M[x],a=v.search(/\S/),core=v.slice(a).replace(/\s+$/,''),o='';if(core.length===t.length){for(var k=0;k<t.length;k++)o+=/\s/.test(core.charAt(k))?core.charAt(k):t.charAt(k)}else o=t;n.nodeValue=v.slice(0,a)+o+v.slice(a+core.length)}}}
+  /* accessibility: skip link, a main landmark on every page, names for fields that only have a placeholder */
+  function ax(){var m=document.querySelector('main,[role="main"]')||document.querySelector('.main-wr')||document.querySelector('.page-wr');if(m){if(!m.id)m.id='main';if(m.tagName!=='MAIN'&&!m.getAttribute('role'))m.setAttribute('role','main');if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');if(!document.querySelector('.rl-skip')){var a=document.createElement('a');a.className='rl-skip';a.href='#'+m.id;a.textContent='Skip to content';document.body.insertBefore(a,document.body.firstChild)}}[].forEach.call(document.querySelectorAll('input[type="email"],input[type="text"],input[type="tel"],textarea,select'),function(i){if(i.getAttribute('aria-label')||i.getAttribute('aria-labelledby')||i.closest('label')||(i.id&&document.querySelector('label[for="'+i.id+'"]')))return;var t=i.type==='email'?'Email address':(i.getAttribute('placeholder')||i.getAttribute('name'));if(t)i.setAttribute('aria-label',t)})}
+  function run(){document.querySelectorAll('.flex-container').forEach(function(fc){var col=fc.querySelector('.flex-column.order-first');if(!col||getComputedStyle(col).display!=='none')return;fc.classList.add('rl-textrow');fc.querySelectorAll('.w-richtext > h3').forEach(function(h){if(h.querySelector('.rl-ico'))return;var s=document.createElement('span');s.className='rl-ico rl-i-'+ico(h.textContent);s.setAttribute('aria-hidden','true');h.insertBefore(s,h.firstChild)})});cards();rm();fl();nb();sc();ax();setTimeout(fl,1500);setTimeout(sc,1500);setTimeout(ax,1500)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>

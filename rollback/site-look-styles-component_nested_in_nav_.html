@@ -1,0 +1,278 @@
+<style id="c2-styles">
+/* Site look: the one stylesheet for the refreshed look. Edit here only; no script adds site-wide styles.
+   Order matters: later rules win ties. Behaviour lives in "Site look behaviour" in the footer component.
+   The short script after this block only makes the grain texture (--c2n) used by the grounds below. */
+/* ==== Grounds: grain gradients for heroes (c2g0), feature bands (c2g1, c2g2) and the footer (c2g3) ==== */
+html:not(#z) .c2g0{background-size:var(--c2z) var(--c2z),100% var(--c2h,100%),100% var(--c2h,100%),100% var(--c2h,100%)!important;background-position:0 0,0 var(--c2y,0),0 var(--c2y,0),0 var(--c2y,0)!important;background-repeat:repeat,no-repeat,no-repeat,no-repeat!important;background-blend-mode:normal!important;background-image:var(--c2n),radial-gradient(85% 95% at 4% 0,rgba(90,230,151,0.46) 0%,rgba(90,230,151,0.41) 20%,rgba(90,230,151,0.30) 40%,rgba(90,230,151,0.16) 60%,rgba(90,230,151,0.05) 80%,rgba(90,230,151,0.00) 100%),radial-gradient(100% 110% at 100% 100%,rgba(1,5,3,0.92) 0%,rgba(1,5,3,0.83) 20%,rgba(1,5,3,0.60) 40%,rgba(1,5,3,0.32) 60%,rgba(1,5,3,0.09) 80%,rgba(1,5,3,0.00) 100%),linear-gradient(165deg,#26724D,#1D543A 35%,#143727 68%,#0D2016)!important}
+html:not(#z) .c2g1{background-size:var(--c2z) var(--c2z),100% var(--c2h,100%),100% var(--c2h,100%),100% var(--c2h,100%)!important;background-position:0 0,0 var(--c2y,0),0 var(--c2y,0),0 var(--c2y,0)!important;background-repeat:repeat,no-repeat,no-repeat,no-repeat!important;background-blend-mode:normal!important;background-image:var(--c2n),radial-gradient(95% 110% at 0 0,rgba(90,221,157,0.42) 0%,rgba(90,221,157,0.38) 20%,rgba(90,221,157,0.27) 40%,rgba(90,221,157,0.15) 60%,rgba(90,221,157,0.04) 80%,rgba(90,221,157,0.00) 100%),radial-gradient(80% 100% at 100% 100%,rgba(2,27,33,0.88) 0%,rgba(2,27,33,0.79) 20%,rgba(2,27,33,0.57) 40%,rgba(2,27,33,0.31) 60%,rgba(2,27,33,0.09) 80%,rgba(2,27,33,0.00) 100%),linear-gradient(135deg,#236C4D,#1C5643 55%,#144C4F)!important}
+html:not(#z) .c2g2{background-size:var(--c2z) var(--c2z),100% var(--c2h,100%),100% var(--c2h,100%),100% var(--c2h,100%)!important;background-position:0 0,0 var(--c2y,0),0 var(--c2y,0),0 var(--c2y,0)!important;background-repeat:repeat,no-repeat,no-repeat,no-repeat!important;background-blend-mode:normal!important;background-image:var(--c2n),radial-gradient(100% 120% at 100% 0,rgba(76,192,146,0.44) 0%,rgba(76,192,146,0.40) 20%,rgba(76,192,146,0.29) 40%,rgba(76,192,146,0.15) 60%,rgba(76,192,146,0.04) 80%,rgba(76,192,146,0.00) 100%),linear-gradient(160deg,#1F6046,#174C3A 58%,#114040)!important}
+html:not(#z) .c2g3{background-size:var(--c2z) var(--c2z),100% var(--c2h,100%),100% var(--c2h,100%),100% var(--c2h,100%)!important;background-position:0 0,0 var(--c2y,0),0 var(--c2y,0),0 var(--c2y,0)!important;background-repeat:repeat,no-repeat,no-repeat,no-repeat!important;background-blend-mode:normal!important;background-image:var(--c2n),radial-gradient(110% 70% at 0 0,rgba(44,120,86,0.40) 0%,rgba(44,120,86,0.36) 20%,rgba(44,120,86,0.26) 40%,rgba(44,120,86,0.14) 60%,rgba(44,120,86,0.04) 80%,rgba(44,120,86,0.00) 100%),radial-gradient(120% 80% at 100% 100%,rgba(16,78,90,0.55) 0%,rgba(16,78,90,0.50) 20%,rgba(16,78,90,0.36) 40%,rgba(16,78,90,0.19) 60%,rgba(16,78,90,0.06) 80%,rgba(16,78,90,0.00) 100%),linear-gradient(180deg,#164739,#113D3C)!important}
+.animated-bg>div,.pp-gr,.hf-gr{opacity:0!important}
+.sol-page,.pp,.pfs{background-color:transparent!important}
+
+/* ==== Hero layout: two-part hero, headline sizes, left alignment ==== */
+.c2br{display:none}
+@media(min-width:1200px){.c2br{display:inline}.content-center.max-width-content-lg:has(>h1+.max-width-400){display:grid!important;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;column-gap:96px;justify-items:start;max-width:none!important;width:100%}.content-center.max-width-content-lg:has(>h1+.max-width-400)>h1{grid-area:1/1/3/2;margin:0!important}:lang(en) .content-center.max-width-content-lg:has(>h1+.max-width-400)>h1{font-size:72px!important;line-height:1.04!important}.content-center.max-width-content-lg:has(>h1+.max-width-400)>.max-width-400{grid-area:1/2;max-width:none!important;margin:0!important}.content-center.max-width-content-lg:has(>h1+.max-width-400)>.button-group{grid-area:2/2;margin:0!important}}
+.content-center.max-width-content-lg:has(>h1+.max-width-400),.content-center.max-width-content-lg:has(>h1+.max-width-400) *{text-align:left!important}
+.content-center.max-width-content-lg:has(>h1+.max-width-400){align-items:flex-start!important}
+.content-center.max-width-content-lg:has(>h1+.max-width-400)>.button-group{justify-content:flex-start!important}
+@media(min-width:992px){.pd2-hero .g.top{align-items:start!important}.pd2-hero .g.top>div:last-child{padding-top:53px}}
+.sol-cards{gap:36px 40px!important}
+.sol-cards .sol-card{background:none!important;border-radius:0!important;border-top:1px solid #E1E4E1;padding:28px 0 0!important}
+.sol-card .sol-chips p{gap:8px 20px!important}
+.sol-card .sol-chips a{min-height:0!important;padding:0!important;background:none!important;border-radius:0!important;font-size:14px!important;font-weight:600!important;color:#047A48!important;box-shadow:none!important;gap:5px!important}
+.sol-card .sol-chips a::before{display:none!important}
+.sol-card .sol-chips a::after{content:"\2197";transition:transform .25s ease}
+.sol-card .sol-chips a:hover::after{transform:translate(2px,-2px)}
+
+/* ==== Figure sheets: leader lines, numerals, sheet padding ==== */
+@media(min-width:992px){.hpu-panel.c2sh{padding-left:80px!important;padding-right:80px!important;min-height:592px!important}.hpu-panel.c2sh .hpu{zoom:.877}.pd2 .pan.c2sh{padding-left:80px!important;padding-right:80px!important}}
+.c2ld{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.c2ld path{fill:none;stroke:rgba(255,255,255,.8);stroke-width:1.1;stroke-linecap:round}
+.c2ld text{font:600 13px Inter,system-ui,sans-serif;fill:rgba(255,255,255,.92)}
+.c2ld circle{fill:rgba(255,255,255,.95)}
+.c2num{font-size:.78em;font-weight:600;color:#047A48;white-space:nowrap;font-variant-numeric:tabular-nums}
+.c2off .c2num{display:none}
+@media(max-width:991px){.c2ld,.c2num{display:none}}
+@media(prefers-reduced-motion:no-preference){.c2ld path{stroke-dasharray:1;stroke-dashoffset:1}.c2ld text,.c2ld circle{opacity:0}.c2in .c2ld path{animation:c2dr .8s ease .2s forwards}.c2in .c2ld text,.c2in .c2ld circle{animation:c2fd .4s ease .1s forwards}.c2in .c2ld circle{animation-delay:.9s}}
+@keyframes c2dr{to{stroke-dashoffset:0}}
+@keyframes c2fd{to{opacity:1}}
+
+/* ==== Template pages: two-part closing band, left-aligned section heads, hairline columns, text links ==== */
+@media(min-width:992px){.animated-bg-section .content-center.max-width-content-lg:has(>h2+.max-width-400){display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:72px;justify-items:start;max-width:none!important;width:100%}.animated-bg-section .content-center.max-width-content-lg:has(>h2+.max-width-400)>h2{grid-area:1/1/3/2;margin:0!important}.animated-bg-section .content-center.max-width-content-lg:has(>h2+.max-width-400)>.max-width-400{grid-area:1/2;max-width:none!important;margin:0!important}.animated-bg-section .content-center.max-width-content-lg:has(>h2+.max-width-400)>.button-group{grid-area:2/2;margin:0!important}.sol-wrap.is-sol-cta{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:72px;align-items:start;text-align:left!important;max-width:1280px!important}.sol-wrap.is-sol-cta>h2{grid-row:1/span 2;text-align:left!important;margin:0!important}.sol-wrap.is-sol-cta>p{text-align:left!important;margin:0 0 24px!important;max-width:none!important}.sol-wrap.is-sol-cta>a{justify-self:start}}
+.animated-bg-section .content-center.max-width-content-lg:has(>h2+.max-width-400),.animated-bg-section .content-center.max-width-content-lg:has(>h2+.max-width-400) *,.section-wr>.container-wr>.content-center:not(:has(>h1)),.section-wr>.container-wr>.content-center:not(:has(>h1)) *{text-align:left!important}
+.animated-bg-section .content-center.max-width-content-lg:has(>h2+.max-width-400),.section-wr>.container-wr>.content-center:not(:has(>h1)){align-items:flex-start!important;margin-left:0!important}
+.animated-bg-section .content-center.max-width-content-lg:has(>h2+.max-width-400)>.button-group,.section-wr>.container-wr>.content-center:not(:has(>h1)) .security-group{justify-content:flex-start!important}
+.animated-bg-section:has(>.logo-wr)~.animated-bg-section>.logo-wr,.main-wr:has(.pp-trust) .animated-bg-section>.logo-wr{display:none!important}
+.section-wr:not(.animated-bg-section) ._3-col-grid>.grid-item{background:none!important;border-radius:0!important;border-top:1px solid #E1E4E1;padding:24px 24px 8px 0!important}
+.section-wr:has(.why-stat){background:#fff!important}
+._4-col-grid>.grid-item:has(.why-stat){border-top:1px solid #E1E4E1;padding-top:20px}
+html:not(#z) .why-stat{border-top:0!important;padding-top:0!important}
+.flex-container>.button-group>a.button-primary{background:#fff!important;border:1px solid #D5DAD6!important}
+.sol-also-chips a,a.pp-chip{background:none!important;border:0!important;padding:0!important;min-height:0!important;color:#047A48!important;font-weight:600!important}
+.sol-also-chips a::after,a.pp-chip::after{content:" \2197"}
+.sol-also-chips p{gap:8px 22px!important}
+
+/* ==== Figure sheets: frame, product window shadow, figure tag ==== */
+.c2sh{position:relative;background-size:auto,var(--c2z) var(--c2z),auto!important;background-blend-mode:normal!important}
+.c2sh::before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.34);border-radius:2px;pointer-events:none}
+.c2sh .hpu{zoom:.9}
+.c2sh .hpu,.c2sh .py-win,.c2sh .ui,.c2sh .pp-ui{box-shadow:0 36px 72px -36px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.14)!important}
+.pfy.c2sh{padding-bottom:86px!important}
+.pan.c2sh{padding-bottom:82px!important}
+.pp-panel.c2sh{padding-bottom:78px!important}
+.c2num{border-radius:3px;transition:background .2s}
+.c2num:hover{background:#DDF1E2}
+.c2ld .c2hi{stroke:#fff;stroke-width:2.2}
+.c2sh .c2tb{position:absolute;right:30px;bottom:30px;z-index:3;display:block;margin:0!important;border:1px solid rgba(255,255,255,.26);border-radius:4px;padding:9px 14px 8px!important;color:#FBFAF5!important;font-size:12px!important;font-weight:500!important;line-height:1.4!important;letter-spacing:.08em!important;background:linear-gradient(180deg,rgba(28,62,44,.5),rgba(18,44,32,.42));box-shadow:inset 0 1px 0 rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+.pf-arr,a i[aria-hidden]{display:inline-block;transition:transform .25s ease}
+a:hover .pf-arr{transform:translate(2px,-2px)}
+a:hover>i[aria-hidden]{transform:translateX(3px)}
+@media(min-width:992px){.pd2-hero .g.top{align-items:start!important}.pd2-hero .g.top>div:last-child{padding-top:53px}}
+@media(max-width:767px){.c2sh{padding-bottom:62px!important}.c2sh::before{display:none}.c2sh .c2tb{right:14px;bottom:14px}.c2sh .hpu{zoom:1}}
+@media(prefers-reduced-motion:reduce){.pf-arr,a i[aria-hidden]{transition:none}}
+
+/* ==== Home: Agent band tabs and window ==== */
+.hf-ag[data-a="0"] .c2a1,.hf-ag[data-a="0"] .c2a2,.hf-ag[data-a="1"] .c2a0,.hf-ag[data-a="1"] .c2a2,.hf-ag[data-a="2"] .c2a0,.hf-ag[data-a="2"] .c2a1{display:none!important}
+.hf-hr[role]{position:relative;cursor:pointer}
+.hf-hr[role]::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:#9FE0AC;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.hf-hr.c2on::before{transform:scaleX(1)}
+.hf-hr[role] b{transition:color .2s ease}
+.hf-hr[role]:hover b,.hf-hr.c2on b{color:#9FE0AC}
+.hf-hr:focus-visible{outline:2px solid #9FE0AC;outline-offset:4px}
+.c2ab{padding:20px 18px}
+.c2ab .hpa-chart{zoom:.72;margin:0!important}
+.c2ab .hpa-ag{margin-bottom:10px}
+.c2ab .hpa-steps+.hpa-chart{margin-top:14px!important}
+.c2ab,.c2pop{animation:c2in .4s ease both}
+.c2pop{position:absolute;right:0;bottom:0;z-index:2;width:54%;padding:18px 20px;border:1px solid rgba(255,255,255,.18);border-radius:4px;background:rgba(14,28,21,.88);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);font-size:14px;line-height:1.5;color:#fff}
+.hf-ag .c2pop .hpa-card{all:unset;display:block}
+.hf-ag .c2pop .t{color:#fff;font-weight:600}
+.hf-ag .c2pop .m,.hf-ag .c2pop .hpa-vb span{color:rgba(255,255,255,.7)}
+.hf-ag .c2pop .hpa-ex{color:#fff}
+.hf-ag .c2pop .hpa-hl{background:rgba(159,224,172,.24);color:#fff}
+.hf-ag .c2pop .hpa-vb span:last-child{color:#9FE0AC}
+.hf-ag .c2pop p{margin:0;padding:9px 0;border-top:1px solid rgba(255,255,255,.14)}
+.hf-ag .c2pop p:first-child{border-top:0;padding-top:0}
+.hf-ag .c2pop p:last-child{padding-bottom:0}
+.hf-ag .c2pop p::before{content:"\2193";margin-right:10px;color:#9FE0AC}
+@media(max-width:767px){.c2pop{width:74%}}
+@keyframes c2in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.c2ab,.c2pop{animation:none}.hf-hr[role]::before{transition:none}}
+
+/* ==== Lists: filter tabs, row buttons, Show more (Blog, Events) ==== */
+.pf-chips{gap:8px 28px!important;border-top:1px solid #E1E4E1}
+.pf-chip{position:relative;background:none!important;border:0!important;border-radius:0!important;padding:14px 0 6px!important;min-height:0!important;height:auto!important;color:#5A625D!important;font-weight:500}
+.pf-chip span{color:inherit!important}
+.pf-chip::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:#047A48;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.pf-chip.is-on,.pf-chip.is-list-active,.pf-chip:hover{color:#13251A!important}
+.pf-chip.is-on::before,.pf-chip.is-list-active::before{transform:scaleX(1)}
+.pf-mon{text-transform:none!important;letter-spacing:0!important}
+.eyebrow.event{letter-spacing:0!important;font-weight:400!important}
+.w-pagination-wrapper:not(:has(.w-page-count)){justify-content:flex-start!important}
+.w-pagination-wrapper:not(:has(.w-page-count)) .w-pagination-next{background:#fff!important;border:1px solid #D5DAD6!important;color:#13251A!important}
+.w-pagination-wrapper:not(:has(.w-page-count)) .w-pagination-next:hover{border-color:#047A48!important}
+.w-pagination-wrapper:not(:has(.w-page-count)) .w-pagination-next .w-embed{transform:rotate(90deg)}
+body:has(.pf-dateblock) h2.heading-lg:not(.margin-bot-lg){font-size:28px!important;color:#5A625D!important}
+@media(min-width:992px){.card-wr:has(.pf-dateblock){grid-template-columns:80px 192px minmax(0,1fr) auto!important}.card-wr:has(.pf-dateblock)>.w-layout-vflex{display:flex!important;align-self:center;padding:0!important;margin:0!important}.card-wr:has(.pf-dateblock) [data-ev-cta]{display:inline-flex!important;align-items:center;gap:6px!important;min-height:36px!important;padding:0 16px!important;border:1px solid #D5DAD6;border-radius:999px!important;background:#fff!important;color:#13251A!important;font-size:13px!important;font-weight:500!important;white-space:nowrap}.card-wr:has(.pf-dateblock) [data-ev-cta] *{color:inherit!important}.card-wr:has(.pf-dateblock):hover [data-ev-cta]{border-color:#047A48}}
+
+/* ==== Events: hero block for the next In Practice session ==== */
+.w-pagination-wrapper:not(:has(.w-page-count)) .w-pagination-next{margin-left:0!important;padding:11px 20px!important;font-size:14px!important}
+.c2ev{padding-bottom:48px}
+.c2ek::before{content:"Next In Practice session"}
+:lang(ja) .c2ek::before{content:"次回の In Practice セッション"}
+:lang(ko) .c2ek::before{content:"다음 In Practice 세션"}
+:lang(zh) .c2ek::before{content:"下一場 In Practice 講座"}
+.c2ev a{display:grid;grid-template-columns:312px minmax(0,1fr) auto;align-items:start;padding:32px 0;border-top:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none}
+.c2ev p{margin:0}
+.c2ek{font-size:13px;font-weight:600;color:#9FE0AC;padding-bottom:10px}
+.c2ed{font-family:Newsreader,Georgia,serif;font-size:30px;line-height:1.1}
+.c2em{font-size:13px;line-height:1.5;color:rgba(255,255,255,.7);padding-top:10px}
+.c2et{font-size:30px;line-height:1.2;font-weight:500;max-width:560px;text-wrap:balance}
+.c2sp{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;max-width:580px;margin-top:24px}
+.c2sp div{padding:12px 0;border-top:1px solid rgba(255,255,255,.16);font-size:13px;line-height:1.5;color:rgba(255,255,255,.7)}
+.c2sp b{display:block;color:#fff;font-weight:600}
+.c2eb{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:999px;background:#fff;color:#13251A;font-size:14px;font-weight:500;white-space:nowrap}
+.c2ev a+a .c2ed,.c2ev a+a .c2et{font-size:22px}
+.c2ev a+a .c2sp{display:block;margin-top:8px}
+.c2ev a+a .c2sp div{display:inline;border:0;padding:0}
+.c2ev a+a .c2sp div+div::before{content:" \b7  "}
+.c2ev a+a .c2sp b{display:inline;font-weight:400;color:inherit}
+.c2ev a+a .c2sp b::after{content:", "}
+.c2ev a+a .c2eb{height:auto;padding:0;background:none;color:#9FE0AC}
+@media(max-width:991px){.c2ev a{grid-template-columns:1fr;gap:18px}.c2sp{grid-template-columns:1fr}.c2eb{justify-self:start}}
+
+/* ==== Events: labels per language ==== */
+.pf-chip:has(:checked){color:#13251A!important}
+.pf-chip:has(:checked)::before{transform:scaleX(1)}
+.c2ek::before{content:"Next In Practice session"}
+.c2eb::before{content:"Register\a0 "}
+:lang(ja) .c2ek::before{content:"次回の In Practice セッション"}
+:lang(ja) .c2eb::before{content:"登録する\a0 "}
+:lang(ko) .c2ek::before{content:"다음 In Practice 세션"}
+:lang(ko) .c2eb::before{content:"등록하기\a0 "}
+:lang(zh) .c2ek::before{content:"下一場 In Practice 講座"}
+:lang(zh) .c2eb::before{content:"立即報名\a0 "}
+
+/* ==== Agent star beside the word Agent ==== */
+.c2st{display:inline-block;width:.95em;height:.95em;margin:0 .14em 0 .04em;vertical-align:-.11em;fill:none;stroke:url(#c2s0);stroke-width:1.8;stroke-linejoin:round;overflow:visible}
+.c2st.d{stroke:url(#c2s1)}
+
+/* ==== Colorway: black-green closing band, footer under it, paper quote bands ==== */
+html:not(#z):not(#y) .c2gk{background-image:var(--c2n),radial-gradient(70% 90% at 100% 0,rgba(52,132,100,.26),rgba(52,132,100,0) 60%),linear-gradient(180deg,#07100C,#0A1A15 55%,#164739)!important;background-position:0 0!important;background-size:var(--c2z) var(--c2z),100% 100%,100% 100%!important;background-repeat:repeat,no-repeat,no-repeat!important}
+html:not(#z):not(#y) .c2gf{background-image:var(--c2n),radial-gradient(120% 80% at 100% 100%,rgba(16,78,90,.55),rgba(16,78,90,0) 70%),linear-gradient(180deg,#164739,#113D3C)!important;background-position:0 0!important;background-size:var(--c2z) var(--c2z),100% 100%,100% 100%!important;background-repeat:repeat,no-repeat,no-repeat!important}
+html:not(#z):not(#y) .c2gp{background-image:linear-gradient(rgba(247,248,246,.7),rgba(247,248,246,.7)),var(--c2n),radial-gradient(70% 90% at 100% 0,#fff,rgba(255,255,255,0) 60%),linear-gradient(160deg,#F7F8F6,#EDEFEC 58%,#E2E5E1)!important;background-position:0 0!important;background-size:100% 100%,var(--c2z) var(--c2z),100% 100%,100% 100%!important;background-repeat:no-repeat,repeat,no-repeat,no-repeat!important}
+.c2gk,.c2gp{position:relative;overflow:hidden;isolation:isolate}
+.c2gp,.c2gp *{color:#13251A!important;border-color:rgba(19,37,26,.16)!important}
+.c2gp a,.c2gp a *{color:#047A48!important}
+.c2gp .c2lk{filter:brightness(0)!important;opacity:.82}
+.c2gk .button-group{justify-content:flex-start!important}
+
+/* ==== Colorway: paper figure sheets with ink lines; lanes line motif ==== */
+html:not(#z) .c2sh{background-image:linear-gradient(rgba(247,248,246,.68),rgba(247,248,246,.68)),var(--c2n),linear-gradient(135deg,#FBFCFB,#EBEEEA 55%,#DCE0DB)!important}
+.c2sh::before{border-color:rgba(19,37,26,.2)!important}
+.c2ld path{stroke:rgba(19,37,26,.62)!important}
+.c2ld text{fill:#13251A!important}
+.c2ld circle{fill:#13251A!important}
+.c2ld .c2hi{stroke:#047A48!important}
+.c2sh .c2tb{color:#13251A!important;border-color:rgba(19,37,26,.14)!important;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.5))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important}
+.c2sh .hpu,.c2sh .py-win,.c2sh .ui,.c2sh .pp-ui{box-shadow:0 36px 72px -40px rgba(19,37,26,.4),0 2px 6px rgba(19,37,26,.1)!important}
+.c2ln{position:absolute;z-index:-1;width:820px;height:240px;overflow:visible;pointer-events:none}
+.c2ln path{fill:none;stroke-width:1;stroke-linecap:round}
+@media(prefers-reduced-motion:no-preference){.c2ln path{stroke-dasharray:1;stroke-dashoffset:1}.c2ln polygon{opacity:0}.c2ln.c2go path{animation:c2dr 1.6s cubic-bezier(.3,.7,.2,1) calc(var(--i)*70ms + .2s) forwards}.c2ln.c2go polygon{animation:c2fd .4s ease 1.5s forwards}}
+@media(max-width:991px){.c2ln{display:none}}
+
+/* ==== Motion: hairlines draw once ==== */
+@keyframes c2hw{to{background-size:100% 1px}}
+.c2hl{border-top-color:transparent!important;background-image:linear-gradient(var(--c2c),var(--c2c))!important;background-repeat:no-repeat!important;background-position:0 0!important;background-origin:border-box!important;background-clip:border-box!important;background-size:0 1px}
+.c2hl.c2go{animation:c2hw .9s cubic-bezier(.3,.7,.2,1) var(--c2d,0s) both}
+
+/* ==== Motion: product window rows reveal once ==== */
+.c2sq [data-c2r]{opacity:0!important;transform:translateY(8px)}
+.c2sq.c2go [data-c2r]{opacity:1!important;transform:none;transition:opacity .5s ease var(--c2d),transform .5s ease var(--c2d)}
+
+/* ==== Navigation: the current page's item keeps full strength ==== */
+.navbar-link.w--current{color:var(--_colors-jul-2026---text--primary-light)!important}
+
+/* ==== Languages: Japanese and Chinese headings break between phrases, not inside words. Chrome does Japanese itself; the site script "localephrases" marks the breaks elsewhere and for Chinese, and adds c2pb ==== */
+html:not(#z) :lang(ja) :is(h1,h2,h3){word-break:auto-phrase}
+html:not(#z) .c2pb{word-break:keep-all;overflow-wrap:break-word}
+
+/* ==== Phones: layout, type and tap areas under 768px. Page embeds load after this sheet, so each rule leads with html:not(#z) to win ==== */
+@media(max-width:767px){
+/* Module pages and Solutions hub rows: one column. Twelve columns need 352px for their gaps alone */
+html:not(#z) .pp-g12,html:not(#z) .pfs .prow{grid-template-columns:minmax(0,1fr)!important}
+html:not(#z) .pfs .prow{row-gap:12px!important}
+/* Module pages: type sizes set inline step down; a heading and its link stack. Scripts can rewrite an inline style with a space after the colon, so both spellings are matched */
+html:not(#z) h2.pp-serif:is([style*="font-size:48px"],[style*="font-size: 48px"]){font-size:36px!important}
+html:not(#z) p.pp-serif:is([style*="font-size:44px"],[style*="font-size: 44px"]){font-size:32px!important}
+html:not(#z) .pp-serif:is([style*="font-size:88px"],[style*="font-size: 88px"]){font-size:64px!important}
+html:not(#z) div:is([style*="justify-content:space-between"],[style*="justify-content: space-between"]):has(>h2.pp-serif){flex-wrap:wrap!important;align-items:flex-start!important;gap:12px 24px!important}
+/* Headings: a long word wraps instead of pushing the page sideways; Korean and Japanese module H1s scale to fit */
+html:not(#z) :is(h1,h2,h3){overflow-wrap:break-word}
+html:not(#z) :is(:lang(ko),:lang(ja)) h1.pp-h1{font-size:clamp(32px,9.4vw,44px)!important}
+/* Closing bands: no desktop line break, left like Home, one gutter */
+html:not(#z) .c2gk h2 br{display:none}
+html:not(#z) .sol-wrap.is-sol-cta,html:not(#z) .sol-wrap.is-sol-cta>*,html:not(#z) .pfs .c2gk .wrap,html:not(#z) .pfs .c2gk .wrap>*{text-align:left!important}
+html:not(#z) .sol-wrap.is-sol-cta,html:not(#z) .pfs .c2gk .wrap{align-items:flex-start!important}
+html:not(#z) .section_cta>.padding-global{padding-left:0!important;padding-right:0!important}
+/* Blog and Events filters: fields fit the row; 16px text stops iPhone zooming in on focus */
+html:not(#z) .pf-row{flex-wrap:wrap}
+html:not(#z) .pf-row>*{min-width:0;max-width:100%}
+html:not(#z) .pf-field{font-size:16px!important}
+/* Solutions hub: 20px gutter, logos in two columns */
+html:not(#z) .pfs .wrap{padding-left:20px!important;padding-right:20px!important}
+html:not(#z) .pfs ul.trust{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;align-items:center;justify-items:start}
+/* Text links: 12px more tap area above and below; the layout does not move */
+html:not(#z) :is(.pp-chip,.pp-btn-ghost,.hp-tlink,.sol-btn-ghost,.sol-tlink,.sol-crumb-link,.cr-ulink){position:relative}
+html:not(#z) :is(.pp-chip,.pp-btn-ghost,.hp-tlink,.sol-btn-ghost,.sol-tlink,.sol-crumb-link,.cr-ulink)::before{content:"";position:absolute;inset:-12px 0}
+/* Wide product screenshots in a slider: show the left 41% at readable size. Set data-crop="left" on the slider */
+html:not(#z) [data-crop="left"] .image-item{aspect-ratio:432/625;width:100%;height:auto;object-fit:cover;object-position:left top}
+/* Product windows: no text under 11px */
+html:not(#z) .hpa-chip,html:not(#z) .py-win .py-ext,html:not(#z) .pfm :is(.pfm-av,.pfm-chip,.pfm-lbl,.pfm-tr.th>div,[style*="font-size:10.5px"],[style*="font-size: 10.5px"]){font-size:11px!important}
+/* Less scrolling on phones (Nov 16). Module pages: the three points under the big number sit in one row */
+html:not(#z) .pp .pp-facts3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;margin-top:40px!important}
+html:not(#z) .pp .pp-facts3>div{padding-top:14px!important}
+html:not(#z) .pp .pp-facts3 p.pp-serif{font-size:16px!important;line-height:1.25!important}
+html:not(#z) .pp .pp-facts3 p+p{display:none}
+/* Module pages: "Works with" is one line of links, "Built for" sits under it */
+html:not(#z) :is(.pp .pp-mrow,.pd2 .mr){display:inline-flex!important;align-items:baseline;gap:6px!important;padding:0!important;border:0!important;margin:0 22px 12px 0}
+html:not(#z) :is(.pp .pp-mrow>span:nth-child(2),.pd2 .mr>.md){display:none}
+html:not(#z) :is(.pp .pp-mrow-t,.pd2 .mr>.mt){font-size:21px!important}
+html:not(#z) :is(.pp .pp-mrow .pp-arw,.pd2 .mr>.ar){font-size:15px!important;color:#047A48}
+html:not(#z) :is(.pp .pp-mrow~div:has(>.pp-chip),.pd2 .bf){margin-top:18px!important;padding-top:20px;border-top:1px solid #E5E8E6}
+/* Module pages: customer stories are rows with the logo, no cover block */
+html:not(#z) :is(.pp .pp-cards,.pd2 .cards){gap:0!important}
+html:not(#z) :is(.pp .pp-ccard,.pd2 .cc){display:grid!important;grid-template-columns:112px minmax(0,1fr);column-gap:16px;align-items:center;background:none!important;border-radius:0!important;padding:16px 0!important;border-top:1px solid #E5E8E6}
+html:not(#z) :is(.pp .pp-cover,.pd2 .cc>.cv){grid-row:1/3;height:64px!important;background:#F1F3F1!important}
+html:not(#z) :is(.pp .pp-cover,.pd2 .cc>.cv) img{width:auto!important;height:auto!important;max-width:88px;max-height:24px}
+html:not(#z) :is(.pp .pp-cover,.pd2 .cc>.cv),html:not(#z) :is(.pp .pp-cover,.pd2 .cc>.cv) span{font-size:14px!important;line-height:1.15!important;text-align:center}
+html:not(#z) .pp .pp-cover::before{background-size:auto 24px!important}
+html:not(#z) :is(.pp .pp-kick,.pd2 .cc>.kk){margin:0!important;font-size:12px!important;align-self:end}
+html:not(#z) :is(.pp .pp-ct,.pd2 .cc>.ct){margin:4px 0 0!important;font-size:17px!important;line-height:1.3!important;align-self:start}
+/* Folds: module steps and Solutions features open one at a time. The site script "c2phone" adds the c2fo classes; without it everything shows */
+html:not(#z) :is(.pp-c3,.sol-cards):has(>.c2fo){gap:0!important}
+html:not(#z) .c2fo{position:relative;border-top:1px solid #E5E8E6;border-radius:0!important;background:none!important;padding:22px 0!important}
+html:not(#z) .c2fo>h3{margin:0!important;padding-right:36px;cursor:pointer}
+html:not(#z) .c2fo>h3::after{content:"";position:absolute;right:6px;top:calc(50% - 7px);width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+html:not(#z) .c2fo.c2on>h3::after{top:36px;transform:rotate(-135deg)}
+html:not(#z) .c2fo:not(.c2on)>:not(h3):not(.sol-ri){display:none!important}
+html:not(#z) .c2fo:not(.c2on)>.sol-ri{margin-bottom:0!important}
+html:not(#z) .pp-card.c2fo>h3{order:-1}
+html:not(#z) .pp-card.c2fo>p{margin:10px 0 0!important}
+html:not(#z) .pp-card.c2fo>.pp-mini{order:1;margin-top:20px}
+/* Solutions pages: the hero is the headline, the button and the logos. The figure shows from tablet up. The customer result is hidden only where the proof band lower down is about that same customer (c2dup, set by c2phone) */
+html:not(#z) .sol-hero .sol-art{display:none!important}
+html:not(#z):not(#y):not(#x) .sol-proof.c2dup>div:has(>.sol-pnum){display:none!important}
+html:not(#z) .sol-proof.c2dup .sol-ptrust{border-top:0!important;padding-top:0!important}
+/* Solutions hub: team and industry tiles are rows, no cover figures */
+html:not(#z) .pfs :is(#teams,#industries) .g12+.g12{gap:0!important}
+html:not(#z) .pfs .tcard{background:none!important;border-radius:0!important;border-top:1px solid #E5E8E6}
+html:not(#z) .pfs .tcard .ph,html:not(#z) .pfs .icard .glassph{display:none!important}
+html:not(#z) .pfs .tcard>div:last-child{padding:22px 0 24px!important}
+html:not(#z) .pfs .tcard .tt{font-size:24px!important}
+html:not(#z) .pfs .icard{gap:0!important;padding:20px 0;border-top:1px solid rgba(255,255,255,.14)}
+}
+@media(max-width:374px){html:not(#z) h1{font-size:40px!important}html:not(#z) h2.heading-xxl{font-size:36px!important}}
+</style>
+<script id="c2-grain">(function(){if(document.getElementById("c2look"))return;var D=window.devicePixelRatio||1,n=256,a=document.createElement("canvas"),x,m,i,s;a.width=a.height=n;x=a.getContext("2d");m=x.createImageData(n,n);for(i=3;i<n*n*4;i+=4)m.data[i]=(Math.random()+Math.random())*(D>2.5?46:39);x.putImageData(m,0,0);s=document.createElement("style");s.id="c2look";s.textContent=":root{--c2z:"+n/D+"px;--c2n:url("+a.toDataURL()+")}";document.head.appendChild(s)})();</script>
