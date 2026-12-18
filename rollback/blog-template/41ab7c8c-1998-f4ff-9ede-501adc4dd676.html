@@ -1,0 +1,33 @@
+<script>
+/* Blog locale text: small leftover English lines in jpo-korea-prior-art-search-examination-quality, paul-lee-builders-podcast-n47, and ai-patent-search-guide (JP, KR, TW). Nov 15 2026. Product, podcast and certification names stay in English. One row per string: English¦JP¦KR¦TW. Drafts pending native review. Move into the CMS bodies when the posts are next edited. */
+(function(){
+var P=location.pathname.split('/'),i={jp:1,kr:2,tw:3}[P[1]],S=['jpo-korea-prior-art-search-examination-quality','paul-lee-builders-podcast-n47','ai-patent-search-guide'];if(!i||P[2]!=='blog'||S.indexOf(P[3])<0)return;
+var K=[],A=[];`Scroll horizontally to inspect the full diagram.¦横にスクロールすると図の全体を確認できます。¦가로로 스크롤하면 전체 다이어그램을 볼 수 있습니다.¦橫向捲動即可查看完整圖表。
+See what citation-backed patent analysis looks like on your own patents.¦根拠付きの特許分析を、貴社の特許でご覧ください。¦근거가 표시되는 특허 분석을 귀사의 특허로 확인해 보세요.¦用您自己的專利，親眼看看附引用依據的專利分析。
+Book a Demo¦デモを予約¦데모 예약¦預約示範
+Aspect¦観点¦구분¦面向
+Traditional Patent Search¦従来の特許調査¦기존 특허 검색¦傳統專利検索
+AI Patent Search¦AI特許調査¦AI 특허 검색¦AI 專利検索
+Methodology¦手法¦방법론¦方法
+Keyword matching and classification codes¦キーワード一致と分類コード¦키워드 매칭과 분류 코드¦關鍵字比對與分類號
+Semantic understanding and conceptual matching¦意味の理解と概念マッチング¦의미 이해와 개념 매칭¦語意理解與概念比對
+Speed¦速度¦속도¦速度
+Slow, manual, labor-intensive¦遅く、手作業で手間がかかる¦느리고 수작업이며 노동 집약적¦緩慢、人工、耗費人力
+Rapid, automated, near-instantaneous results¦高速・自動化され、ほぼ即座に結果が出る¦빠르고 자동화되어 거의 즉시 결과 제공¦快速、自動化、幾乎即時產出結果
+Scope¦範囲¦범위¦範圍
+Limited by search terms and classes¦検索語と分類によって限定される¦검색어와 분류에 의해 제한됨¦受限於検索詞與分類
+Comprehensive, finding conceptually similar inventions regardless of terminology¦包括的。用語にかかわらず概念的に類似した発明を見つける¦포괄적이며 용어와 관계없이 개념적으로 유사한 발명을 찾음¦全面，不論用語皆可找到概念相似的發明
+Accuracy¦精度¦정확도¦準確度
+Prone to human error, bias, and keyword limitations¦人為的ミス、偏り、キーワードの限界の影響を受けやすい¦인적 오류, 편향, 키워드 한계에 취약¦易受人為錯誤、偏誤與關鍵字限制影響
+Consistent, data-driven, capturing synonyms and related concepts¦一貫性がありデータに基づく。同義語や関連概念も捉える¦일관되고 데이터 기반이며 동의어와 관련 개념까지 포착¦一致、以資料為本，能捕捉同義詞與相關概念
+Analysis Depth¦分析の深さ¦분석 깊이¦分析深度
+Surface-level findings needing extensive human interpretation¦表面的な結果で、人による広範な解釈が必要¦표면적인 결과로 사람의 광범위한 해석이 필요¦僅為表面結果，需大量人工解讀
+Deep insights with automatic categorization and relationship mapping¦自動分類と関係マッピングによる深い洞察¦자동 분류와 관계 매핑을 통한 깊이 있는 인사이트¦透過自動分類與關係對應取得深入洞察
+Language Capability¦言語対応¦언어 지원¦語言能力
+Limited by the searcher’s language skills¦調査担当者の語学力に左右される¦검색자의 언어 능력에 의해 제한됨¦受限於検索人員的語言能力
+Multilingual capabilities with cross-language conceptual matching¦多言語に対応し、言語をまたいだ概念マッチングが可能¦다국어를 지원하며 언어 간 개념 매칭 가능¦支援多語言，可跨語言進行概念比對
+FAQ¦よくある質問¦자주 묻는 질문¦常見問題`.split('\n').forEach(function(r){r=r.split('¦');if(r.length>3){K.push(r[0]);A.push(r[i])}});
+if(!window.pfL10nT){window.pfL10nT=function(K,A){var M=new Map();K.forEach(function(k,i){if(A[i]!=null)M.set(k,A[i])});function T(n){var p=n.parentNode;if(!p||p.nodeName==='SCRIPT'||p.nodeName==='STYLE'||p.nodeName==='TEXTAREA')return;var v=n.nodeValue,k=v.replace(/\s+/g,' ').trim();if(!k)return;var r=M.get(k);if(r===undefined)return;var x=r===''?'':v.match(/^\s*/)[0]+r+v.match(/\s*$/)[0];if(x!==v)n.nodeValue=x}function W(r){if(r.nodeType===3){T(r);return}if(r.nodeType!==1)return;var it=document.createTreeWalker(r,4),n;while(n=it.nextNode())T(n)}function go(){W(document.body);new MutationObserver(function(ms){ms.forEach(function(mu){if(mu.type==='characterData')T(mu.target);else mu.addedNodes.forEach(W)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}}
+window.pfL10nT(K,A);
+})();
+</script>

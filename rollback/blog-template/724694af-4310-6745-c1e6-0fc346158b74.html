@@ -1,0 +1,11 @@
+<script>
+/* TW blog character fix. Nov 15 2026. Some Traditional Chinese draft rows in the blog locale text embeds used Japanese kanji forms (for example 検 instead of 檢). On /tw/blog/ pages only, swap those Japanese forms for the Traditional Chinese ones in text nodes. Safe because these forms never belong in Traditional Chinese copy. Remove once the TW rows are corrected at the source. */
+(function(){
+var P=location.pathname.split('/');if(P[1]!=='tw'||P[2]!=='blog')return;
+var Mp={'検':'檢','険':'險','対':'對','図':'圖','発':'發','変':'變','実':'實','関':'關','応':'應','証':'證','価':'價','権':'權','拠':'據','済':'濟','経':'經','続':'續','読':'讀','処':'處','残':'殘'},R=new RegExp('['+Object.keys(Mp).join('')+']','g');
+function T(n){var p=n.parentNode;if(!p||p.nodeName==='SCRIPT'||p.nodeName==='STYLE')return;var v=n.nodeValue;if(!R.test(v))return;R.lastIndex=0;n.nodeValue=v.replace(R,function(c){return Mp[c]})}
+function W(r){if(r.nodeType===3){T(r);return}if(r.nodeType!==1)return;var it=document.createTreeWalker(r,4),n;while(n=it.nextNode())T(n)}
+function go(){setTimeout(function(){W(document.body)},0);new MutationObserver(function(ms){ms.forEach(function(mu){if(mu.type==='characterData')T(mu.target);else mu.addedNodes.forEach(W)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>

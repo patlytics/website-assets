@@ -1,0 +1,45 @@
+<script>
+/* Blog locale text: us-patent-term-extension-review (JP, KR, TW). Nov 15 2026. Table cells left in English in the locale bodies. One row per string: English¦JP¦KR¦TW. Drafts pending native review. Move into the CMS bodies when the post is next edited. */
+(function(){
+var P=location.pathname.split('/'),i={jp:1,kr:2,tw:3}[P[1]];if(!i||P[2]!=='blog'||P[3]!=='us-patent-term-extension-review')return;
+var K=[],A=[];`Review question¦確認事項¦검토 질문¦審查問題
+Records to assemble¦収集すべき記録¦수집할 기록¦應彙整的紀錄
+Decision the record supports¦記録が裏付ける判断¦기록이 뒷받침하는 결정¦紀錄所支持的判斷
+Which claims cover the approved product, use, or manufacture?¦承認された製品、用途、製造方法をカバーするクレームはどれか。¦승인된 제품, 용도 또는 제조를 커버하는 청구항은 무엇인가?¦哪些請求項涵蓋核准的產品、用途或製造方法？
+Complete issued patent, claims, drawings, and a claim-to-product explanation supported by technical records¦発行済み特許の全文、クレーム、図面、および技術記録に裏付けられたクレームと製品の対応説明¦등록 특허 전문, 청구항, 도면, 기술 기록으로 뒷받침되는 청구항-제품 대응 설명¦完整的核准專利、請求項、圖式，以及有技術紀錄支持的請求項與產品對應說明
+List each applicable claim and show how at least 1 claim in each relevant claim category reads on the approved subject matter¦該当する各クレームを列挙し、関連する各クレームカテゴリーで少なくとも1つのクレームが承認対象に読めることを示す¦해당 청구항을 모두 나열하고, 관련 청구항 범주마다 최소 1개 청구항이 승인 대상에 해당함을 보여줌¦列出每項適用的請求項，並說明每個相關請求項類別中至少 1 項請求項可讀取至核准標的
+What is the patent’s existing expiration date?¦特許の現在の満了日はいつか。¦특허의 현재 만료일은 언제인가?¦專利目前的屆滿日為何？
+Issue date, term calculation, PTA, terminal disclaimer, maintenance records, corrections, reexamination records, and any extension certificates¦発行日、存続期間の計算、PTA、ターミナルディスクレーマー、維持年金の記録、訂正、再審査の記録、延長証明書¦등록일, 존속기간 계산, PTA, 터미널 디스클레이머, 연차료 기록, 정정, 재심사 기록, 연장 증명서¦核准日、期限計算、PTA、期末拋棄聲明、維持費紀錄、更正、再審查紀錄及任何延長證書
+Establish the starting expiration date and confirm the patent is unexpired at filing¦起点となる満了日を確定し、申請時に特許が満了していないことを確認する¦기준 만료일을 확정하고 신청 시점에 특허가 만료되지 않았음을 확인¦確定起始屆滿日，並確認申請時專利尚未屆滿
+What product received permission, and under which law?¦どの製品が、どの法律に基づいて承認を受けたか。¦어떤 제품이 어떤 법률에 따라 승인을 받았는가?¦哪項產品依據哪部法律獲得許可？
+Approval letter or order, application number, product identity, approved uses, active-ingredient approval history, and transmission record¦承認書または命令、申請番号、製品の特定、承認された用途、有効成分の承認履歴、送付記録¦승인서 또는 명령, 신청 번호, 제품 식별 정보, 승인된 용도, 유효성분 승인 이력, 송부 기록¦核准函或命令、申請編號、產品識別、核准用途、有效成分核准歷史及傳送紀錄
+Resolve product identity, first permission, statutory pathway, and filing-clock start¦製品の特定、最初の承認、法定の経路、申請期限の起算点を確定する¦제품 식별, 최초 승인, 법적 경로, 신청 기한 기산점을 확정¦確定產品識別、首次許可、法定途徑及申請期限起算點
+Which days belong in the review period?¦審査期間に含まれるのはどの日か。¦어떤 날짜가 심사 기간에 포함되는가?¦哪些日數屬於審查期間？
+Agency milestone records, initial submission receipts, effective-date notices, and approval records¦当局のマイルストーン記録、初回提出の受領書、発効日の通知、承認記録¦규제기관 마일스톤 기록, 최초 제출 접수증, 효력 발생일 통지, 승인 기록¦主管機關里程碑紀錄、首次提交收據、生效日通知及核准紀錄
+Establish the testing and approval phases, then separate days on or before patent issuance¦試験フェーズと承認フェーズを確定し、特許発行日以前の日数を分ける¦시험 단계와 승인 단계를 확정한 뒤 특허 등록일 이전의 날짜를 분리¦確定試驗階段與核准階段，再區分專利核准日當日或之前的日數
+What happened during review?¦審査中に何があったか。¦심사 중에 무슨 일이 있었는가?¦審查期間發生了什麼？
+Dated chronology of significant development and regulatory activities with supporting agency correspondence¦重要な開発・規制対応の活動を日付順にまとめた年表と、裏付けとなる当局とのやり取り¦주요 개발 및 규제 활동의 날짜별 연대표와 이를 뒷받침하는 규제기관 서신¦重大開發與法規活動的日期年表，以及佐證的主管機關往來文件
+Support the activity description and address any due-diligence issue¦活動の説明を裏付け、相当の注意（デューデリジェンス）に関する問題に対応する¦활동 설명을 뒷받침하고 상당한 주의 의무 관련 쟁점에 대응¦支持活動說明，並處理任何盡職調查問題
+Who can file?¦誰が申請できるか。¦누가 신청할 수 있는가?¦誰可以提出申請？
+Owner-of-record information, relevant assignments, and agent authority¦登録上の権利者情報、関連する譲渡記録、代理人の権限¦등록 권리자 정보, 관련 양도 기록, 대리인 권한¦登記權利人資訊、相關讓與紀錄及代理人權限
+Establish the applicant’s authority and access to the marketing applicant’s records¦申請人の権限と、販売承認申請者の記録へのアクセスを確認する¦신청인의 권한과 판매 승인 신청인 기록에 대한 접근 권한을 확인¦確認申請人的權限，以及取得上市申請人紀錄的管道
+Calculation step¦計算ステップ¦계산 단계¦計算步驟
+Synthetic result¦仮想の計算結果¦가상 계산 결과¦模擬結果
+Half the testing phase plus the approval phase¦試験フェーズの半分と承認フェーズの合計¦시험 단계의 절반과 승인 단계의 합¦試驗階段的一半加上核准階段
+1,900 days¦1,900日¦1,900일¦1,900 天
+Apply the 5-year maximum¦上限5年を適用¦최대 5년 적용¦套用 5 年上限
+September 15, 2036 to September 15, 2041 =¦2036年9月15日から2041年9月15日まで =¦2036년 9월 15일부터 2041년 9월 15일까지 =¦2036 年 9 月 15 日至 2041 年 9 月 15 日 =
+1,826 days¦1,826日¦1,826일¦1,826 天
+Apply the approval-plus-14-year ceiling¦承認日から14年の上限を適用¦승인일로부터 14년 상한 적용¦套用核准日加 14 年的上限
+September 15, 2026 + 14 years =¦2026年9月15日 + 14年 =¦2026년 9월 15일 + 14년 =¦2026 年 9 月 15 日 + 14 年 =
+September 15, 2040¦2040年9月15日¦2040년 9월 15일¦2040 年 9 月 15 日
+Measure available extension from existing expiration¦現在の満了日から延長可能な期間を算出¦현재 만료일로부터 연장 가능한 기간 산정¦從目前屆滿日計算可延長的期間
+September 15, 2036 to September 15, 2040 =¦2036年9月15日から2040年9月15日まで =¦2036년 9월 15일부터 2040년 9월 15일까지 =¦2036 年 9 月 15 日至 2040 年 9 月 15 日 =
+1,461 days¦1,461日¦1,461일¦1,461 天
+Apply both limits¦両方の上限を適用¦두 상한 모두 적용¦同時套用兩項上限
+The shorter period is¦短い方の期間は¦더 짧은 기간은¦較短的期間為
+, or 4 years¦、つまり4年¦, 즉 4년¦，即 4 年`.split('\n').forEach(function(r){r=r.split('¦');if(r.length>3){K.push(r[0]);A.push(r[i])}});
+if(!window.pfL10nT){window.pfL10nT=function(K,A){var M=new Map();K.forEach(function(k,i){if(A[i]!=null)M.set(k,A[i])});function T(n){var p=n.parentNode;if(!p||p.nodeName==='SCRIPT'||p.nodeName==='STYLE'||p.nodeName==='TEXTAREA')return;var v=n.nodeValue,k=v.replace(/\s+/g,' ').trim();if(!k)return;var r=M.get(k);if(r===undefined)return;var x=r===''?'':v.match(/^\s*/)[0]+r+v.match(/\s*$/)[0];if(x!==v)n.nodeValue=x}function W(r){if(r.nodeType===3){T(r);return}if(r.nodeType!==1)return;var it=document.createTreeWalker(r,4),n;while(n=it.nextNode())T(n)}function go(){W(document.body);new MutationObserver(function(ms){ms.forEach(function(mu){if(mu.type==='characterData')T(mu.target);else mu.addedNodes.forEach(W)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}}
+window.pfL10nT(K,A);
+})();
+</script>

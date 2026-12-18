@@ -1,0 +1,12 @@
+<!-- Star gradient (Ken, Nov 16): the one green to blue-green gradient for the four-point star, site-wide.
+     c2s1: dark grounds (the Agent star beside light text, the Home hero star on the i). c2s0: white grounds.
+     Written first in <body>, so these win over the older copies the "agent star" job in Site look behaviour still adds at the end of the page
+     (the first element with an id wins). Edit the stops here only.
+     Nov 17 (Ken): the Agent mark in product windows (.py-dot, a dark circle with a white sparkle, on the Solutions pages) becomes the Agent star. -->
+<style id="star-gradient-css">
+.py-dot.c2sd{background:none!important;border-radius:0!important;width:auto!important;height:auto!important;display:inline-flex!important;align-items:center}
+.py-dot.c2sd .c2st{width:18px;height:18px;margin:0;vertical-align:middle}
+</style>
+<script id="star-gradient">(function(){var D=document;if(D.getElementById("c2sg"))return;D.body.insertAdjacentHTML("afterbegin",'<svg id="c2sg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><linearGradient id="c2s0" x1="0" y1="0" x2="1" y2="1"><stop offset=".12" stop-color="#16A864"/><stop offset=".5" stop-color="#0E9A6E"/><stop offset=".9" stop-color="#1475B0"/></linearGradient><linearGradient id="c2s1" x1="0" y1="0" x2="1" y2="1"><stop offset=".12" stop-color="#B4F9CF"/><stop offset=".5" stop-color="#2FCB8B"/><stop offset=".9" stop-color="#1690C0"/></linearGradient></svg>');
+function dots(){D.querySelectorAll(".py-dot:not(.c2sd)").forEach(function(e){e.classList.add("c2sd");e.innerHTML='<svg class="c2st" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg>'})}
+D.readyState=="loading"?D.addEventListener("DOMContentLoaded",dots):dots();window.addEventListener("load",dots)})();</script>

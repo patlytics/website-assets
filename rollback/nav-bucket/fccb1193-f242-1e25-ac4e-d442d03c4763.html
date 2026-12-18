@@ -1,0 +1,30 @@
+<style id="ev-recording-styles">
+/* Event pages after they air (Nov 17): the ended card offers the recording on Community when the page sets data-recording-url on .event-status-wrap */
+[data-ev-rec="wrap"]{display:none}
+.event-status-wrap[data-ev-has-rec] [data-ev-rec="wrap"]{display:block;margin-top:8px}
+.event-status-wrap[data-ev-has-rec] .event-cta-ended > :not([data-ev-rec]):not(:first-child){display:none!important}
+[data-ev-rec="text"]{margin:0;font-size:.9375rem;line-height:1.5;color:rgba(243,240,232,.8)}
+[data-ev-rec="link"]{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin-top:20px;padding:0 24px;border-radius:999px;background:#FFFFFF;color:#0E1C15!important;font-size:.9375rem;font-weight:500;text-decoration:none!important;box-sizing:border-box;transition:color .2s ease}
+[data-ev-rec="link"]:hover{color:#047A48!important}
+[data-ev-rec="link"] .ev-ar{display:inline-block;font-family:Inter,system-ui,sans-serif;transition:transform .25s ease}
+[data-ev-rec="link"]:hover .ev-ar{transform:translate(2px,-2px)}
+[data-ev-rec="link"]:focus-visible{outline:2px solid #9FE0AC;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){[data-ev-rec="link"],[data-ev-rec="link"] .ev-ar{transition:none}}
+</style>
+<script id="ev-recording-behaviour">
+(function(){
+  function run(){
+    document.querySelectorAll('.event-status-wrap[data-recording-url]').forEach(function(w){
+      var url=(w.getAttribute('data-recording-url')||'').trim();if(!url)return;
+      var m=location.pathname.match(/^\/(jp|kr|tw)(\/|$)/);
+      if(m&&url.charAt(0)==='/'&&!/^\/(jp|kr|tw)(\/|$)/.test(url))url='/'+m[1]+url;
+      w.querySelectorAll('[data-ev-rec="link"]').forEach(function(a){
+        a.setAttribute('href',url);
+        if(!a.querySelector('.ev-ar')){var s=document.createElement('span');s.className='ev-ar';s.setAttribute('aria-hidden','true');s.textContent='↗︎';a.appendChild(s);}
+      });
+      w.setAttribute('data-ev-has-rec','');
+    });
+  }
+  if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+})();
+</script>

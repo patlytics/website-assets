@@ -1,0 +1,56 @@
+<script>
+/* Blog locale text: patent-abandonment-status-review (JP, KR, TW). Nov 15 2026. Table cells left in English in the locale bodies. One row per string: English¦JP¦KR¦TW. Drafts pending native review. Move into the CMS bodies when the post is next edited. */
+(function(){
+var P=location.pathname.split('/'),i={jp:1,kr:2,tw:3}[P[1]];if(!i||P[2]!=='blog'||P[3]!=='patent-abandonment-status-review')return;
+var K=[],A=[];`Record or event¦記録または事象¦기록 또는 사건¦紀錄或事件
+Evidence to assemble¦収集すべき証拠¦수집할 증거¦應彙整的證據
+Portfolio treatment¦ポートフォリオ上の扱い¦포트폴리오 처리¦專利組合處理方式
+Next decision¦次の判断¦다음 결정¦下一項決定
+Application marked abandoned after a missed requirement¦要件不履行により放棄扱いとなった出願¦요건 미이행으로 포기 처리된 출원¦因未履行要求而被標示為拋棄的申請案
+Office action or notice, response period, extensions, submitted reply, filing receipt, and abandonment notice¦庭討通知または通知、応答期間、期間延長、提出した応答、受領証、放棄通知¦의견제출통지서 또는 통지, 대응 기간, 기간 연장, 제출한 답변, 접수증, 포기 통지¦審查意見或通知、答覆期限、展期、已提交的答覆、申請收據及拋棄通知
+Record the application-level event and effective date¦出願単位の事象と効力発生日を記録する¦출원 단위 사건과 효력 발생일을 기록¦記錄申請案層級的事件與生效日
+Determine whether the holding is erroneous or an unintentional-delay petition may be appropriate¦判断が誤りかどうか、または意図しない遅延に基づく申請が適切かを判断する¦판단이 잘못되었는지, 또는 비고의적 지연 청원이 적절한지 판단¦判斷該認定是否錯誤，或是否適合提出非故意延誤請求
+Express abandonment¦明示的な放棄¦명시적 포기¦明示拋棄
+Signed request, applicant authority, and USPTO recognition¦署名済みの申請書、出願人の権限、USPTOによる受理¦서명된 요청서, 출원인 권한, USPTO의 수리¦經簽署的請求、申請人權限及 USPTO 的確認
+Record the recognized abandonment and instructions supporting it¦受理された放棄と、それを裏付ける指示を記録する¦수리된 포기와 이를 뒷받침하는 지시를 기록¦記錄已確認的拋棄及其依據指示
+Resolve any mismatch between the authorized instruction and the office record¦承認された指示と特許庁の記録の食い違いを解消する¦승인된 지시와 특허청 기록 간의 불일치를 해소¦解決授權指示與專利局紀錄之間的任何不一致
+Granted utility patent with an unpaid fee inside the grace period¦猶予期間内に未納の手数料がある登録済み特許¦유예 기간 내 미납 수수료가 있는 등록 특허¦寬限期內尚有未繳費用的已核准發明專利
+Grant date, payment window, amount due, and payment history¦登録日、納付期間、納付額、納付履歴¦등록일, 납부 기간, 납부액, 납부 이력¦核准日、繳費期間、應繳金額與繳費紀錄
+Record the fee as outstanding within the grace period¦手数料を猶予期間内の未納として記録する¦수수료를 유예 기간 내 미납으로 기록¦將費用記錄為寬限期內未繳
+Route the payment decision before the applicable deadline¦該当する期限前に納付の判断を回す¦해당 기한 전에 납부 결정을 요청¦在適用期限前送交繳費決定
+Granted patent expired for nonpayment¦未納により失効した登録特許¦미납으로 소멸된 등록 특허¦因未繳費而失效的已核准專利
+Expiration event, payment history, receipts, and any delayed-payment petition and decision¦失効の事象、納付履歴、領収書、遅延納付の申請とその決定¦소멸 사건, 납부 이력, 영수증, 지연 납부 청원과 그 결정¦失效事件、繳費紀錄、收據，以及任何延遲繳費請求與決定
+Record fee-related expiration separately from application abandonment¦手数料に関する失効は出願の放棄とは分けて記録する¦수수료 관련 소멸은 출원 포기와 구분하여 기록¦將費用相關失效與申請案拋棄分開記錄
+Assess possible reinstatement and any intervening-rights issue¦回復の可能性と中用権の問題を評価する¦회복 가능성과 중용권 문제를 평가¦評估回復可能性及任何中間權利問題
+Patent at its term endpoint¦存続期間の満了を迎えた特許¦존속기간이 끝난 특허¦已屆專利期限終點的專利
+Filing chain, patent term adjustment or extension, and terminal disclaimer where applicable¦出願の系譜、特許期間の調整または延長、該当する場合はターミナルディスクレーマー¦출원 계보, 특허 존속기간 조정 또는 연장, 해당 시 터미널 디스클레이머¦申請鏈、專利期限調整或延長，以及適用時的期末拋棄聲明
+Record term expiration and its basis¦存続期間の満了とその根拠を記録する¦존속기간 만료와 그 근거를 기록¦記錄期限屆滿及其依據
+Resolve the term calculation and any separate historical-rights question¦存続期間の計算と、過去の権利に関する別個の問題を解決する¦존속기간 계산과 별도의 과거 권리 문제를 해결¦解決期限計算及任何單獨的過往權利問題
+Summary label conflicts with a document or recent filing¦概要ラベルが文書や最新の提出書類と食い違う¦요약 라벨이 문서 또는 최근 제출 서류와 충돌¦摘要標籤與文件或近期提交內容不一致
+Both versions, their dates, receipt details, and subsequent office action¦両方の版、その日付、受領の詳細、その後の特許庁の対応¦두 버전, 각 날짜, 접수 세부 정보, 이후 특허청 조치¦兩個版本、其日期、收件細節及後續審查意見
+Keep the conflicting fact open¦食い違う事実は未確定のままにする¦충돌하는 사실은 미확정으로 유지¦將衝突事實保持為未決
+Reconcile the discrepancy before approving a portfolio-status change¦ポートフォリオのステータス変更を承認する前に食い違いを解消する¦포트폴리오 상태 변경을 승인하기 전에 불일치를 해소¦在核准專利組合狀態變更前先調和差異
+Family member¦ファミリーメンバー¦패밀리 구성원¦專利家族成員
+Evidence in the review file¦レビューファイル内の証拠¦검토 파일의 증거¦審查檔案中的證據
+Recorded position¦記録した立場¦기록된 입장¦記錄的立場
+Assigned action¦割り当てた対応¦배정된 조치¦指派的行動
+U.S. parent application A¦米国親出願A¦미국 모출원 A¦美國母案 A
+Express-abandonment request recognized September 18, 2026; underlying applicant instruction retained¦明示的放棄の申請は2026年9月18日に受理。根拠となる出願人の指示を保管¦명시적 포기 요청 2026년 9월 18일 수리, 근거가 된 출원인 지시 보관¦明示拋棄請求於 2026 年 9 月 18 日獲確認；保留申請人的原始指示
+Parent application abandoned¦親出願は放棄¦모출원 포기¦母案已拋棄
+Close this application’s prosecution work under the approved instruction¦承認された指示に従い、この出願の権利化業務を終了する¦승인된 지시에 따라 이 출원의 심사 대응 업무 종료¦依核准的指示結束此申請案的審查程序工作
+U.S. continuation B¦米国継続出願B¦미국 계속 출원 B¦美國連續案 B
+Filing receipt dated August 25, 2026; benefit claim and filing chain reviewed; current prosecution record¦2026年8月25日付の受領証。優先権主張と出願の系譜は確認済み。最新の審査記録¦2026년 8월 25일자 접수증, 우선권 주장과 출원 계보 검토 완료, 최신 심사 기록¦申請收據日期為 2026 年 8 月 25 日；已審閱優先權主張與申請鏈；最新審查紀錄
+Pending continuation¦審査中の継続出願¦심사 중인 계속 출원¦審查中的連續案
+Keep its response obligations active¦応答義務を引き続き維持する¦대응 의무를 계속 유지¦持續履行其答覆義務
+U.S. granted sibling C¦米国の登録済み姉妹特許C¦미국 등록 형제 특허 C¦美國已核准姊妹專利 C
+Granted-patent record, term review, and maintenance statement showing the required fee paid¦登録特許の記録、存続期間の確認、必要な手数料の納付を示す維持年金の明細¦등록 특허 기록, 존속기간 검토, 필요한 수수료 납부를 보여주는 연차료 내역¦已核准專利紀錄、期限審查，以及顯示已繳納所需費用的維持費說明
+Granted patent remains in force on the review date¦登録特許はレビュー日時点で有効¦등록 특허는 검토일 현재 유효¦已核准專利於審查日仍然有效
+Retain its separate maintenance record¦個別の維持記録を保管する¦별도의 연차료 기록을 보관¦保留其獨立的維持紀錄
+Foreign counterpart D¦外国対応出願D¦해외 대응 출원 D¦外國對應案 D
+Family reference identified; local status evidence outstanding¦ファミリーの参照は特定済み。現地ステータスの証拠は未入手¦패밀리 참조 확인, 현지 상태 증거는 미확보¦已識別家族參照；當地狀態證據尚未取得
+Local review open¦現地での確認は未完了¦현지 검토 미완료¦當地審查尚未完成
+Obtain the jurisdiction-specific record before disposition¦処理を決める前に、法域ごとの記録を入手する¦처리 결정 전에 관할권별 기록을 확보¦在決定處置前取得該法域的紀錄`.split('\n').forEach(function(r){r=r.split('¦');if(r.length>3){K.push(r[0]);A.push(r[i])}});
+if(!window.pfL10nT){window.pfL10nT=function(K,A){var M=new Map();K.forEach(function(k,i){if(A[i]!=null)M.set(k,A[i])});function T(n){var p=n.parentNode;if(!p||p.nodeName==='SCRIPT'||p.nodeName==='STYLE'||p.nodeName==='TEXTAREA')return;var v=n.nodeValue,k=v.replace(/\s+/g,' ').trim();if(!k)return;var r=M.get(k);if(r===undefined)return;var x=r===''?'':v.match(/^\s*/)[0]+r+v.match(/\s*$/)[0];if(x!==v)n.nodeValue=x}function W(r){if(r.nodeType===3){T(r);return}if(r.nodeType!==1)return;var it=document.createTreeWalker(r,4),n;while(n=it.nextNode())T(n)}function go(){W(document.body);new MutationObserver(function(ms){ms.forEach(function(mu){if(mu.type==='characterData')T(mu.target);else mu.addedNodes.forEach(W)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}}
+window.pfL10nT(K,A);
+})();
+</script>

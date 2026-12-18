@@ -1,0 +1,30 @@
+<script>
+/* Blog locale text: patent-budget-allocation-roadmap (JP, KR, TW). Nov 15 2026. Table cells left in English in the locale bodies. One row per string: English¦JP¦KR¦TW. Drafts pending native review. Move into the CMS bodies when the post is next edited. */
+(function(){
+var P=location.pathname.split('/'),i={jp:1,kr:2,tw:3}[P[1]];if(!i||P[2]!=='blog'||P[3]!=='patent-budget-allocation-roadmap')return;
+var K=[],A=[];`Priority and decision¦優先度と判断¦우선순위와 결정¦優先順序與決定
+Evidence driving the allocation¦配分の根拠¦배분 근거¦配置依據
+2026 allocation and outcome¦2026年の配分と結果¦2026년 배분과 결과¦2026 年配置與結果
+1. New catheter-steering family¦1. カテーテル操向の新規ファミリー¦1. 카테터 조향 신규 패밀리¦1. 導管導向新專利家族
+Launch-critical mechanism; no relevant existing family; filing recommendation complete¦発売に不可欠な機構。関連する既存ファミリーなし。出願推奨は完了¦출시에 필수적인 메커니즘, 관련 기존 패밀리 없음, 출원 권고 완료¦上市關鍵機構；無相關既有專利家族；申請建議已完成
+$35,000 funded through the first-filing gate¦初回出願までの費用として35,000ドルを配分¦최초 출원 단계까지 35,000달러 배정¦配置 35,000 美元至首次申請關卡
+2. U.S. continuation¦2. 米国継続出願¦2. 미국 계속 출원¦2. 美國連續案
+Supported claim objective addresses a planned catheter variant; required parent application remains pending¦裏付けのあるクレームの目的が計画中のカテーテル派生品に対応。必要な親出願は審査中¦뒷받침되는 청구항 목표가 계획 중인 카테터 변형 제품에 대응, 필요한 모출원은 심사 중¦有依據的請求項目標對應規劃中的導管變體；所需母案仍在審查中
+$20,000 funded for filing and planned prosecution work¦出願と予定されている中間処理に20,000ドルを配分¦출원 및 예정된 심사 대응 업무에 20,000달러 배정¦配置 20,000 美元用於申請與規劃中的審查程序
+3. National-phase entries for a core family¦3. 中核ファミリーの国内移行¦3. 핵심 패밀리의 국내 단계 진입¦3. 核心專利家族進入國家階段
+2 selected jurisdictions correspond to the product's sales and manufacturing plan; local cost estimates complete¦選定した2つの法域は製品の販売・製造計画に対応。現地費用の見積もりは完了¦선정한 2개 관할권은 제품의 판매 및 제조 계획에 대응, 현지 비용 견적 완료¦所選 2 個法域對應產品的銷售與製造計畫；當地費用估算已完成
+$45,000 funded across the selected entries¦選定した国内移行に合計45,000ドルを配分¦선정한 진입국에 총 45,000달러 배정¦所選國家階段共配置 45,000 美元
+4. Retain selected deployment-mechanism patents¦4. 選定した展開機構特許の維持¦4. 선정한 전개 메커니즘 특허 유지¦4. 維持所選的展開機構專利
+Current product relevance and remaining useful term support the payment¦現行製品との関連性と残存期間が支払いを裏付ける¦현재 제품과의 관련성과 남은 존속기간이 납부를 뒷받침¦與現有產品的關聯性及剩餘有效期限支持繳費
+$20,000 funded for the identified renewals¦特定した年金納付に20,000ドルを配分¦확인된 연차료 납부에 20,000달러 배정¦配置 20,000 美元用於已確認的年費
+New guidewire-exchange filing¦ガイドワイヤー交換の新規出願¦가이드와이어 교환 신규 출원¦導絲交換新申請案
+5. New guidewire-exchange filing¦5. ガイドワイヤー交換の新規出願¦5. 가이드와이어 교환 신규 출원¦5. 導絲交換新申請案
+Distinct mechanism and favorable filing recommendation; lower-priority roadmap milestone; filing can follow the next budget decision¦独自の機構で出願推奨も前向き。ただしロードマップ上の優先度は低く、出願は次回の予算判断後でもよい¦별개의 메커니즘이며 출원 권고도 긍정적, 단 로드맵 우선순위가 낮아 다음 예산 결정 이후 출원 가능¦獨立機構且申請建議正面；路線圖優先順序較低；可於下次預算決策後再申請
+$15,000 request remains unfunded¦15,000ドルの申請は未配分¦15,000달러 요청은 미배정¦15,000 美元的申請尚未獲配置
+Decline additional country entries¦追加の国内移行は見送る¦추가 국가 진입은 보류¦不再進入其他國家
+No approved market or manufacturing objective for those destinations¦対象国について承認された市場または製造の目標がない¦해당 국가에 대해 승인된 시장 또는 제조 목표가 없음¦這些國家無經核准的市場或製造目標
+$25,000 request declined¦25,000ドルの申請は却下¦25,000달러 요청 거절¦25,000 美元的申請遭駁回`.split('\n').forEach(function(r){r=r.split('¦');if(r.length>3){K.push(r[0]);A.push(r[i])}});
+if(!window.pfL10nT){window.pfL10nT=function(K,A){var M=new Map();K.forEach(function(k,i){if(A[i]!=null)M.set(k,A[i])});function T(n){var p=n.parentNode;if(!p||p.nodeName==='SCRIPT'||p.nodeName==='STYLE'||p.nodeName==='TEXTAREA')return;var v=n.nodeValue,k=v.replace(/\s+/g,' ').trim();if(!k)return;var r=M.get(k);if(r===undefined)return;var x=r===''?'':v.match(/^\s*/)[0]+r+v.match(/\s*$/)[0];if(x!==v)n.nodeValue=x}function W(r){if(r.nodeType===3){T(r);return}if(r.nodeType!==1)return;var it=document.createTreeWalker(r,4),n;while(n=it.nextNode())T(n)}function go(){W(document.body);new MutationObserver(function(ms){ms.forEach(function(mu){if(mu.type==='characterData')T(mu.target);else mu.addedNodes.forEach(W)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}}
+window.pfL10nT(K,A);
+})();
+</script>

@@ -1,0 +1,11 @@
+<script>
+/* Blog segment marker cleanup. Nov 15 2026. Some locale bodies contain leftover translation markers like "</SEGMENT 3]" (20 in the JP IPR estoppel post). On /jp, /kr and /tw blog posts, strip them from text nodes. Remove once the CMS bodies are cleaned. */
+(function(){
+var P=location.pathname.split('/');if(['jp','kr','tw'].indexOf(P[1])<0||P[2]!=='blog')return;
+var R=/\s*<\/?SEGMENT\s*\d*\]\s*/g;
+function T(n){var v=n.nodeValue;if(v.indexOf('SEGMENT')<0)return;var x=v.replace(R,' ').replace(/^ +| +$/g,function(s){return s?' ':''});if(x!==v)n.nodeValue=x}
+function W(r){if(r.nodeType===3){T(r);return}if(r.nodeType!==1)return;var it=document.createTreeWalker(r,4),n;while(n=it.nextNode())T(n)}
+function go(){W(document.body);new MutationObserver(function(ms){ms.forEach(function(mu){if(mu.type==='characterData')T(mu.target);else mu.addedNodes.forEach(W)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>

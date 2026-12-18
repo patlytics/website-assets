@@ -1,0 +1,67 @@
+<script>
+/* Blog locale text: patent-sequence-search (JP, KR, TW). Nov 15 2026. Table cells left in English in the locale bodies. One row per string: English¦JP¦KR¦TW. Drafts pending native review. Move into the CMS bodies when the post is next edited. */
+(function(){
+var P=location.pathname.split('/'),i={jp:1,kr:2,tw:3}[P[1]];if(!i||P[2]!=='blog'||P[3]!=='patent-sequence-search')return;
+var K=[],A=[];`Search purpose¦調査の目的¦검색 목적¦検索目的
+Question to investigate¦調べるべき問い¦조사할 질문¦調查問題
+Scope to record¦記録すべき範囲¦기록할 범위¦應記錄的範圍
+Patentability¦特許性¦특허성¦可專利性
+What earlier disclosures bear on the proposed invention?¦提案された発明に関わる先行開示は何か。¦제안된 발명과 관련된 선행 개시는 무엇인가?¦哪些先前揭露與擬申請發明相關？
+Proposed claim concepts, relevant date rules, patents, and NPL¦想定クレームの概念、関連する日付ルール、特許文献、非特許文献（NPL）¦제안 청구항 개념, 관련 날짜 규칙, 특허, 비특허 문헌(NPL)¦擬議請求項概念、相關日期規則、專利與非專利文獻（NPL）
+Invalidity¦無効¦무효¦無效
+What evidence could support a challenge to specified claims?¦特定のクレームへの異議を裏付け得る証拠は何か。¦특정 청구항에 대한 다툼을 뒷받침할 수 있는 증거는 무엇인가?¦哪些證據可支持對特定請求項的挑戰？
+Target claims, claim interpretation, jurisdiction, and applicable prior-art dates¦対象クレーム、クレーム解釈、法域、適用される先行技術の基準日¦대상 청구항, 청구항 해석, 관할권, 적용되는 선행 기술 기준일¦目標請求項、請求項解釋、法域及適用的先前技術日期
+Freedom to operate (FTO)¦侵害予防調査（FTO）¦자유실시(FTO)¦自由實施（FTO）
+Which patent rights may affect a defined product or activity?¦特定の製品や活動に影響し得る特許権はどれか。¦특정 제품이나 활동에 영향을 줄 수 있는 특허권은 무엇인가?¦哪些專利權可能影響特定產品或活動？
+Product configuration, planned activities, territories, claim versions, and status date¦製品構成、予定している活動、地域、クレームの版、ステータスの基準日¦제품 구성, 계획된 활동, 지역, 청구항 버전, 상태 기준일¦產品配置、規劃活動、地域、請求項版本及狀態基準日
+Landscape¦ランドスケープ¦랜드스케이프¦專利布局
+Who is disclosing related sequences and technical approaches?¦関連配列や技術的アプローチを開示しているのは誰か。¦관련 서열과 기술적 접근을 개시하는 주체는 누구인가?¦誰在揭露相關序列與技術方法？
+Technology boundaries, time window, family grouping, and inclusion criteria¦技術の境界、対象期間、ファミリーのまとめ方、対象基準¦기술 경계, 대상 기간, 패밀리 묶음, 포함 기준¦技術邊界、時間範圍、專利家族分組與納入標準
+Pass¦検索工程¦검색 단계¦検索階段
+What it investigates¦調べる対象¦조사 대상¦調查對象
+What to preserve¦保全すべきもの¦보존할 내용¦應保存的內容
+Exact full-length search, where supported¦全長完全一致検索（対応している場合）¦전체 길이 완전 일치 검색(지원되는 경우)¦全長精確検索（如支援）
+Identical sequences across the defined length¦指定した長さ全体で同一の配列¦지정된 길이 전체에서 동일한 서열¦在指定長度內完全相同的序列
+Exact-match definition, strand handling, and results¦完全一致の定義、鎖の扱い、結果¦완전 일치 정의, 가닥 처리 방식, 결과¦精確比對定義、股鏈處理方式與結果
+Similarity search¦類似性検索¦유사성 검색¦相似性検索
+Related sequences and local regions¦関連配列と局所領域¦관련 서열과 국소 영역¦相關序列與局部區域
+Algorithm, identity and coverage filters, alignment coordinates, gaps, and scores¦アルゴリズム、同一性とカバレッジのフィルター、アライメント座標、ギャップ、スコア¦알고리즘, 동일성 및 커버리지 필터, 정렬 좌표, 갭, 점수¦演算法、相同度與覆蓋率篩選條件、比對座標、缺口與分數
+Component or pattern search¦構成要素またはパターン検索¦구성 요소 또는 패턴 검색¦組成或模式検索
+A domain, motif, fragment, or variable region¦ドメイン、モチーフ、断片、可変領域¦도메인, 모티프, 단편, 가변 영역¦結構域、模體、片段或可變區
+Parent-query coordinates and the pattern or fragment searched¦親クエリ上の座標と、検索したパターンまたは断片¦상위 쿼리 좌표와 검색한 패턴 또는 단편¦母查詢座標及所検索的模式或片段
+Patent-text and NPL search¦特許テキストとNPLの検索¦특허 텍스트 및 NPL 검색¦專利文字與 NPL 検索
+Biological activity, target, construct, and use¦生物活性、標的、コンストラクト、用途¦생물학적 활성, 표적, 구조체, 용도¦生物活性、標靶、構築體與用途
+Queries, date filters, classifications, and cited passages¦クエリ、日付フィルター、分類、引用箇所¦쿼리, 날짜 필터, 분류, 인용 구절¦查詢式、日期篩選、分類與引用段落
+Candidate hit¦候補ヒット¦후보 히트¦候選命中
+Single gap-free alignment¦ギャップなしの単一アライメント¦갭 없는 단일 정렬¦無缺口單一比對
+Identity¦同一性¦동일성¦相同度
+Query coverage¦クエリカバレッジ¦쿼리 커버리지¦查詢覆蓋率
+Review priority¦レビューの優先度¦검토 우선순위¦審查優先順序
+120 residues, 114 identical¦120残基中114が同一¦120개 잔기 중 114개 동일¦120 個殘基，114 個相同
+Review full-length differences and the document’s sequence-related claims¦全長の差異と、文献の配列に関するクレームを確認する¦전체 길이의 차이와 문헌의 서열 관련 청구항을 검토¦審查全長差異及文件中與序列相關的請求項
+18 residues, all identical¦18残基、すべて同一¦18개 잔기, 모두 동일¦18 個殘基，全部相同
+Investigate the fragment’s role and any fragment-specific claim language¦断片の役割と、断片に特有のクレーム文言を調べる¦단편의 역할과 단편 특유의 청구항 문언을 조사¦調查片段的作用及任何針對片段的請求項用語
+120 residues, all identical¦120残基、すべて同一¦120개 잔기, 모두 동일¦120 個殘基，全部相同
+Retrieve the source listing, then distinguish disclosure from claim coverage¦原本の配列表を入手したうえで、開示とクレームのカバー範囲を区別する¦원본 서열목록을 확보한 뒤 개시와 청구항 커버 범위를 구분¦取得原始序列表後，區分揭露內容與請求項涵蓋範圍
+Coverage gap¦カバレッジの不足¦커버리지 공백¦涵蓋缺口
+Decision affected¦影響を受ける判断¦영향을 받는 결정¦受影響的決定
+Next action to record¦記録すべき次の対応¦기록할 다음 조치¦應記錄的下一步
+Published applications absent from a sequence source¦配列ソースに含まれていない公開出願¦서열 자료원에 없는 공개 출원¦序列來源中缺少的已公開申請案
+Recent disclosures and pending-claim monitoring¦最近の開示と審査中クレームの監視¦최근 개시와 심사 중 청구항 모니터링¦近期揭露與審查中請求項監控
+Add a source covering those publications and document the additional run¦それらの公開を含むソースを追加し、追加の検索実行を記録する¦해당 공개를 포함하는 자료원을 추가하고 추가 검색 실행을 기록¦加入涵蓋這些公開內容的來源，並記錄額外的検索
+Short or modified query inadequately represented¦短いクエリや修飾されたクエリが十分に表現されていない¦짧거나 변형된 쿼리가 충분히 표현되지 않음¦短序列或修飾過的查詢未被充分表示
+Fragment or modification relevance¦断片または修飾の関連性¦단편 또는 변형의 관련성¦片段或修飾的相關性
+Assign a specialist search and retain its representation limits¦専門家による検索を割り当て、その表現上の制約も記録する¦전문 검색을 배정하고 표현상 한계를 기록¦指派專家検索，並保留其表示限制
+Listing unavailable or inconsistent with the index¦配列表が入手できない、または索引と一致しない¦서열목록을 확보할 수 없거나 색인과 불일치¦序列表無法取得或與索引不符
+Reliability of the sequence-to-document link¦配列と文献の紐づけの信頼性¦서열-문헌 연결의 신뢰성¦序列與文件連結的可靠性
+Obtain the office record and resolve the discrepancy¦特許庁の記録を入手し、食い違いを解消する¦특허청 기록을 확보하고 불일치를 해소¦取得專利局紀錄並解決差異
+Reported-hit limit reached¦表示ヒット数の上限に達した¦보고 히트 수 한도 도달¦已達回報命中數上限
+Potential omission of lower-ranked candidates¦下位候補の見落としの可能性¦하위 후보 누락 가능성¦可能遺漏排名較低的候選
+Partition the search or use an appropriate alternative method¦検索を分割するか、適切な代替手法を用いる¦검색을 분할하거나 적절한 대체 방법을 사용¦分批検索或採用適當的替代方法
+Family claims or legal status unresolved¦ファミリーのクレームまたは法的状態が未確認¦패밀리 청구항 또는 법적 상태 미확인¦專利家族請求項或法律狀態未確認
+Territorial claim relevance¦地域ごとのクレームの関連性¦지역별 청구항 관련성¦各地區請求項的相關性
+Assign counsel review of the specified members and status date¦特定のメンバーとステータス基準日について弁護士のレビューを割り当てる¦특정 멤버와 상태 기준일에 대해 변호사 검토 배정¦指派律師審查指定成員與狀態基準日`.split('\n').forEach(function(r){r=r.split('¦');if(r.length>3){K.push(r[0]);A.push(r[i])}});
+if(!window.pfL10nT){window.pfL10nT=function(K,A){var M=new Map();K.forEach(function(k,i){if(A[i]!=null)M.set(k,A[i])});function T(n){var p=n.parentNode;if(!p||p.nodeName==='SCRIPT'||p.nodeName==='STYLE'||p.nodeName==='TEXTAREA')return;var v=n.nodeValue,k=v.replace(/\s+/g,' ').trim();if(!k)return;var r=M.get(k);if(r===undefined)return;var x=r===''?'':v.match(/^\s*/)[0]+r+v.match(/\s*$/)[0];if(x!==v)n.nodeValue=x}function W(r){if(r.nodeType===3){T(r);return}if(r.nodeType!==1)return;var it=document.createTreeWalker(r,4),n;while(n=it.nextNode())T(n)}function go(){W(document.body);new MutationObserver(function(ms){ms.forEach(function(mu){if(mu.type==='characterData')T(mu.target);else mu.addedNodes.forEach(W)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}}
+window.pfL10nT(K,A);
+})();
+</script>

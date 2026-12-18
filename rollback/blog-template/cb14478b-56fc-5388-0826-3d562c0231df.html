@@ -1,0 +1,85 @@
+<script>
+/* Blog locale text: markush-structure-patent-search (JP, KR, TW). Nov 15 2026. Table cells left in English in the locale bodies. Query strings, identifiers and document titles stay in English. One row per string: English¦JP¦KR¦TW. Drafts pending native review. Move into the CMS bodies when the post is next edited. */
+(function(){
+var P=location.pathname.split('/'),i={jp:1,kr:2,tw:3}[P[1]];if(!i||P[2]!=='blog'||P[3]!=='markush-structure-patent-search')return;
+var K=[],A=[];`Objective¦目的¦목적¦目的
+Question¦問い¦질문¦問題
+Scope to record¦記録すべき範囲¦기록할 범위¦應記錄的範圍
+Attorney's next assessment¦弁護士による次の評価¦변호사의 다음 평가¦律師的下一步評估
+Patentability¦特許性¦특허성¦可專利性
+What earlier disclosures bear on the proposed chemical invention?¦提案された化学発明に関わる先行開示は何か。¦제안된 화학 발명과 관련된 선행 개시는 무엇인가?¦哪些先前揭露與擬申請的化學發明相關？
+Proposed claim features, relevant dates, applicable jurisdiction, and patent plus non-patent literature¦想定クレームの特徴、関連する日付、適用される法域、特許文献および非特許文献¦제안 청구항의 특징, 관련 날짜, 적용 관할권, 특허 및 비특허 문헌¦擬議請求項特徵、相關日期、適用法域，以及專利與非專利文獻
+Novelty, inventive step or nonobviousness, and other patentability requirements¦新規性、進歩性（非自明性）、その他の特許要件¦신규성, 진보성(비자명성), 기타 특허 요건¦新穎性、進步性（非显而易知性）及其他可專利要件
+Freedom to operate (FTO)¦侵害予防調査（FTO）¦자유실시(FTO)¦自由實施（FTO）
+What patent rights could affect the planned commercial activity?¦計画中の事業活動に影響し得る特許権は何か。¦계획된 상업 활동에 영향을 줄 수 있는 특허권은 무엇인가?¦哪些專利權可能影響規劃中的商業活動？
+Product composition, process, formulation, intended use, countries, and planned activity date¦製品の組成、製法、製剤、用途、対象国、活動の予定日¦제품 조성, 공정, 제형, 용도, 국가, 활동 예정일¦產品組成、製程、配方、預期用途、國家及規劃活動日期
+Current claims, claim interpretation, legal status, and product-to-claim mapping¦現行クレーム、クレーム解釈、法的状態、製品とクレームの対比¦현재 청구항, 청구항 해석, 법적 상태, 제품-청구항 대비¦現行請求項、請求項解釋、法律狀態與產品對請求項對照
+Search approach¦検索手法¦검색 방식¦検索方式
+What it retrieves¦検索されるもの¦검색 대상¦検索結果
+What to preserve¦保全すべきもの¦보존할 내용¦應保存的內容
+Review needed after retrieval¦検索後に必要なレビュー¦검색 후 필요한 검토¦検索後所需審查
+Exact structure¦完全構造検索¦완전 구조 검색¦精確結構
+Indexed molecules matching the specified identity rules¦指定した同一性ルールに一致する索引済み分子¦지정된 동일성 규칙에 맞는 색인된 분자¦符合指定同一性規則的已索引分子
+Complete structure and handling of stereochemistry, isotopes, charge, and tautomers¦完全な構造と、立体化学・同位体・電荷・互変異性体の扱い¦완전한 구조와 입체화학, 동위원소, 전하, 토자이성질체 처리 방식¦完整結構以及立體化學、同位素、電荷與互變異構物的處理方式
+Assess patent and chemical-index coverage¦特許と化学索引のカバー範囲を評価する¦특허 및 화학 색인 커버리지를 평가¦評估專利與化學索引的涵蓋範圍
+Substructure¦部分構造検索¦부분 구조 검색¦子結構
+Indexed molecules containing the specified atom-and-bond pattern¦指定した原子と結合のパターンを含む索引済み分子¦지정된 원자-결합 패턴을 포함하는 색인된 분자¦含有指定原子與鍵結模式的已索引分子
+Retained scaffold, open attachment positions, bond rules, and relaxed constraints¦保持した骨格、開放した結合位置、結合ルール、緩和した制約¦유지한 골격, 열린 결합 위치, 결합 규칙, 완화한 제약¦保留的骨架、開放連接位置、鍵結規則與放寬的限制
+Compare the full target with the disclosure and claims¦対象の全体を開示内容およびクレームと比較する¦전체 대상을 개시 내용 및 청구항과 비교¦將完整目標與揭露內容及請求項比較
+Similarity¦類似検索¦유사도 검색¦相似性
+Molecules ranked by a selected chemical similarity measure¦選択した化学的類似度指標で順位付けされた分子¦선택한 화학적 유사도 지표로 순위가 매겨진 분자¦依所選化學相似度指標排序的分子
+Representation, metric, threshold, and returned score¦表現方法、指標、しきい値、返されたスコア¦표현 방식, 지표, 임계값, 반환된 점수¦表示方式、指標、閾值與回傳分數
+Test structural correspondence separately from the similarity score¦構造的な対応を類似度スコアとは別に検証する¦구조적 대응을 유사도 점수와 별도로 검증¦將結構對應與相似度分數分開檢驗
+Markush search¦マーカッシュ検索¦마쿠시 검색¦馬庫什検索
+Generic definitions that match a molecule or structural query under the index's rules¦索引のルールのもとで分子または構造クエリに一致する上位概念の定義¦색인 규칙에 따라 분자 또는 구조 쿼리와 일치하는 일반식 정의¦依索引規則與分子或結構查詢相符的通式定義
+Generic formula, variable definitions, dependencies, and matching settings¦一般式、変数の定義、依存関係、マッチング設定¦일반식, 변수 정의, 종속 관계, 매칭 설정¦通式、變數定義、依存關係與比對設定
+Assess the complete claim and its legally operative scope¦クレーム全体とその法的に有効な範囲を評価する¦청구항 전체와 법적으로 유효한 범위를 평가¦評估完整請求項及其法律上有效的範圍
+Record¦記録¦기록¦紀錄
+Executed query and settings¦実行したクエリと設定¦실행한 쿼리와 설정¦執行的查詢與設定
+Recorded result¦記録した結果¦기록된 결과¦記錄的結果
+Evidentiary meaning¦証拠としての意味¦증거상 의미¦證據意義
+PubChem SMILES-input fastidentity lookup using the complete structure above;¦上記の完全な構造を用いたPubChemのSMILES入力によるfastidentity検索；¦위의 완전한 구조를 사용한 PubChem SMILES 입력 fastidentity 조회;¦使用上述完整結構進行 PubChem SMILES 輸入 fastidentity 查詢；
+The molecular input resolved to the celecoxib compound record under PubChem's identity settings¦PubChemの同一性設定により、入力した分子はセレコキシブの化合物レコードに対応付けられた¦PubChem의 동일성 설정에 따라 입력 분자가 셀레콕시브 화합물 레코드로 확인되었다¦依 PubChem 的同一性設定，輸入分子對應至塞來昵布化合物紀錄
+Patent text search for¦特許テキスト検索：¦특허 텍스트 검색:¦專利文字検索：
+, and¦、¦,¦、
+; US documents published before January 1, 1996; relevance order; family deduplication¦；1996年1月1日より前に発行された米国文献；関連度順；ファミリー重複除去¦; 1996년 1월 1일 이전에 발행된 미국 문헌; 관련도순; 패밀리 중복 제거¦；1996 年 1 月 1 日前公開的美國文件；依相關性排序；專利家族去重
+, appeared in the retrieved results¦が検索結果に含まれていた¦이(가) 검색 결과에 포함되었다¦出現於検索結果中
+A text-retrieved document lead for passage and structure review¦記述と構造のレビューに向け、テキスト検索で得られた文献の手がかり¦구절 및 구조 검토를 위해 텍스트 검색으로 찾은 문헌 단서¦透過文字検索取得的文件線索，供段落與結構審查
+PubMed search for¦PubMed検索：¦PubMed 검색:¦PubMed 検索：
+; no date filter¦；日付フィルターなし¦; 날짜 필터 없음¦；無日期篩選
+PubMed identifier (PMID) 9135032, Penning and colleagues, published April 25, 1997¦PubMed識別子（PMID）9135032、Penningら、1997年4月25日発行¦PubMed 식별자(PMID) 9135032, Penning 외, 1997년 4월 25일 발행¦PubMed 識別碼（PMID）9135032，Penning 等人，1997 年 4 月 25 日發表
+A literature record linking the development code, chemical name, and celecoxib¦開発コード、化学名、セレコキシブを結び付ける文献記録¦개발 코드, 화학명, 셀레콕시브를 연결하는 문헌 기록¦連結開發代碼、化學名稱與塞來昵布的文獻紀錄
+Formula I position¦式Iの位置¦식 I의 위치¦式 I 位置
+Celecoxib assignment¦セレコキシブでの対応¦셀레콕시브 대응¦塞來昵布對應
+Claim 1 language relevant to review¦レビューに関わるクレーム1の文言¦검토와 관련된 청구항 1 문언¦與審查相關的請求項 1 用語
+Sulfamyl group, SO2NH2¦スルファモイル基、SO2NH2¦설파모일기, SO2NH2¦磺醝胺基，SO2NH2
+R1 is sulfamyl¦R1はスルファモイル¦R1은 설파모일¦R1 為磺醝胺基
+Trifluoromethyl group, CF3¦トリフルオロメチル基、CF3¦트리플루오로메틸기, CF3¦三氟甲基，CF3
+R2 is haloalkyl¦R2はハロアルキル¦R2는 할로알킬¦R2 為鹵烷基
+Hydrogen at the remaining pyrazole carbon¦残りのピラゾール炭素上の水素¦나머지 피라졸 탄소의 수소¦其餘吡唑碳上的氫
+R3 permits hydrido or alkyl¦R3はヒドリドまたはアルキルを許容¦R3은 하이드리도 또는 알킬을 허용¦R3 可為氫或烷基
+4-methylphenyl group¦4-メチルフェニル基¦4-메틸페닐기¦4-甲基苯基
+R4 permits aryl with optional alkyl substitution¦R4はアルキル置換を任意で有するアリールを許容¦R4는 선택적 알킬 치환이 있는 아릴을 허용¦R4 可為任選烷基取代的芳基
+Evidence¦証拠¦증거¦證據
+Original-PDF locator¦原本PDF上の位置¦원본 PDF 위치¦原始 PDF 位置
+Disclosure and reference path¦開示内容と引用経路¦개시 내용과 인용 경로¦揭露內容與引用路徑
+Claim 1, Formula I¦クレーム1、式I¦청구항 1, 식 I¦請求項 1，式 I
+PDF page 25/28, printed column 48¦PDF 25/28ページ、印刷上の第48欄¦PDF 25/28쪽, 인쇄본 48단¦PDF 第 25/28 頁，印刷第 48 欄
+Generic formula and variable definitions mapped above¦上記で対比した一般式と変数の定義¦위에서 대비한 일반식과 변수 정의¦上述已對照的通式與變數定義
+Claim 9¦クレーム9¦청구항 9¦請求項 9
+PDF page 26/28, printed column 50¦PDF 26/28ページ、印刷上の第50欄¦PDF 26/28쪽, 인쇄본 50단¦PDF 第 26/28 頁，印刷第 50 欄
+Named structural compound; claim path 9 → 8 → 7 and Formula II¦構造で特定された化合物。クレーム経路9 → 8 → 7と式II¦구조로 명명된 화합물, 청구항 경로 9 → 8 → 7 및 식 II¦以結構指名的化合物；請求項路徑 9 → 8 → 7 及式 II
+Claim 11¦クレーム11¦청구항 11¦請求項 11
+Target name: PDF page 26/28, printed column 50, lines 41–42¦対象名：PDF 26/28ページ、印刷上の第50欄、41-42行¦대상 명칭: PDF 26/28쪽, 인쇄본 50단, 41-42행¦目標名稱：PDF 第 26/28 頁，印刷第 50 欄，第 41-42 行
+Named structural compound and acceptable salts; compound-reference path 11 → 3 → 2 → 1. The complete claim continues through columns 51–52.¦構造で特定された化合物と許容される塩。化合物の引用経路は11 → 3 → 2 → 1。クレーム全文は第51-52欄まで続く。¦구조로 명명된 화합물과 허용되는 염, 화합물 인용 경로 11 → 3 → 2 → 1. 청구항 전문은 51-52단까지 이어진다.¦以結構指名的化合物及可接受的鹽；化合物引用路徑 11 → 3 → 2 → 1。完整請求項延續至第 51-52 欄。
+Claim 13¦クレーム13¦청구항 13¦請求項 13
+Target name: PDF page 28/28, printed column 53, lines 15–16¦対象名：PDF 28/28ページ、印刷上の第53欄、15-16行¦대상 명칭: PDF 28/28쪽, 인쇄본 53단, 15-16행¦目標名稱：PDF 第 28/28 頁，印刷第 53 欄，第 15-16 行
+Named structural compound and acceptable salts; compound-reference path 13 → 8 → 7. The complete claim continues into column 54.¦構造で特定された化合物と許容される塩。化合物の引用経路は13 → 8 → 7。クレーム全文は第54欄に続く。¦구조로 명명된 화합물과 허용되는 염, 화합물 인용 경로 13 → 8 → 7. 청구항 전문은 54단으로 이어진다.¦以結構指名的化合物及可接受的鹽；化合物引用路徑 13 → 8 → 7。完整請求項延續至第 54 欄。
+Example 1c¦実施例1c¦실시예 1c¦實施例 1c
+Target entry: PDF page 13/28, printed column 23, lines 11–14. Shared preparation statement: PDF page 12/28, printed column 22, lines 64–67.¦対象の記載：PDF 13/28ページ、印刷上の第23欄、11-14行。共通の調製の記述：PDF 12/28ページ、印刷上の第22欄、64-67行。¦대상 항목: PDF 13/28쪽, 인쇄본 23단, 11-14행. 공통 제조 설명: PDF 12/28쪽, 인쇄본 22단, 64-67행.¦目標條目：PDF 第 13/28 頁，印刷第 23 欄，第 11-14 行。共同製備說明：PDF 第 12/28 頁，印刷第 22 欄，第 64-67 行。
+Synthesis and disclosure evidence, separate from the claim-reference paths. Examples 1a–1j use procedures similar to Example 1 with the appropriate acetophenone substituted. Example 1c records the target as a yellow solid with a melting point of 157–159 °C and elemental analytical data.¦クレームの引用経路とは別の、合成と開示の証拠。実施例1a-1jは、適切なアセトフェノンに置き換えて実施例1と同様の手順を用いる。実施例1cは対象を融点157-159 °Cの黄色固体として、元素分析データとともに記録している。¦청구항 인용 경로와는 별개의 합성 및 개시 증거. 실시예 1a-1j는 적절한 아세토페논으로 바꾸어 실시예 1과 유사한 절차를 사용한다. 실시예 1c는 대상을 융점 157-159 °C의 황색 고체로 원소 분석 데이터와 함께 기록한다.¦與請求項引用路徑分開的合成與揭露證據。實施例 1a-1j 以適當的苯乙酮替換，採用與實施例 1 類似的程序。實施例 1c 將目標物記錄為熔點 157-159 °C 的黃色固體，並附元素分析數據。
+FTO¦FTO¦FTO¦FTO`.split('\n').forEach(function(r){r=r.split('¦');if(r.length>3){K.push(r[0]);A.push(r[i])}});
+if(!window.pfL10nT){window.pfL10nT=function(K,A){var M=new Map();K.forEach(function(k,i){if(A[i]!=null)M.set(k,A[i])});function T(n){var p=n.parentNode;if(!p||p.nodeName==='SCRIPT'||p.nodeName==='STYLE'||p.nodeName==='TEXTAREA')return;var v=n.nodeValue,k=v.replace(/\s+/g,' ').trim();if(!k)return;var r=M.get(k);if(r===undefined)return;var x=r===''?'':v.match(/^\s*/)[0]+r+v.match(/\s*$/)[0];if(x!==v)n.nodeValue=x}function W(r){if(r.nodeType===3){T(r);return}if(r.nodeType!==1)return;var it=document.createTreeWalker(r,4),n;while(n=it.nextNode())T(n)}function go(){W(document.body);new MutationObserver(function(ms){ms.forEach(function(mu){if(mu.type==='characterData')T(mu.target);else mu.addedNodes.forEach(W)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}}
+window.pfL10nT(K,A);
+})();
+</script>
