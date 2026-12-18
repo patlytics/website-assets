@@ -3,7 +3,8 @@
   "6sxo1i": "tracking: consent helper",
   "r5ux0o": "tracking: GTM",
   "16zjskr": "tracking: reb2b",
-  "1cinwkr": "Webflow boot script (must run before paint)"
+  "1cinwkr": "Webflow boot script (must run before paint)",
+  "eeqqvr": "WebGL guard (must patch getContext before the locale background runs)"
  },
  "blocks": [
   {
@@ -306,13 +307,6 @@
    "where": "body",
    "bytes": 877,
    "snippet": "/* Refresh layer B, background (Nov 15 2026): one subtle gradient everywhere, no"
-  },
-  {
-   "id": "eeqqvr",
-   "type": "script",
-   "where": "body",
-   "bytes": 254,
-   "snippet": "/* stop the old locale background from starting its hidden WebGL loop */ (functi"
   },
   {
    "id": "1u7t20y",
