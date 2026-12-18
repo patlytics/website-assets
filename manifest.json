@@ -1,0 +1,374 @@
+{
+ "excluded": {
+  "6sxo1i": "tracking: consent helper",
+  "r5ux0o": "tracking: GTM",
+  "16zjskr": "tracking: reb2b",
+  "1cinwkr": "Webflow boot script (must run before paint)"
+ },
+ "blocks": [
+  {
+   "id": "1pcakdy",
+   "type": "script",
+   "where": "head",
+   "bytes": 866,
+   "snippet": "document.addEventListener('DOMContentLoaded',function(){   var B=/^\\s*\u2022\\s+/;   d"
+  },
+  {
+   "id": "km3q4a",
+   "type": "script",
+   "where": "head",
+   "bytes": 610,
+   "snippet": "document.addEventListener('DOMContentLoaded',function(){   var WB='https://docs."
+  },
+  {
+   "id": "1mlg1yx",
+   "type": "style",
+   "where": "head",
+   "bytes": 1503,
+   "snippet": ".logo_component {     animation-duration: 90s !important;   }   .homepage-hero {"
+  },
+  {
+   "id": "vkec4a",
+   "type": "style",
+   "where": "head",
+   "bytes": 630,
+   "snippet": "h1, h2, h3, h4, h5, h6, blockquote { text-wrap: balance; }   p, li, figcaption, "
+  },
+  {
+   "id": "1t7vwj8",
+   "type": "style",
+   "where": "head",
+   "bytes": 2867,
+   "snippet": "body:has(.pt) .section_simple-page-copy > .section-wr { position: relative; over"
+  },
+  {
+   "id": "n8jcm5",
+   "type": "style",
+   "where": "head",
+   "bytes": 6376,
+   "snippet": ".section_cta .padding-section-small:has(> .logo-component-wrapper) { display: no"
+  },
+  {
+   "id": "10xorrp",
+   "type": "style",
+   "where": "head",
+   "bytes": 211,
+   "snippet": "* {   -webkit-font-smoothing: antialiased;   -moz-osx-font-smoothing: grayscale;"
+  },
+  {
+   "id": "tdbxji",
+   "type": "style",
+   "where": "body",
+   "bytes": 29480,
+   "snippet": "/* Site look: the one stylesheet for the refreshed look. Edit here only; no scri"
+  },
+  {
+   "id": "3ypn7b",
+   "type": "script",
+   "where": "body",
+   "bytes": 449,
+   "snippet": "(function(){if(document.getElementById(\"c2look\"))return;var D=window.devicePixel"
+  },
+  {
+   "id": "bh303x",
+   "type": "style",
+   "where": "body",
+   "bytes": 2933,
+   "snippet": "/* Ensure all elements inherit the color from its parent */ body * {     color: "
+  },
+  {
+   "id": "1aimiuw",
+   "type": "style",
+   "where": "body",
+   "bytes": 307,
+   "snippet": "/* Published site: remove the section background */ html:not(.wf-design-mode) .a"
+  },
+  {
+   "id": "1retjzd",
+   "type": "style",
+   "where": "body",
+   "bytes": 8531,
+   "snippet": "/* Refresh layer (Nov 2026). The system: white and dark green, Newsreader and In"
+  },
+  {
+   "id": "y6djhc",
+   "type": "script",
+   "where": "body",
+   "bytes": 1665,
+   "snippet": "/* Refresh layer: carries the same rules into the product mock components, which"
+  },
+  {
+   "id": "umqueo",
+   "type": "style",
+   "where": "body",
+   "bytes": 5325,
+   "snippet": "/* Nav menus, Nov 16: matches the Nav before/after mock (Platform Pages canvas)."
+  },
+  {
+   "id": "137cs3q",
+   "type": "style",
+   "where": "body",
+   "bytes": 2474,
+   "snippet": "/* Event pages, shared (lives in the navigation component so every event page ge"
+  },
+  {
+   "id": "a8nm2n",
+   "type": "style",
+   "where": "body",
+   "bytes": 11901,
+   "snippet": "/* Event pages, shared layout (lives in the navigation component, so every page "
+  },
+  {
+   "id": "10w2f0w",
+   "type": "script",
+   "where": "body",
+   "bytes": 1542,
+   "snippet": "/* Event pages behaviour, shared, Nov 16: bios behind a tap (always on phones; o"
+  },
+  {
+   "id": "1cmvtp4",
+   "type": "style",
+   "where": "body",
+   "bytes": 3992,
+   "snippet": "/* Event pages, speakers written as open profiles (the roundtable page): same co"
+  },
+  {
+   "id": "1jzrims",
+   "type": "script",
+   "where": "body",
+   "bytes": 1211,
+   "snippet": "/* Event pages: speakers written as open profiles get the same Bio control as th"
+  },
+  {
+   "id": "1yz89jb",
+   "type": "style",
+   "where": "body",
+   "bytes": 8148,
+   "snippet": "/* Refresh layer B: customer stories v1 (Nov 14 2026). The two story pages (Rivi"
+  },
+  {
+   "id": "5uevm3",
+   "type": "style",
+   "where": "body",
+   "bytes": 5993,
+   "snippet": "/* Refresh layer B: glass v4 (Nov 14 2026). Frosted glass on the navigation (Ken"
+  },
+  {
+   "id": "s8vnob",
+   "type": "script",
+   "where": "body",
+   "bytes": 1811,
+   "snippet": "!function(){if(window.pfNotchInit)return;window.pfNotchInit=1;function q(){retur"
+  },
+  {
+   "id": "jr01ti",
+   "type": "script",
+   "where": "body",
+   "bytes": 973,
+   "snippet": "/* No emoji (Ken, Nov 15 2026): add the text-style marker (U+FE0E) after every d"
+  },
+  {
+   "id": "sz5dd0",
+   "type": "style",
+   "where": "body",
+   "bytes": 2148,
+   "snippet": "/* Refresh layer B: phone Book a Demo (Ken, Nov 15 2026). On phones and tablets "
+  },
+  {
+   "id": "1i949co",
+   "type": "script",
+   "where": "body",
+   "bytes": 652,
+   "snippet": "/* Locale demo links (Nov 15 2026): in Japanese, Korean, and Chinese the nav's B"
+  },
+  {
+   "id": "ysq1k",
+   "type": "style",
+   "where": "body",
+   "bytes": 1160,
+   "snippet": "/* Refresh layer B: arrows (Nov 15 2026, Ken). Links that go to another page car"
+  },
+  {
+   "id": "1u8268g",
+   "type": "script",
+   "where": "body",
+   "bytes": 1594,
+   "snippet": "!function(){if(window.pfArrowsInit)return;window.pfArrowsInit=1; var SKIP='.hpa,"
+  },
+  {
+   "id": "4xm5q7",
+   "type": "style",
+   "where": "body",
+   "bytes": 6404,
+   "snippet": "/* Refresh layer B: mega menu (Nov 15 2026, Ken: full-width dropdowns on desktop"
+  },
+  {
+   "id": "qbtri9",
+   "type": "style",
+   "where": "body",
+   "bytes": 971,
+   "snippet": "/* Refresh layer B: CJK type (Nov 15 2026, Ken approved; needs a native reader's"
+  },
+  {
+   "id": "138t6m1",
+   "type": "script",
+   "where": "body",
+   "bytes": 892,
+   "snippet": "!function(){var m={ja:'JP',ko:'KR',zh:'TC'}[(document.documentElement.lang||'')."
+  },
+  {
+   "id": "1uaxcay",
+   "type": "style",
+   "where": "body",
+   "bytes": 1706,
+   "snippet": "/* Motion layer (Ken, Nov 15; mockups 12 and 13). Pages crossfade; the page head"
+  },
+  {
+   "id": "g428ha",
+   "type": "script",
+   "where": "body",
+   "bytes": 2887,
+   "snippet": "!function(){if(!window.IntersectionObserver||!window.matchMedia||matchMedia('(pr"
+  },
+  {
+   "id": "weqi7o",
+   "type": "style",
+   "where": "body",
+   "bytes": 2961,
+   "snippet": "/* Refresh layer B, legal pages (Nov 14 2026): Terms, ToS, Privacy, DPA and thei"
+  },
+  {
+   "id": "15nydhw",
+   "type": "script",
+   "where": "body",
+   "bytes": 1441,
+   "snippet": "(function(){   /* a paragraph set entirely in bold acts as a heading: tag it so "
+  },
+  {
+   "id": "rtu7xi",
+   "type": "script",
+   "where": "body",
+   "bytes": 1996,
+   "snippet": "/* Skills count-up (Ken, Nov 16 2026): the \"245\" in any large heading or stat co"
+  },
+  {
+   "id": "10ux7do",
+   "type": "style",
+   "where": "body",
+   "bytes": 5291,
+   "snippet": "/* Phone layout fixes (Ken, Nov 16 2026): module hero logo rows, About and page-"
+  },
+  {
+   "id": "qpw06f",
+   "type": "script",
+   "where": "body",
+   "bytes": 839,
+   "snippet": "(function(){function go(){var n=document.querySelectorAll('.cr-lx-nav');n.forEac"
+  },
+  {
+   "id": "vhztzv",
+   "type": "script",
+   "where": "body",
+   "bytes": 1011,
+   "snippet": "/* Arrow glyphs (Ken, Nov 16 2026): iPhones draw the diagonal arrow as a blue em"
+  },
+  {
+   "id": "co7zfu",
+   "type": "style",
+   "where": "body",
+   "bytes": 2898,
+   "snippet": "/* Polish fixes (Ken, Nov 16 2026): finer figure lead lines, italic proof words,"
+  },
+  {
+   "id": "1ydef3a",
+   "type": "script",
+   "where": "body",
+   "bytes": 769,
+   "snippet": "(function(){function go(){document.querySelectorAll('.logo-list').forEach(functi"
+  },
+  {
+   "id": "10slmc7",
+   "type": "script",
+   "where": "body",
+   "bytes": 1121,
+   "snippet": "/* Middot separators become a thin rule (kickers, bylines, event and role meta, "
+  },
+  {
+   "id": "37c8en",
+   "type": "style",
+   "where": "body",
+   "bytes": 5142,
+   "snippet": ".w-embed:has(>style[data-pf-events]){display:none} /* Event pages (Ken, Nov 16 2"
+  },
+  {
+   "id": "16hrjbl",
+   "type": "style",
+   "where": "body",
+   "bytes": 877,
+   "snippet": "/* Refresh layer B, background (Nov 15 2026): one subtle gradient everywhere, no"
+  },
+  {
+   "id": "eeqqvr",
+   "type": "script",
+   "where": "body",
+   "bytes": 254,
+   "snippet": "/* stop the old locale background from starting its hidden WebGL loop */ (functi"
+  },
+  {
+   "id": "1u7t20y",
+   "type": "style",
+   "where": "body",
+   "bytes": 265,
+   "snippet": ".footer-ask-ai-icon.is-tile{filter:url(#ask-ai-knockout)} .footer-ask-ai-icon{tr"
+  },
+  {
+   "id": "16ssgt3",
+   "type": "script",
+   "where": "body",
+   "bytes": 740,
+   "snippet": "(function(){var r=document.querySelector('[data-ask-ai=\"row\"]');if(!r)return; va"
+  },
+  {
+   "id": "1xcx29q",
+   "type": "script",
+   "where": "body",
+   "bytes": 25752,
+   "snippet": "/* Site look: behaviour (single source). Edit here only.    Each numbered job be"
+  },
+  {
+   "id": "jd34sg",
+   "type": "script",
+   "where": "body",
+   "bytes": 1000,
+   "snippet": "document.addEventListener(\"DOMContentLoaded\", function () {     const highlightC"
+  },
+  {
+   "id": "1b04o1v",
+   "type": "script",
+   "where": "body",
+   "bytes": 933,
+   "snippet": "(function(){   function init(){     document.querySelectorAll('.feature-tabs').f"
+  },
+  {
+   "id": "1eop5ea",
+   "type": "script",
+   "where": "body",
+   "bytes": 268,
+   "snippet": "document.addEventListener(\"DOMContentLoaded\", () => {   const nav = document.que"
+  },
+  {
+   "id": "1tfsuzb",
+   "type": "script",
+   "where": "body",
+   "bytes": 146,
+   "snippet": "document.querySelectorAll('.flip-card').forEach(function(card){card.addEventList"
+  },
+  {
+   "id": "d94moz",
+   "type": "script",
+   "where": "body",
+   "bytes": 2339,
+   "snippet": "(function(){   var SEL='svg.pf-cover,.ph>svg,.glassph>svg,svg.pf-art';   var D='"
+  }
+ ]
+}
