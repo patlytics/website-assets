@@ -1,0 +1,33 @@
+<style>/* Lifecycle mocks on phones (Ken, Nov 15: 'Illustrative example' wrapped into two lines beside the coverage legend): the footer row wraps, and the label drops to its own line on one line */@media (max-width:767px){.hpu [style*="margin-top: 20px"][style*="space-between"]{flex-wrap:wrap;row-gap:12px;column-gap:16px}.hpu [style*="margin-top: 20px"][style*="space-between"]>span:last-child{white-space:nowrap}}
+/* Lifecycle tabs on phones (Ken, Nov 15: four dots and green lines read as decoration, not tabs): a 2 by 2 set of pills, the selected one filled dark green */@media (max-width:767px){.hp-tabs{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}.hp-tabs .hp-tab{display:flex!important;align-items:center!important;justify-content:center!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0 12px!important;border:1px solid rgba(19,37,26,.16)!important;border-radius:999px!important;background:#fff!important;text-align:center;transition:background .2s ease,border-color .2s ease}.hp-tabs .hp-tab .hp-tabline,.hp-tabs .hp-tab .hp-ts{display:none!important}.hp-tabs .hp-tab .hp-tl{margin:0!important;font-family:Inter,system-ui,sans-serif!important;font-size:15px!important;font-weight:500!important;line-height:1.2!important;letter-spacing:0!important;color:#13251A!important;white-space:nowrap}.hp-tabs .hp-tab.is-active{background:#13251A!important;border-color:#13251A!important}.hp-tabs .hp-tab.is-active .hp-tl{color:#fff!important}}
+/* "Our team previously worked at" (Ken, Nov 15: logos instead of a long list, in motion since there are 15): two rows of logos drifting in opposite directions, one tone so no brand shouts, edges fade out, hover pauses. The written list stays in the page for screen readers and search. */
+.hp-firms .hfm-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hfm{position:relative;margin-top:14px;display:flex;flex-direction:column;gap:18px;overflow:hidden;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.hfm-row{display:flex;width:max-content;animation:hfmL 46s linear infinite}
+.hfm-row.r{animation-name:hfmR;animation-duration:52s}
+.hfm:hover .hfm-row{animation-play-state:paused}
+.hfm-set{display:flex;align-items:center;gap:44px;padding-right:44px}
+.hfm-set img{display:block;width:auto;max-width:none;filter:brightness(0);opacity:.55;flex:none}
+@keyframes hfmL{to{transform:translateX(-50%)}}
+@keyframes hfmR{from{transform:translateX(-50%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.hfm{-webkit-mask-image:none;mask-image:none}.hfm-row{animation:none;width:auto}.hfm-set{flex-wrap:wrap;gap:20px 32px;padding:0}.hfm-set[aria-hidden]{display:none}}
+/* Stacked layout (tablet and phone): the desktop rule pins this block to the right column end; stretch it to the full column instead */
+@media (max-width:991px){.hp-band-w:has(.hp-adv) .hp-firms{place-self:auto!important;width:auto!important}}
+@media (max-width:767px){.hfm{gap:14px}.hfm-set{gap:32px;padding-right:32px}}
+</style>
+<script>
+(function(){
+  var B='https://cdn.prod.website-files.com/6799236636ce53b60c8d8ba8/';
+  var R1=[['6af9216621cc6f4929ecccc3_logo-mofo.svg','Morrison Foerster',30],['6af92139a66569d3020e720a_logo-google.svg','Google',24],['6af9cd99aa174c0513232cf1_team-paul-hastings.svg','Paul Hastings',28],['6af921674ca5b69116423e1d_logo-baker-botts.png','Baker Botts',24],['6af921677991d4c19926a64a_logo-king-spalding.svg','King & Spalding',15],['6af9222134f03761c4e070c6_logo-goodwin.svg','Goodwin',24],['6af92221e9e88cb2a81afb09_logo-mckool-smith.svg','McKool Smith',17],['6af921e0dfc6d6e60693583c_logo-husch-blackwell.svg','Husch Blackwell',14]];
+  var R2=[['6af927f5994d262a711c60d6_logo-shook-hardy.png','Shook, Hardy & Bacon',26],['6af9286a8404c0eff4c02867_logo-steptoe.svg','Steptoe',26],['6af9d5183ef5bfb6e054303f_logo-kasowitz-llp.svg','Kasowitz',17],['6af9216734f03761c4e012e5_logo-siemens-healthineers.svg','Siemens Healthineers',30],['6af9cd9afc062d08a7357d68_team-tencent.svg','Tencent',20],['6af921671f1d028f3cc86ed7_logo-halliburton.svg','Halliburton',14],['6af92221b4fe0aaa37d79bc2_logo-xencor.png','Xencor',24]];
+  function set(list,hidden){return '<div class="hfm-set"'+(hidden?' aria-hidden="true"':'')+'>'+list.map(function(l){return '<img src="'+B+l[0]+'" alt="'+(hidden?'':l[1].replace(/&/g,'&amp;'))+'" style="height:'+l[2]+'px" decoding="async">'}).join('')+'</div>'}
+  function row(list,cls){return '<div class="hfm-row'+(cls?' '+cls:'')+'">'+set(list,false)+set(list,true)+'</div>'}
+  function go(){
+    var box=document.querySelector('.hp-firms');if(!box||box.querySelector('.hfm'))return;
+    var l=box.querySelector('.hp-firms-l');if(!l)return;
+    l.classList.add('hfm-sr');
+    box.insertAdjacentHTML('beforeend','<div class="hfm">'+row(R1,'')+row(R2,'r')+'</div>');
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>

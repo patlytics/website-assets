@@ -1,0 +1,123 @@
+<style>
+/* Home flagship layer (Ken, Nov 15): approved on the Site Effects Mockups canvas. Adds grain and a frosted proof chip to the hero, and replaces the What's new strip, Agent band and Results band with the flagship Agent, Results and quote bands. The old bands are hidden here, not deleted: remove the first rule to bring them back. Product name rule (Ken, Nov 15): always "Agent", never "the agent" or "Patlytics Agent". */
+.hp-wn,.hp-band-d:has(.hp-aglines),.hp-band-w:has(.hp-stats){display:none!important}
+.hp-hero{position:relative}
+.hp-hero>.hp-wrap{position:relative;z-index:1}
+.hf-lay{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hf-vg{background:radial-gradient(85% 80% at 50% 28%,rgba(8,16,12,0) 38%,rgba(8,16,12,.42) 100%)}
+.hf-gr{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");background-size:200px 200px;mix-blend-mode:overlay;opacity:.34}
+.hf-chip{position:absolute;right:24px;top:-29px;z-index:3;display:flex;align-items:center;gap:10px;height:58px;padding:0 24px;border-radius:999px;background:rgba(14,28,21,.78);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);color:#fff;font:500 15px Inter,system-ui,sans-serif;white-space:nowrap}
+.hf-chip b{font:400 26px Newsreader,Georgia,serif;letter-spacing:-.02em}
+.hf{position:relative;z-index:1;overflow:hidden;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.hf *{box-sizing:border-box}
+.hf-d{background:#13251A radial-gradient(90% 140% at 50% 0%,#21402C 0%,#172C20 60%,#101F16 100%);color:#fff;padding:120px 0}
+.hf-l{background:#fff;color:#131614;padding:128px 0}
+.hf-w{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 40px}
+.hf h2,.hf p,.hf blockquote{margin:0}
+.hf h2{font:400 48px/1.1 Newsreader,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+.hf a{text-decoration:none}
+.hf-ey{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#047A48}
+.hf-d .hf-ey{color:#9FE0AC}
+.hf-ac{color:#047A48}
+.hf-d .hf-ac{color:#9FE0AC}
+.hf-ld{font-size:17px;line-height:1.6;color:#3D443F}
+.hf-d .hf-ld{color:rgba(255,255,255,.74)}
+.hf-tl{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:500;color:#047A48}
+.hf-d .hf-tl{color:#9FE0AC}
+.hf-sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;align-items:center}
+.hf-hr{padding:20px 0;border-top:1px solid rgba(255,255,255,.14)}
+.hf-hr b{display:block;font:400 24px/1.2 Newsreader,Georgia,serif;letter-spacing:-.02em}
+.hf-hr span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.72)}
+.hf-nt{padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:rgba(255,255,255,.6)}
+.hf-ag{position:relative;height:430px}
+.hf-win{position:absolute;left:0;top:0;width:78%;min-height:350px;border-radius:4px;background:#fff;color:#131614;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
+.hf-wh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid #E5E8E6;font-size:13px}
+.hf-pl{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:#EEF0EE;font-size:12px;font-weight:500;color:#3D443F;white-space:nowrap}
+.hf-cl{padding:22px;font:400 18px/1.6 Newsreader,Georgia,serif}
+.hf-cl s{color:#B42318}
+.hf-cl i{font-style:normal;background:rgba(4,122,72,.14);color:#047A48;border-radius:2px;padding:0 2px}
+.hf-fr{position:absolute;right:0;bottom:0;width:54%;padding:22px;border-radius:4px;background:rgba(14,28,21,.78);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);font-size:15px;line-height:1.5;color:rgba(255,255,255,.94)}
+.hf-fr b{display:block;margin-bottom:8px;font-size:12px;font-weight:600;color:#9FE0AC}
+.hf-ac2{display:flex;gap:8px;margin-top:16px}
+.hf-ac2 span{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:500;background:rgba(255,255,255,.14);color:#fff}
+.hf-ac2 span:first-child{background:#fff;color:#0E1C15}
+.hf-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.hf-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px}
+.hf-st>div{padding-top:26px;border-top:1px solid #E1E4E1}
+.hf-st b{display:block;font:400 68px/1 Newsreader,Georgia,serif;letter-spacing:-.03em;color:#13251A}
+.hf-st span{display:block;margin-top:16px;font-size:15px;line-height:1.55;color:#3D443F}
+.hf-st small{display:flex;align-items:center;min-height:24px;margin-top:16px;font-size:13px;font-weight:600;color:#047A48}
+.hf-st small img{display:block;height:18px;width:auto;opacity:.8}
+.hf-q{max-width:960px;font:400 46px/1.2 Newsreader,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+.hf-by{display:flex;align-items:center;gap:28px;max-width:960px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:15px}
+.hf-by b{display:block;font-weight:600}
+.hf-by span{color:rgba(255,255,255,.6)}
+.hf-by img{display:block;height:20px;width:auto;margin-left:auto;opacity:.9}
+.hf-who{display:inline-flex;align-items:center;gap:10px}
+.hf-av{position:relative;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px 0 9px;flex:none;border-radius:999px;background:#13251A;color:#fff;font-size:12px;font-weight:600;white-space:nowrap}
+.hf-av svg{width:12px;height:12px;color:#9FE0AC}
+.hf-av::after{content:'';position:absolute;inset:-3px;border-radius:999px;border:1.5px solid #047A48;opacity:0;pointer-events:none}
+.hf-stat{display:none;position:absolute;left:22px;bottom:20px;max-width:52%;align-items:center;gap:8px;font-size:13px;font-weight:500;line-height:1.4}
+.hf-stat svg{width:13px;height:13px;flex:none;color:#047A48;animation:hfSpin 1.6s linear infinite}
+.hf-stat span{background:linear-gradient(90deg,#7A817C 0%,#7A817C 40%,#047A48 50%,#7A817C 60%,#7A817C 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hfSh 1.8s linear infinite}
+.hf-anim.s1:not(.s4) .hf-stat{display:flex}
+@keyframes hfSh{from{background-position:100% 0}to{background-position:-150% 0}}
+.hf-cur{display:none;width:15px;height:15px;margin-left:3px;vertical-align:-1px;color:#047A48}
+.hf-cur svg{display:block;width:100%;height:100%}
+.hf-cl s{text-decoration:none;color:#B42318;background:linear-gradient(currentColor,currentColor) 0 62%/100% 1.5px no-repeat;border-radius:2px;transition:background-size .55s cubic-bezier(.6,0,.2,1),color .3s,background-color .3s}
+.hf-fh{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-bottom:10px}
+.hf-fh .hf-me{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#fff}
+.hf-fh .hf-fs{display:inline-flex;width:16px;height:16px;color:#9FE0AC;animation:hfTw 4.5s ease-in-out infinite}
+.hf-fh .hf-fs svg{width:100%;height:100%}
+.hf-fh .hf-lb{font-size:12px;font-weight:600;color:#9FE0AC}
+.hf-fr{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.hf-anim:not(.s2) .hf-cl s{color:#131614;background-size:0 1.5px}
+.hf-anim.s1:not(.s2) .hf-cl s{background-color:rgba(4,122,72,.13)}
+.hf-anim:not(.s3) .hf-cl i{display:none}
+.hf-anim.s1:not(.s4) .hf-cur{display:inline-block;animation:hfSpin 1.4s linear infinite}
+.hf-anim.s1:not(.s4) .hf-av::after{animation:hfPing 1.4s ease-out infinite}
+.hf-anim.s1:not(.s4) .hf-av svg{animation:hfSpin 1.8s linear infinite}
+.hf-anim:not(.s4) .hf-fr{opacity:0;transform:translateY(14px)}
+@keyframes hfSpin{to{transform:rotate(360deg)}}
+@keyframes hfPing{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+@keyframes hfTw{0%,70%{transform:rotate(0) scale(1);filter:none}85%{transform:rotate(45deg) scale(1.28);filter:drop-shadow(0 0 6px rgba(159,224,172,.85))}100%{transform:rotate(90deg) scale(1);filter:none}}
+@media (prefers-reduced-motion:reduce){.hf-fh .hf-fs{animation:none}}
+.hp-proof[data-stack]{flex-direction:column;align-items:flex-start!important;gap:10px}
+.hp-proof[data-stack] .hp-proof-l{width:auto;flex:0 0 auto;text-wrap:pretty}
+@media (min-width:768px){.hp-proof[data-stack] .hp-proof-l{max-width:none}}
+@media (max-width:900px){.hf-stat{max-width:none;right:22px}.hf-d,.hf-l{padding:80px 0}.hf-w{padding:0 20px}.hf h2{font-size:36px}.hf-sp{grid-template-columns:1fr;gap:40px}.hf-ag{height:auto}.hf-win,.hf-fr{position:relative;width:100%}.hf-fr{margin-top:-24px;width:92%;margin-left:8%}.hf-hd{display:block}.hf-st{grid-template-columns:1fr;gap:32px}.hf-st b{font-size:56px}.hf-q{font-size:30px}.hf-by{flex-wrap:wrap;gap:16px}.hf-by img{margin-left:0}.hf-chip{display:none}}
+</style>
+<div class="hf-chip" id="hf-chip"><b>55%</b><span>of the Am Law 100</span></div>
+<section class="hf hf-d" aria-labelledby="hf-a"><div class="hf-w hf-sp">
+<div>
+<p class="hf-ey">Agent</p>
+<h2 id="hf-a" style="margin-top:14px">Fluent <span class="hf-ac">in patent&nbsp;work</span></h2>
+<p class="hf-ld" style="margin:18px 0 32px;max-width:520px">Agent runs standalone or inside any module, with 245+ Skills written by our in-house patent practitioners. You stay in control at every step.</p>
+<div class="hf-hr"><b>Cited, word for word</b><span>Every answer traces to the exact passage it came from, one click away.</span></div>
+<div class="hf-hr"><b>Edits you approve</b><span>Changes are suggested line by line, for you to accept or reject.</span></div>
+<div class="hf-hr"><b>Client-ready output</b><span>Package the work as a Word, Excel, or PDF file without leaving the platform.</span></div>
+<p class="hf-nt">Also available in Claude and ChatGPT. Connects to iManage and NetDocuments.</p>
+<a class="hf-tl" href="/agent" style="margin-top:12px">Explore Agent <span class="pf-arr" aria-hidden="true">↗</span></a>
+</div>
+<div class="hf-ag" role="img" aria-label="Agent suggests a tracked change to a draft patent claim, with the edit to accept or reject">
+<div class="hf-win"><div class="hf-wh"><span><b style="font-weight:600">Wearable biometric monitor</b> · Draft 3</span><span class="hf-who"><span class="hf-av"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C12.7 6.4 17.6 11.3 24 12C17.6 12.7 12.7 17.6 12 24C11.3 17.6 6.4 12.7 0 12C6.4 11.3 11.3 6.4 12 0Z"/></svg>Agent</span></span></div>
+<div class="hf-cl">1. A wearable device comprising a sensor <s>that detects motion</s> <i>configured to detect periodic biometric signals</i><span class="hf-cur"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C12.7 6.4 17.6 11.3 24 12C17.6 12.7 12.7 17.6 12 24C11.3 17.6 6.4 12.7 0 12C6.4 11.3 11.3 6.4 12 0Z"/></svg></span> and transmit them to a paired processing unit.</div><div class="hf-stat" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C12.7 6.4 17.6 11.3 24 12C17.6 12.7 12.7 17.6 12 24C11.3 17.6 6.4 12.7 0 12C6.4 11.3 11.3 6.4 12 0Z"/></svg><span>Reading the disclosure, paragraphs 0031-0036</span></div></div>
+<div class="hf-fr"><b class="hf-fh"><span class="hf-me"><span class="hf-fs"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C12.7 6.4 17.6 11.3 24 12C17.6 12.7 12.7 17.6 12 24C11.3 17.6 6.4 12.7 0 12C6.4 11.3 11.3 6.4 12 0Z"/></svg></span>Agent</span><span class="hf-lb">Suggested edit · claim 1</span></b>Broadens claim 1 to match the sensor embodiments in the disclosure, paragraphs 0031-0036.<div class="hf-ac2"><span>Accept</span><span>Reject</span></div></div>
+</div>
+</div></section>
+<section class="hf hf-l" aria-labelledby="hf-r"><div class="hf-w">
+<div class="hf-hd"><div><p class="hf-ey">Results</p><h2 id="hf-r" style="margin-top:14px">Measured in hours, margin, and&nbsp;<span class="hf-ac">outcomes</span></h2></div><a class="hf-tl" href="/customer-testimonials">Read the case studies <span class="pf-arr" aria-hidden="true">↗</span></a></div>
+<div class="hf-st">
+<div><b>80%</b><span>less time on portfolio analysis: 120 patents in 20 hours, about $38K added margin.</span><small>An Am Law 100 firm</small></div>
+<div><b>Hours</b><span>not months, for infringement investigations, saving $1K-$5K per detection report.</span><small><a href="/customer-stories/asahi-kasei" aria-label="Read the Asahi Kasei story"><img src="https://cdn.prod.website-files.com/67995aa8a379772253313042/6a5ea2e1801d3c1e49544c5b_asahi-kasei.svg" alt="Asahi Kasei" loading="lazy"></a></small></div>
+<div><b>$5K-$7.5K</b><span>saved per patent application.</span><small>A publicly traded biotech</small></div>
+</div>
+</div></section>
+<section class="hf hf-d" aria-label="Customer quote"><div class="hf-lay hf-gr" aria-hidden="true"></div><div class="hf-w">
+<blockquote class="hf-q">“When the stakes are high, you need an edge. Patlytics accelerates critical patent workflows with impressive depth ... covering more ground, across dozens of claims.”</blockquote>
+<div class="hf-by"><div><b>Yury Kapgan</b><span>Partner and Co-Chair, AI Practice Group, Quinn Emanuel Urquhart &amp; Sullivan, LLP</span></div><img src="https://cdn.prod.website-files.com/6799236636ce53b60c8d8ba8/6af8cb2e1c56b210b2c83de6_pf-logo-quinn.png" alt="Quinn Emanuel" loading="lazy"></div>
+</div></section>
+<script>
+!function(){var h=document.querySelector('.hp-hero'),s=document.querySelector('.hp-stage'),c=document.getElementById('hf-chip');if(h){['hf-gr','hf-vg'].forEach(function(k){var d=document.createElement('div');d.className='hf-lay '+k;d.setAttribute('aria-hidden','true');h.insertBefore(d,h.firstChild)})}if(s&&c){if(getComputedStyle(s).position==='static')s.style.position='relative';s.appendChild(c)}}();
+!function(){var ag=document.querySelector('.hf-ag');if(!ag)return;var i=ag.querySelector('.hf-cl i');if(!i||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var full=null,tm=[],on=false;function T(f,d){tm.push(setTimeout(f,d))}function reset(){tm.forEach(clearTimeout);tm=[];ag.classList.remove('s1','s2','s3','s4');if(full!==null)i.textContent=full}ag.classList.add('hf-anim');function play(){reset();full=i.textContent;i.textContent='';T(function(){ag.classList.add('s1')},350);T(function(){ag.classList.add('s2')},1250);T(function(){ag.classList.add('s3');var n=0,t=setInterval(function(){n+=1;i.textContent=full.slice(0,n);if(n>=full.length){clearInterval(t);T(function(){ag.classList.add('s4')},450)}},32);tm.push(t)},1900)}new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.45){if(!on){on=true;play()}}else if(!e.isIntersecting&&on){on=false;reset();tm.forEach(clearInterval)}})},{threshold:[0,.45]}).observe(ag);}();
+</script>

@@ -1,0 +1,278 @@
+/* Patlytics home page styles v1 - moved from home page embeds, original order */
+
+/* [home embed 31513cf1] */
+.hpa-frame{padding:10px;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 60px 120px -40px rgba(0,0,0,.7)}
+.hpa{background:#fff;border-radius:4px;overflow:hidden;display:flex;height:668px;color:#131614;text-align:left;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.hpa *{box-sizing:border-box}
+.hpa-rail{width:204px;flex:none;background:#F5F6F5;display:flex;flex-direction:column;gap:1px;padding:14px 10px 12px;box-shadow:inset -1px 0 0 #E5E8E6}
+.hpa-lg{display:flex;align-items:center;justify-content:space-between;padding:0 6px 12px;color:#5A625D}
+.hpa-new{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;margin-bottom:8px;border:1px solid #2F6E52;border-radius:6px;color:#2F6E52;font-size:13px;font-weight:500}
+.hpa-nv{display:flex;align-items:center;gap:10px;min-height:32px;padding:0 10px;border-radius:6px;font-size:13px;color:#3D443F}
+.hpa-i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.hpa-star{width:16px;height:16px;flex:none;padding:2px}
+.hpa-nv svg{color:#5A625D}
+.hpa-nv.is-on{background:#E1E4E1;color:#13251A;font-weight:500}.hpa-nv.is-on svg{color:#13251A}
+.hpa-sec{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5A625D;padding:12px 10px 4px}
+.hpa-pl{margin-left:auto;font-size:10.5px;line-height:18px;padding:0 7px;border:1px solid #DDE2DE;border-radius:999px;background:#fff;color:#3D443F}
+.hpa-ws{display:block;padding:6px 10px;border-radius:6px;background:#EAEDEB;font-size:13px;line-height:1.35;color:#13251A}.hpa-ws span{display:block;font-size:11.5px;font-style:italic;color:#5A625D}
+.hpa-nv.sub{margin-left:12px}
+.hpa-me{margin-top:auto;display:flex;align-items:center;gap:8px;padding:10px 10px 0;border-top:1px solid #E1E4E1;font-size:13px;color:#13251A}
+.hpa-av{width:24px;height:24px;border-radius:50%;background:#13251A;color:#fff;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.hpa-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.hpa-head{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.hpa-ch2{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border:1px solid #DDE2DE;border-radius:6px;font-size:12.5px;font-weight:500;color:#13251A}
+.hpa-ic{width:30px;height:30px;border:1px solid #DDE2DE;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#3D443F}
+.hpa-mini{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:#EEF0EE;font-size:12.5px;font-weight:500;color:#13251A}
+.hpa-mini.dk{background:#13251A;color:#fff}
+.hpa-convo{flex:1;padding:22px 28px 0;display:flex;flex-direction:column;gap:16px;min-height:0;overflow:hidden}
+.hpa-u{align-self:flex-end;max-width:78%;background:#EEF0EE;border-radius:4px;padding:12px 16px;font-size:14px;line-height:1.5}
+.hpa-ag{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#13251A}
+.hpa-mark{width:22px;height:22px;border-radius:999px;background:#13251A;display:flex;align-items:center;justify-content:center;color:#fff}
+.hpa-wf{font-weight:500;color:#5A625D}
+.hpa-steps{display:flex;flex-direction:column;gap:7px;padding-left:30px}
+.hpa-stp{display:flex;align-items:center;gap:9px;font-size:13px;color:#4A524D}
+.hpa-spin{width:14px;height:14px;border-radius:999px;border:2px solid #E1E4E1;border-top-color:#047A48;animation:hpaspin .8s linear infinite}
+.hpa-stp .hpa-ck{display:none}.hpa-stp.is-done .hpa-ck{display:block}.hpa-stp.is-done .hpa-spin{display:none}
+@keyframes hpaspin{to{transform:rotate(360deg)}}
+@keyframes hpain{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hpa [data-s]{display:none}
+.hpa [data-s].is-on{display:flex;animation:hpain .4s ease both}
+.hpa .hpa-chart[data-s].is-on,.hpa .hpa-sum[data-s].is-on{display:block}
+.hpa .hpa-agwrap[data-s].is-on{flex-direction:column;gap:12px}
+.hpa-chart{margin-left:30px;border-radius:4px;box-shadow:inset 0 0 0 1px #E5E8E6;overflow:hidden}
+.hpa-ch{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#F5F6F5;font-size:12.5px;font-weight:600;color:#13251A}
+.hpa-ch span{font-weight:500;color:#5A625D}
+.hpa-row{display:grid;grid-template-columns:2.3fr 1fr 1fr 1fr;align-items:center;gap:10px;padding:9px 14px;font-size:12.5px;color:#3D443F;box-shadow:inset 0 1px 0 #E5E8E6}
+.hpa-row.hd{font-weight:600;color:#5A625D;font-size:12px}
+.hpa-chart.is-on .hpa-row:not(.hd){animation:hpain .4s ease both}
+.hpa-chart.is-on .r2{animation-delay:.15s!important}.hpa-chart.is-on .r3{animation-delay:.3s!important}.hpa-chart.is-on .r4{animation-delay:.45s!important}
+.hpa-el b{color:#13251A;font-weight:600;margin-right:6px}
+.hpa-chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:600}
+.hpa-chip.st{background:#E4F2EA;color:#04693E}.hpa-chip.pa{background:#F6EFDD;color:#77510F}
+.hpa-cite{font-size:10.5px;color:#047A48;font-weight:600;margin-left:3px}
+.hpa-sum{margin-left:30px;font-size:13.5px;line-height:1.55;color:#3D443F}
+.hpa-sum b{color:#13251A;font-weight:600}
+.hpa-comp{flex:none;margin:12px 28px 20px;border:1px solid #DDE2DE;border-radius:10px;overflow:hidden;background:#fff}
+.hpa-ph{padding:12px 14px 6px;font-size:13.5px;color:#7A827D}
+.hpa-tools{display:flex;align-items:center;gap:12px;padding:4px 10px 10px;font-size:12.5px;color:#3D443F}
+.hpa-tools>svg{color:#5A625D}
+.hpa-wsc{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;background:#EEF5F1;color:#13251A}
+.hpa-sk{display:inline-flex;align-items:center;gap:6px}
+.hpa-send{margin-left:auto;width:30px;height:30px;border-radius:999px;background:#13251A;display:flex;align-items:center;justify-content:center;color:#fff}
+.hpa-data{display:flex;align-items:center;gap:10px;padding:7px 14px;background:#EEF5F1;font-size:12px;color:#2F6E52}.hpa-data i{width:1px;height:12px;background:#B9D3C4}
+.hpa-pg{display:flex;align-items:center;gap:4px;padding:2px 0 14px;margin-bottom:4px;border-bottom:1px solid #E1E4E1}
+.hpa-pg span{width:20px;height:20px;border-radius:50%;border:1px solid #9AA39D;display:flex;align-items:center;justify-content:center;color:#5A625D}
+.hpa-pg span.cur{border:0;background:#DDE2DE}
+.hpa-pg b{width:8px;height:1px;background:#C3CAC5}
+.hpa-src{width:340px;flex:none;background:#F5F6F5;padding:20px;display:flex;flex-direction:column;gap:10px}
+.hpa-srch{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:#13251A;padding-bottom:4px}
+.hpa-srch span{color:#5A625D;font-weight:500}
+.hpa-card{background:#fff;border-radius:4px;padding:14px}
+.hpa-card .t{font-size:12.5px;font-weight:600;color:#13251A}
+.hpa-card .m{font-size:11.5px;color:#5A625D;margin-top:2px}
+.hpa-ex{font-family:Newsreader,Georgia,serif;font-size:15px;line-height:1.5;color:#3D443F;margin-top:10px}
+.hpa-hl{transition:background .6s ease,color .6s ease;border-radius:2px}
+.hpa-hl.is-on{background:#DCEFE3;color:#13251A}
+.hpa-vb{display:flex;justify-content:space-between;margin-top:12px;font-size:11.5px;color:#5A625D}
+.hpa-vb span:last-child{font-weight:600;color:#047A48}
+.hpa-sr{display:flex;justify-content:space-between;background:#fff;border-radius:4px;padding:10px 14px;font-size:12px;color:#3D443F}
+.hpa-sr span{color:#5A625D}
+@media (max-width:1240px){.hpa-src{width:280px}}
+@media (max-width:1100px){.hpa-src{display:none}}
+@media (max-width:767px){.hpa-rail{display:none}.hpa{height:auto;min-height:540px}.hpa-convo{padding:18px 14px 0}.hpa-comp{margin:12px 14px 14px}.hpa-steps,.hpa-chart,.hpa-sum{margin-left:0;padding-left:0}.hpa-row{grid-template-columns:1.6fr 1fr 1fr 1fr;gap:6px;padding:8px 10px}.hpa-head .hpa-mini{display:none}.hpa-u{max-width:92%}.hpa-sk span{display:none}}
+@media (prefers-reduced-motion:reduce){.hpa *{animation:none!important}}
+
+/* [home embed e2059667] */
+/* Home flagship layer (Ken, Nov 15): approved on the Site Effects Mockups canvas. Adds grain and a frosted proof chip to the hero, and replaces the What's new strip, Agent band and Results band with the flagship Agent, Results and quote bands. The old bands are hidden here, not deleted: remove the first rule to bring them back. Product name rule (Ken, Nov 15): always "Agent", never "the agent" or "Patlytics Agent". */
+.hp-wn,.hp-band-d:has(.hp-aglines),.hp-band-w:has(.hp-stats){display:none!important}
+.hp-hero{position:relative}
+.hp-hero>.hp-wrap{position:relative;z-index:1}
+.hf-lay{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hf-vg{background:radial-gradient(85% 80% at 50% 28%,rgba(8,16,12,0) 38%,rgba(8,16,12,.42) 100%)}
+.hf-gr{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");background-size:200px 200px;mix-blend-mode:overlay;opacity:.34}
+.hf-chip{position:absolute;right:24px;top:-29px;z-index:3;display:flex;align-items:center;gap:10px;height:58px;padding:0 24px;border-radius:999px;background:rgba(14,28,21,.78);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);color:#fff;font:500 15px Inter,system-ui,sans-serif;white-space:nowrap}
+.hf-chip b{font:400 26px Newsreader,Georgia,serif;letter-spacing:-.02em}
+.hf{position:relative;z-index:1;overflow:hidden;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.hf *{box-sizing:border-box}
+.hf-d{background:#13251A radial-gradient(90% 140% at 50% 0%,#21402C 0%,#172C20 60%,#101F16 100%);color:#fff;padding:120px 0}
+.hf-l{background:#fff;color:#131614;padding:128px 0}
+.hf-w{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 40px}
+.hf h2,.hf p,.hf blockquote{margin:0}
+.hf h2{font:400 48px/1.1 Newsreader,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+.hf a{text-decoration:none}
+.hf-ey{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#047A48}
+.hf-d .hf-ey{color:#9FE0AC}
+.hf-ac{color:#047A48}
+.hf-d .hf-ac{color:#9FE0AC}
+.hf-ld{font-size:17px;line-height:1.6;color:#3D443F}
+.hf-d .hf-ld{color:rgba(255,255,255,.74)}
+.hf-tl{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:500;color:#047A48}
+.hf-d .hf-tl{color:#9FE0AC}
+.hf-sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;align-items:center}
+.hf-hr{padding:20px 0;border-top:1px solid rgba(255,255,255,.14)}
+.hf-hr b{display:block;font:400 24px/1.2 Newsreader,Georgia,serif;letter-spacing:-.02em}
+.hf-hr span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.72)}
+.hf-nt{padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:rgba(255,255,255,.6)}
+.hf-ag{position:relative;height:430px}
+.hf-win{position:absolute;left:0;top:0;width:78%;min-height:350px;border-radius:4px;background:#fff;color:#131614;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
+.hf-wh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid #E5E8E6;font-size:13px}
+.hf-pl{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:#EEF0EE;font-size:12px;font-weight:500;color:#3D443F;white-space:nowrap}
+.hf-cl{padding:22px;font:400 18px/1.6 Newsreader,Georgia,serif}
+.hf-cl s{color:#B42318}
+.hf-cl i{font-style:normal;background:rgba(4,122,72,.14);color:#047A48;border-radius:2px;padding:0 2px}
+.hf-fr{position:absolute;right:0;bottom:0;width:54%;padding:22px;border-radius:4px;background:rgba(14,28,21,.78);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);font-size:15px;line-height:1.5;color:rgba(255,255,255,.94)}
+.hf-fr b{display:block;margin-bottom:8px;font-size:12px;font-weight:600;color:#9FE0AC}
+.hf-ac2{display:flex;gap:8px;margin-top:16px}
+.hf-ac2 span{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:500;background:rgba(255,255,255,.14);color:#fff}
+.hf-ac2 span:first-child{background:#fff;color:#0E1C15}
+.hf-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.hf-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px}
+.hf-st>div{padding-top:26px;border-top:1px solid #E1E4E1}
+.hf-st b{display:block;font:400 68px/1 Newsreader,Georgia,serif;letter-spacing:-.03em;color:#13251A}
+.hf-st span{display:block;margin-top:16px;font-size:15px;line-height:1.55;color:#3D443F}
+.hf-st small{display:flex;align-items:center;min-height:24px;margin-top:16px;font-size:13px;font-weight:600;color:#047A48}
+.hf-st small img{display:block;height:18px;width:auto;opacity:.8}
+.hf-q{max-width:960px;font:400 46px/1.2 Newsreader,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+.hf-by{display:flex;align-items:center;gap:28px;max-width:960px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:15px}
+.hf-by b{display:block;font-weight:600}
+.hf-by span{color:rgba(255,255,255,.6)}
+.hf-by img{display:block;height:20px;width:auto;margin-left:auto;opacity:.9}
+.hf-who{display:inline-flex;align-items:center;gap:10px}
+.hf-av{position:relative;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px 0 9px;flex:none;border-radius:999px;background:#13251A;color:#fff;font-size:12px;font-weight:600;white-space:nowrap}
+.hf-av svg{width:12px;height:12px;color:#9FE0AC}
+.hf-av::after{content:'';position:absolute;inset:-3px;border-radius:999px;border:1.5px solid #047A48;opacity:0;pointer-events:none}
+.hf-stat{display:none;position:absolute;left:22px;bottom:20px;max-width:52%;align-items:center;gap:8px;font-size:13px;font-weight:500;line-height:1.4}
+.hf-stat svg{width:13px;height:13px;flex:none;color:#047A48;animation:hfSpin 1.6s linear infinite}
+.hf-stat span{background:linear-gradient(90deg,#7A817C 0%,#7A817C 40%,#047A48 50%,#7A817C 60%,#7A817C 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hfSh 1.8s linear infinite}
+.hf-anim.s1:not(.s4) .hf-stat{display:flex}
+@keyframes hfSh{from{background-position:100% 0}to{background-position:-150% 0}}
+.hf-cur{display:none;width:15px;height:15px;margin-left:3px;vertical-align:-1px;color:#047A48}
+.hf-cur svg{display:block;width:100%;height:100%}
+.hf-cl s{text-decoration:none;color:#B42318;background:linear-gradient(currentColor,currentColor) 0 62%/100% 1.5px no-repeat;border-radius:2px;transition:background-size .55s cubic-bezier(.6,0,.2,1),color .3s,background-color .3s}
+.hf-fh{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-bottom:10px}
+.hf-fh .hf-me{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#fff}
+.hf-fh .hf-fs{display:inline-flex;width:16px;height:16px;color:#9FE0AC;animation:hfTw 4.5s ease-in-out infinite}
+.hf-fh .hf-fs svg{width:100%;height:100%}
+.hf-fh .hf-lb{font-size:12px;font-weight:600;color:#9FE0AC}
+.hf-fr{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.hf-anim:not(.s2) .hf-cl s{color:#131614;background-size:0 1.5px}
+.hf-anim.s1:not(.s2) .hf-cl s{background-color:rgba(4,122,72,.13)}
+.hf-anim:not(.s3) .hf-cl i{display:none}
+.hf-anim.s1:not(.s4) .hf-cur{display:inline-block;animation:hfSpin 1.4s linear infinite}
+.hf-anim.s1:not(.s4) .hf-av::after{animation:hfPing 1.4s ease-out infinite}
+.hf-anim.s1:not(.s4) .hf-av svg{animation:hfSpin 1.8s linear infinite}
+.hf-anim:not(.s4) .hf-fr{opacity:0;transform:translateY(14px)}
+@keyframes hfSpin{to{transform:rotate(360deg)}}
+@keyframes hfPing{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+@keyframes hfTw{0%,70%{transform:rotate(0) scale(1);filter:none}85%{transform:rotate(45deg) scale(1.28);filter:drop-shadow(0 0 6px rgba(159,224,172,.85))}100%{transform:rotate(90deg) scale(1);filter:none}}
+@media (prefers-reduced-motion:reduce){.hf-fh .hf-fs{animation:none}}
+.hp-proof[data-stack]{flex-direction:column;align-items:flex-start!important;gap:10px}
+.hp-proof[data-stack] .hp-proof-l{width:auto;flex:0 0 auto;text-wrap:pretty}
+@media (min-width:768px){.hp-proof[data-stack] .hp-proof-l{max-width:none}}
+@media (max-width:900px){.hf-stat{max-width:none;right:22px}.hf-d,.hf-l{padding:80px 0}.hf-w{padding:0 20px}.hf h2{font-size:36px}.hf-sp{grid-template-columns:1fr;gap:40px}.hf-ag{height:auto}.hf-win,.hf-fr{position:relative;width:100%}.hf-fr{margin-top:-24px;width:92%;margin-left:8%}.hf-hd{display:block}.hf-st{grid-template-columns:1fr;gap:32px}.hf-st b{font-size:56px}.hf-q{font-size:30px}.hf-by{flex-wrap:wrap;gap:16px}.hf-by img{margin-left:0}.hf-chip{display:none}}
+
+/* [home embed 4282c5d4] */
+.pf-sol{margin-top:72px;padding-top:40px;border-top:1px solid #E5E8E6;display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}.pf-sol p{margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#047A48}.pf-sol div{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 560px}.pf-sol a.c{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#EEF0EE;color:#13251A;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s ease,color .2s ease}.pf-sol a.c:hover{background:#E1E4E1;color:#047A48}.pf-sol a.all{font-size:15px;font-weight:500;color:#047A48;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;white-space:nowrap}.pf-sol a.all:hover{color:#1B9A5F}
+
+/* [home embed 3043675c] */
+/* Home flagship layer, part 2 (Ken, Nov 15): the security details band is replaced by one line under People, as on the flagship mock, and the hero chip carries a customer result (the 55% figure already sits in the hero copy). Hidden, not deleted: remove the first rule to bring the security band back. */
+.hp-band-d:has(.hp-secgrid){display:none!important}
+#hf-chip{display:none!important}
+#hf-chip2{text-decoration:none}
+#hf-chip2 .pf-arr{color:#9FE0AC}
+.hf blockquote{border:0!important;padding:0!important}
+.hf-l.hf-s2{margin-top:-56px;padding:0 0 128px}
+.hf-sec{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:30px 0 0;border-top:1px solid #E1E4E1}
+.hf-sec b{margin-right:auto;font:400 28px/1.2 Newsreader,Georgia,serif;letter-spacing:-.02em;color:#13251A}
+a.hf-pl{text-decoration:none;color:inherit}
+@media (max-width:900px){.hf-l.hf-s2{margin-top:-24px;padding:0 0 80px}.hf-sec b{flex-basis:100%}.hf-sec .hf-tl{margin-left:0!important}}
+
+/* [home embed 03927d83] */
+/* Home flagship layer, part 3 (Ken, Nov 15; mockup 1, living product panels): each time a lifecycle tab becomes active, its product window builds in step by step: sections first, then their rows, and the portfolio grid fills column by column. Styles only; the tabs and their timing are unchanged. Off under reduced motion. */
+@media (prefers-reduced-motion:no-preference){
+.hp-panel.is-active .hpu>div:not(.hpu-h)>*{animation:hpl .55s cubic-bezier(.16,.84,.24,1) .25s both}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>*:nth-child(2){animation-delay:.5s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>*:nth-child(3){animation-delay:.75s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>*:nth-child(4){animation-delay:1s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>*:nth-child(5){animation-delay:1.25s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>*:nth-child(n+6){animation-delay:1.5s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*{animation:hpl .5s cubic-bezier(.16,.84,.24,1) both}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n+1){animation-delay:.55s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n+2){animation-delay:.7s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n+3){animation-delay:.85s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n+4){animation-delay:1s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n+5){animation-delay:1.15s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n+6){animation-delay:1.3s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n){animation-delay:1.45s}
+.hp-panel.is-active .hpu-ins{animation:hpli .7s ease 1.7s both}
+}
+@keyframes hpl{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes hpli{from{opacity:0}to{opacity:1}}
+
+/* [home embed 8fd1f33d] */
+/* Home flagship layer 4 (Ken, Nov 15): People as a portrait row, approved on the Site Effects Mockups canvas. Styles only: the names, titles and logos are the page's own text. The headshots are the ones the About page already uses (Advisory Boards collection), shown the same way: grayscale, four by five. Each photo is tied to that advisor's logo, so it follows the person if the order changes. The first four advisors show here; the other four stay in the page and on About. Remove this embed to bring back the two-column list. */
+.hp-band-w:has(.hp-adv) .hp-split{display:block!important}
+.hp-band-w:has(.hp-adv) .hp-col-l{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);column-gap:72px;width:auto!important;max-width:none!important}
+.hp-band-w:has(.hp-adv) .hp-col-l>*{grid-column:1}
+.hp-band-w:has(.hp-adv) .hp-firms{grid-column:2;grid-row:1/span 3;align-self:end;justify-self:end;max-width:400px;margin-top:0!important}
+.hp-band-w:has(.hp-adv) .hp-col-r{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center;width:auto!important;margin-top:56px}
+.hp-adv{grid-column:1/-1;grid-row:1;grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:24px!important;row-gap:32px!important;margin-top:0!important}
+.hp-adv-i{padding:0!important;border-top:0!important}
+.hp-adv-i:nth-child(n+5){display:none!important}
+.hp-adv-i::before{content:"";display:block;aspect-ratio:4/5;margin-bottom:18px;border-radius:4px;background:#E7EBE8 center/cover no-repeat;filter:grayscale(1)}
+.hp-adv-i:has(img[alt="USPTO"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed42f4571a4c8ab61cceab_Michelle_K_Lee_Patlytics_Senior_Strategic_Advisor_Headshot.webp')}
+.hp-adv-i:has(img[alt="Cognition"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed42df261348dc136f1c69_Paul%20S.%20Grewal%20Patlytics%20Advisory%20Board.webp')}
+.hp-adv-i:has(img[alt="Canon"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed4261be21ef2205e1ccf6_Mr.%20Sanatake-headshot.webp')}
+.hp-adv-i:has(img[alt="Waymo"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed451f0bd92053ad43300d_Amar%20K.%20Mehta%20Patlytics%20advisory%20board.webp')}
+.hp-adv-i:has(img[alt="Ericsson"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed42cc7f4d3dd615874240_Roy%20Maharaj.webp')}
+.hp-adv-i:has(img[alt="Insmed"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/679a6d64f4a8d83f0b5020cc_Joshua-Marcus.webp')}
+.hp-adv-i:has(img[alt^="King"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed42d4bc7df20fa3c0e467_Neel%20Chatterjee%20Patlytics%20Advisor.webp')}
+.hp-adv-i:has(img[alt^="Quinn"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed43025b2e06ab65437059_Yury-Kapgan-Patlytics-Advisor.webp')}
+.hp-adv-t{min-height:2.9em}
+.hp-adv-intro{grid-column:1;grid-row:2;margin-top:36px!important}
+.hp-band-w:has(.hp-adv) .hp-col-r>.hp-tlink{grid-column:2;grid-row:2;margin-top:36px!important}
+@media (max-width:991px){.hp-band-w:has(.hp-adv) .hp-col-l{display:block}.hp-band-w:has(.hp-adv) .hp-firms{margin-top:28px!important;max-width:none}.hp-adv{column-gap:16px!important}}
+@media (max-width:767px){.hp-band-w:has(.hp-adv) .hp-col-r{display:block!important;margin-top:40px}.hp-adv{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:28px!important;margin-top:24px!important}.hp-adv-i::before{margin-bottom:14px}.hp-adv-t{min-height:0}.hp-adv-intro{margin-top:0!important}.hp-band-w:has(.hp-adv) .hp-col-r>.hp-tlink{margin-top:20px!important}}
+
+/* [home embed 89353815] */
+/* Lifecycle mocks on phones (Ken, Nov 15: 'Illustrative example' wrapped into two lines beside the coverage legend): the footer row wraps, and the label drops to its own line on one line */@media (max-width:767px){.hpu [style*="margin-top: 20px"][style*="space-between"]{flex-wrap:wrap;row-gap:12px;column-gap:16px}.hpu [style*="margin-top: 20px"][style*="space-between"]>span:last-child{white-space:nowrap}}
+/* Lifecycle tabs on phones (Ken, Nov 15: four dots and green lines read as decoration, not tabs): a 2 by 2 set of pills, the selected one filled dark green */@media (max-width:767px){.hp-tabs{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}.hp-tabs .hp-tab{display:flex!important;align-items:center!important;justify-content:center!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0 12px!important;border:1px solid rgba(19,37,26,.16)!important;border-radius:999px!important;background:#fff!important;text-align:center;transition:background .2s ease,border-color .2s ease}.hp-tabs .hp-tab .hp-tabline,.hp-tabs .hp-tab .hp-ts{display:none!important}.hp-tabs .hp-tab .hp-tl{margin:0!important;font-family:Inter,system-ui,sans-serif!important;font-size:15px!important;font-weight:500!important;line-height:1.2!important;letter-spacing:0!important;color:#13251A!important;white-space:nowrap}.hp-tabs .hp-tab.is-active{background:#13251A!important;border-color:#13251A!important}.hp-tabs .hp-tab.is-active .hp-tl{color:#fff!important}}
+/* "Our team previously worked at" (Ken, Nov 15: logos instead of a long list, in motion since there are 15): two rows of logos drifting in opposite directions, one tone so no brand shouts, edges fade out, hover pauses. The written list stays in the page for screen readers and search. */
+.hp-firms .hfm-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hfm{position:relative;margin-top:14px;display:flex;flex-direction:column;gap:18px;overflow:hidden;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.hfm-row{display:flex;width:max-content;animation:hfmL 46s linear infinite}
+.hfm-row.r{animation-name:hfmR;animation-duration:52s}
+.hfm:hover .hfm-row{animation-play-state:paused}
+.hfm-set{display:flex;align-items:center;gap:44px;padding-right:44px}
+.hfm-set img{display:block;width:auto;max-width:none;filter:brightness(0);opacity:.55;flex:none}
+@keyframes hfmL{to{transform:translateX(-50%)}}
+@keyframes hfmR{from{transform:translateX(-50%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.hfm{-webkit-mask-image:none;mask-image:none}.hfm-row{animation:none;width:auto}.hfm-set{flex-wrap:wrap;gap:20px 32px;padding:0}.hfm-set[aria-hidden]{display:none}}
+/* Stacked layout (tablet and phone): the desktop rule pins this block to the right column end; stretch it to the full column instead */
+@media (max-width:991px){.hp-band-w:has(.hp-adv) .hp-firms{place-self:auto!important;width:auto!important}}
+@media (max-width:767px){.hfm{gap:14px}.hfm-set{gap:32px;padding-right:32px}}
+
+/* [home embed cf105e74] */
+/* Lifecycle stage tabs (Ken, Nov 16 2026): labels in Inter 500 so they read as controls and the thin-line icons sit centred on the label. Serif stays for the section headline above. */
+.w-embed:has(>style[data-hp-tabsans]:only-child){display:none}
+html:not(#z):not(#y) .hp-tab .hp-tl{font-family:Inter,Arial,sans-serif!important;font-size:21px!important;font-weight:500!important;letter-spacing:-0.015em!important;line-height:1.3!important;align-items:center!important;gap:10px!important}
+html:not(#z):not(#y) .hp-tab .hp-tl .c2ti{width:22px!important;height:22px!important;display:block!important}
+@media (max-width:767px){html:not(#z):not(#y) .hp-tab .hp-tl{font-size:16px!important}html:not(#z):not(#y) .hp-tab .hp-tl .c2ti{width:18px!important;height:18px!important}}
+/* Phone pills stay on one line (Ken, Nov 16 2026): "Enforce and defend" wrapped to two centred lines and left its shield icon stranded at the pill's edge. Labels never wrap; the icon is 16px with an 8px gap at 15px type, so the longest label fits from 360px up, and the columns take the width each label needs. Under 360px the pills stack one per row. */
+@media (max-width:767px){html:not(#z):not(#y):not(#x) .hp-tabs .hp-tab{padding:0 12px!important}html:not(#z):not(#y):not(#x) .hp-tabs .hp-tab .hp-tl{white-space:nowrap!important;flex-wrap:nowrap!important;font-size:15px!important;gap:8px!important}html:not(#z):not(#y):not(#x) .hp-tabs .hp-tab .hp-tl .c2ti{width:16px!important;height:16px!important;flex:none}}
+@media (max-width:359px){html:not(#z):not(#y):not(#x) .hp-tabs{grid-template-columns:1fr!important}}
+
+/* [home embed f98fb269] */
+/* Phone text floor, Nov 16: the Agent claim chart was scaled down to 72 percent, which took its text to 8px. It now renders at full size with 11px text and wraps instead. */
+.w-embed:has(>#min11-home){display:none}
+@media (max-width:767px){
+html:not(#z):not(#y):not(#x) .c2ab .hpa-chart{zoom:1 !important;width:100% !important;max-width:100% !important;box-sizing:border-box}
+html:not(#z):not(#y):not(#x) .c2ab .hpa-chart *{font-size:max(11px,.6875rem) !important}
+}
+
+/* [home embed 1dd59f55] */
+.hp-h1{--hs:.24}
+.hs-i{position:relative;display:inline-block}
+.hs-g{display:block}
+.hs-b{display:inline-block;width:0;height:0}
+.hs-s{position:absolute;display:block;pointer-events:none;overflow:visible;fill:#2FCB8B;fill:url(#c2s1) #2FCB8B}

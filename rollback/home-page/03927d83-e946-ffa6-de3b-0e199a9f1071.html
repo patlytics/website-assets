@@ -1,0 +1,22 @@
+<style>
+/* Home flagship layer, part 3 (Ken, Nov 15; mockup 1, living product panels): each time a lifecycle tab becomes active, its product window builds in step by step: sections first, then their rows, and the portfolio grid fills column by column. Styles only; the tabs and their timing are unchanged. Off under reduced motion. */
+@media (prefers-reduced-motion:no-preference){
+.hp-panel.is-active .hpu>div:not(.hpu-h)>*{animation:hpl .55s cubic-bezier(.16,.84,.24,1) .25s both}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>*:nth-child(2){animation-delay:.5s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>*:nth-child(3){animation-delay:.75s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>*:nth-child(4){animation-delay:1s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>*:nth-child(5){animation-delay:1.25s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>*:nth-child(n+6){animation-delay:1.5s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*{animation:hpl .5s cubic-bezier(.16,.84,.24,1) both}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n+1){animation-delay:.55s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n+2){animation-delay:.7s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n+3){animation-delay:.85s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n+4){animation-delay:1s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n+5){animation-delay:1.15s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n+6){animation-delay:1.3s}
+.hp-panel.is-active .hpu>div:not(.hpu-h)>div>*:nth-child(7n){animation-delay:1.45s}
+.hp-panel.is-active .hpu-ins{animation:hpli .7s ease 1.7s both}
+}
+@keyframes hpl{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes hpli{from{opacity:0}to{opacity:1}}
+</style>

@@ -1,0 +1,24 @@
+<!-- Home hero star (Ken, Nov 16): a four-point star as the dot on each lowercase i in the English headline (entire, lifecycle).
+     The letters stay real text. The script measures the dot from the headline font, clips it off, and puts the star where it was.
+     Star colour: gradient #c2s1, defined once in navigation v2 ("Star gradient"). Size: --hs on .hp-h1 (in em).
+     JP, KR and TW are left alone (their headlines have no Latin i). If the font cannot be measured, the normal i stays. -->
+<style id="hero-star">
+.hp-h1{--hs:.24}
+.hs-i{position:relative;display:inline-block}
+.hs-g{display:block}
+.hs-b{display:inline-block;width:0;height:0}
+.hs-s{position:absolute;display:block;pointer-events:none;overflow:visible;fill:#2FCB8B;fill:url(#c2s1) #2FCB8B}
+</style>
+<script id="hero-star-js">
+(function(){var D=document,W=window,P='<path d="M12 0C12.75 7.4 16.6 11.25 24 12C16.6 12.75 12.75 16.6 12 24C11.25 16.6 7.4 12.75 0 12C7.4 11.25 11.25 7.4 12 0Z"/>';
+if(!/^en/i.test(D.documentElement.lang||"en"))return;
+function M(h){try{var c=getComputedStyle(h),f=parseFloat(c.fontSize),S=4,w=Math.ceil(f*1.2*S),H=Math.ceil(f*1.6*S),by=Math.round(f*1.25*S),ox=Math.round(f*.2*S),k=D.createElement("canvas"),x,a,y,i,r,t=-1,g=-1,s=-1,sx=0,sy=0,n=0;k.width=w;k.height=H;x=k.getContext("2d",{willReadFrequently:true});x.scale(S,S);x.font=c.fontStyle+" "+c.fontWeight+" "+f+"px "+c.fontFamily;x.fillText("i",ox/S,by/S);a=x.getImageData(0,0,w,H).data;
+for(y=0;y<H;y++){r=0;for(i=0;i<w;i++)if(a[(y*w+i)*4+3]>110){r=1;if(g<0){sx+=i;sy+=y;n++}}if(r){if(t<0)t=y;else if(g>=0){s=y;break}}else if(t>=0&&g<0)g=y}
+if(n<4||s<0)return null;return{f:f,cx:(sx/n-ox)/S,cy:(by-sy/n)/S,cut:(by-(g+s)/2)/S,stem:(by-s)/S}}catch(e){return null}}
+function wrap(h){var w=D.createTreeWalker(h,4),L=[],n;while(n=w.nextNode())if(n.nodeValue.indexOf("i")>=0&&!n.parentElement.closest(".hs-i"))L.push(n);
+L.forEach(function(n){var F=D.createDocumentFragment();n.nodeValue.split(/(i)/).forEach(function(p){if(p!=="i"){p&&F.appendChild(D.createTextNode(p));return}var e=D.createElement("span");e.className="hs-i";e.innerHTML='<span class="hs-g"><i class="hs-b"></i>i</span><svg class="hs-s" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+P+"</svg>";F.appendChild(e)});n.parentNode.replaceChild(F,n)})}
+function place(){var h=D.querySelector("h1.hp-h1"),m,k;if(!h)return;m=M(h);if(!m)return;wrap(h);k=parseFloat(getComputedStyle(h).getPropertyValue("--hs"))||.24;
+h.querySelectorAll(".hs-i").forEach(function(e){var b=e.querySelector(".hs-b").offsetTop,s=k*m.f,v=e.querySelector(".hs-s"),up=Math.max(m.cy,m.stem+.04*m.f+s/2),t=b-m.cut;e.firstChild.style.clipPath="polygon(-50% "+t+"px,150% "+t+"px,150% 300%,-50% 300%)";v.style.width=v.style.height=s+"px";v.style.top=b-up-s/2+"px";v.style.left=m.cx-s/2+"px"})}
+function go(){var h=D.querySelector("h1.hp-h1");if(!h)return;var c=getComputedStyle(h);(D.fonts?D.fonts.load(c.fontWeight+" "+c.fontSize+" "+c.fontFamily,"i"):Promise.resolve()).then(place,place);setTimeout(place,1200)}
+var T;W.addEventListener("resize",function(){clearTimeout(T);T=setTimeout(place,120)});D.readyState=="complete"?go():W.addEventListener("load",go)})();
+</script>

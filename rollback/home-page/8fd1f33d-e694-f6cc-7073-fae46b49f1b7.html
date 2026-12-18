@@ -1,0 +1,25 @@
+<style>
+/* Home flagship layer 4 (Ken, Nov 15): People as a portrait row, approved on the Site Effects Mockups canvas. Styles only: the names, titles and logos are the page's own text. The headshots are the ones the About page already uses (Advisory Boards collection), shown the same way: grayscale, four by five. Each photo is tied to that advisor's logo, so it follows the person if the order changes. The first four advisors show here; the other four stay in the page and on About. Remove this embed to bring back the two-column list. */
+.hp-band-w:has(.hp-adv) .hp-split{display:block!important}
+.hp-band-w:has(.hp-adv) .hp-col-l{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);column-gap:72px;width:auto!important;max-width:none!important}
+.hp-band-w:has(.hp-adv) .hp-col-l>*{grid-column:1}
+.hp-band-w:has(.hp-adv) .hp-firms{grid-column:2;grid-row:1/span 3;align-self:end;justify-self:end;max-width:400px;margin-top:0!important}
+.hp-band-w:has(.hp-adv) .hp-col-r{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center;width:auto!important;margin-top:56px}
+.hp-adv{grid-column:1/-1;grid-row:1;grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:24px!important;row-gap:32px!important;margin-top:0!important}
+.hp-adv-i{padding:0!important;border-top:0!important}
+.hp-adv-i:nth-child(n+5){display:none!important}
+.hp-adv-i::before{content:"";display:block;aspect-ratio:4/5;margin-bottom:18px;border-radius:4px;background:#E7EBE8 center/cover no-repeat;filter:grayscale(1)}
+.hp-adv-i:has(img[alt="USPTO"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed42f4571a4c8ab61cceab_Michelle_K_Lee_Patlytics_Senior_Strategic_Advisor_Headshot.webp')}
+.hp-adv-i:has(img[alt="Cognition"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed42df261348dc136f1c69_Paul%20S.%20Grewal%20Patlytics%20Advisory%20Board.webp')}
+.hp-adv-i:has(img[alt="Canon"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed4261be21ef2205e1ccf6_Mr.%20Sanatake-headshot.webp')}
+.hp-adv-i:has(img[alt="Waymo"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed451f0bd92053ad43300d_Amar%20K.%20Mehta%20Patlytics%20advisory%20board.webp')}
+.hp-adv-i:has(img[alt="Ericsson"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed42cc7f4d3dd615874240_Roy%20Maharaj.webp')}
+.hp-adv-i:has(img[alt="Insmed"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/679a6d64f4a8d83f0b5020cc_Joshua-Marcus.webp')}
+.hp-adv-i:has(img[alt^="King"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed42d4bc7df20fa3c0e467_Neel%20Chatterjee%20Patlytics%20Advisor.webp')}
+.hp-adv-i:has(img[alt^="Quinn"])::before{background-image:url('https://cdn.prod.website-files.com/67995aa8a379772253313042/6aed43025b2e06ab65437059_Yury-Kapgan-Patlytics-Advisor.webp')}
+.hp-adv-t{min-height:2.9em}
+.hp-adv-intro{grid-column:1;grid-row:2;margin-top:36px!important}
+.hp-band-w:has(.hp-adv) .hp-col-r>.hp-tlink{grid-column:2;grid-row:2;margin-top:36px!important}
+@media (max-width:991px){.hp-band-w:has(.hp-adv) .hp-col-l{display:block}.hp-band-w:has(.hp-adv) .hp-firms{margin-top:28px!important;max-width:none}.hp-adv{column-gap:16px!important}}
+@media (max-width:767px){.hp-band-w:has(.hp-adv) .hp-col-r{display:block!important;margin-top:40px}.hp-adv{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:28px!important;margin-top:24px!important}.hp-adv-i::before{margin-bottom:14px}.hp-adv-t{min-height:0}.hp-adv-intro{margin-top:0!important}.hp-band-w:has(.hp-adv) .hp-col-r>.hp-tlink{margin-top:20px!important}}
+</style>

@@ -1,0 +1,58 @@
+<script>
+/* Locale text 2 for the homepage flagship bands: hero chip, Agent, Results, quote, security (JP, KR, TW). Nov 15 2026. One row per string: English¦JP¦KR¦TW. Keys are the English text; update a row when the English changes. Drafts pending native review. */
+(function(){
+var L=location.pathname.split('/')[1],i={jp:1,kr:2,tw:3}[L];if(!i)return;
+var K=[],A=[];`Hours, not months¦数か月ではなく数時間¦몇 달이 아닌 몇 시간¦數小時，而非數月
+at Asahi Kasei¦Asahi Kaseiでの実績¦Asahi Kasei 사례¦Asahi Kasei 的成果
+Fluent¦特許業務に¦특허 업무에¦精通專利工作的
+in patent work¦精通したAgent¦능통한 Agent¦Agent
+Agent runs standalone or inside any module, with 245+ Skills written by our in-house patent practitioners. You stay in control at every step.¦Agentは単体でも各モジュール内でも動作し、社内の特許実務家が作成した245以上のスキルを備えています。すべてのステップで、主導権はあなたにあります。¦Agent는 단독으로도, 모든 모듈 안에서도 실행되며 사내 특허 실무자가 작성한 245개 이상의 스킬을 갖추고 있습니다. 모든 단계에서 주도권은 사용자에게 있습니다.¦Agent 可獨立運作，也可在任何模組中使用，並具備由我們內部專利實務專家撰寫的 245 項以上技能。每一步都由您掌控。
+Cited, word for word¦一語一句、引用付き¦한 단어까지 인용 근거 제시¦逐字引用，有憑有據
+Every answer traces to the exact passage it came from, one click away.¦すべての回答は、根拠となった箇所までワンクリックでたどれます。¦모든 답변은 근거가 된 정확한 구절까지 클릭 한 번으로 확인할 수 있습니다.¦每個答案都能一鍵追溯到其出處的確切段落。
+Edits you approve¦あなたが承認する編集¦직접 승인하는 수정¦由您核准的修改
+Changes are suggested line by line, for you to accept or reject.¦変更は1行ずつ提案され、承認または却下を選べます。¦변경 사항은 한 줄씩 제안되며, 수락하거나 거절할 수 있습니다.¦變更逐行提出，由您決定接受或拒絕。
+Client-ready output¦そのまま提出できる成果物¦바로 전달할 수 있는 결과물¦可直接交付的成果
+Package the work as a Word, Excel, or PDF file without leaving the platform.¦プラットフォームを離れることなく、Word、Excel、PDFファイルとして出力できます。¦플랫폼을 벗어나지 않고 Word, Excel 또는 PDF 파일로 내보낼 수 있습니다.¦無需離開平台，即可將成果匯出為 Word、Excel 或 PDF 檔案。
+Also available in Claude and ChatGPT. Connects to iManage and NetDocuments.¦ClaudeとChatGPTでも利用可能。iManageおよびNetDocumentsと連携します。¦Claude와 ChatGPT에서도 사용할 수 있으며, iManage 및 NetDocuments와 연동됩니다.¦也可在 Claude 與 ChatGPT 中使用，並可連接 iManage 與 NetDocuments。
+Explore Agent¦Agentを見る¦Agent 살펴보기¦探索 Agent
+Suggested edit · claim 1¦編集の提案 · クレーム1¦수정 제안 · 청구항 1¦修改建議 · 請求項 1
+Reading the disclosure, paragraphs 0031-0036¦発明開示の段落0031-0036を確認しています¦발명 신고서 단락 0031-0036 검토 중¦正在閱讀發明揭露第 0031-0036 段
+Broadens claim 1 to match the sensor embodiments in the disclosure, paragraphs 0031-0036.¦発明開示の段落0031-0036にあるセンサの実施形態に合わせて、クレーム1を拡張します。¦발명 신고서 단락 0031-0036의 센서 실시예에 맞춰 청구항 1을 확장합니다.¦擴大請求項 1 的範圍，以涵蓋發明揭露第 0031-0036 段的感測器實施例。
+Results¦実績¦성과¦成果
+Measured in hours, margin, and¦時間、利益率、そして¦시간, 수익률, 그리고¦以時數、利潤與
+outcomes¦成果で示す¦결과로 증명합니다¦成果衡量
+Read the case studies¦導入事例を読む¦고객 사례 보기¦閱讀客戶案例
+less time on portfolio analysis: 120 patents in 20 hours, about $38K added margin.¦のポートフォリオ分析時間を削減: 120件の特許を20時間で、約3.8万ドルの利益増。¦의 포트폴리오 분석 시간 절감: 특허 120건을 20시간에, 약 3만 8천 달러의 추가 마진.¦的專利組合分析時間節省：20 小時完成 120 件專利，增加約 3.8 萬美元利潤。
+An Am Law 100 firm¦Am Law 100の法律事務所¦Am Law 100 로펌¦Am Law 100 律所
+Hours¦数時間¦몇 시간¦數小時
+not months, for infringement investigations, saving $1K-$5K per detection report.¦で侵害調査を完了。数か月はかかりません。検出レポート1件あたり1,000〜5,000ドルを削減。¦만에 침해 조사 완료. 몇 달이 걸리지 않습니다. 탐지 보고서 1건당 1,000~5,000달러 절감.¦即可完成侵權調查，而非數月，每份偵測報告節省 1,000 至 5,000 美元。
+saved per patent application.¦を特許出願1件あたり削減。¦특허 출원 1건당 절감.¦每件專利申請節省的金額。
+A publicly traded biotech¦上場バイオテック企業¦상장 바이오테크 기업¦上市生技公司
+“When the stakes are high, you need an edge. Patlytics accelerates critical patent workflows with impressive depth ... covering more ground, across dozens of claims.”¦「重要な局面では、優位性が必要です。Patlyticsは、重要な特許ワークフローを驚くべき深さで加速し…数十のクレームにわたって、より広い範囲をカバーします。」¦“중요한 승부일수록 우위가 필요합니다. Patlytics는 핵심 특허 워크플로를 놀라운 깊이로 가속하며 ... 수십 개의 청구항에 걸쳐 더 넓은 범위를 다룹니다.”¦「當事關重大時，您需要優勢。Patlytics 以令人印象深刻的深度加速關鍵專利工作流程……在數十項請求項中涵蓋更廣的範圍。」
+Partner and Co-Chair, AI Practice Group, Quinn Emanuel Urquhart & Sullivan, LLP¦Quinn Emanuel Urquhart & Sullivan, LLP パートナー兼AIプラクティスグループ共同議長¦Quinn Emanuel Urquhart & Sullivan, LLP 파트너 겸 AI 프랙티스 그룹 공동 의장¦Quinn Emanuel Urquhart & Sullivan, LLP 合夥人暨 AI 業務組共同主席
+Built for privileged work¦秘匿特権のある業務のために設計¦비닉특권 업무를 위해 설계¦專為受特權保護的工作打造
+See our security posture¦セキュリティ体制を見る¦보안 체계 보기¦查看我們的安全防護
+Create New¦新規作成¦새로 만들기¦新建
+Home¦ホーム¦홈¦首頁
+Recent Outputs¦最近の出力¦최근 결과물¦最近的產出
+Patent Search¦特許検索¦특허 검색¦專利檢索
+Portal¦ポータル¦포털¦入口網站
+Library¦ライブラリ¦라이브러리¦資料庫
+Shared¦共有¦공유됨¦已共用
+My Drive¦マイドライブ¦내 드라이브¦我的雲端硬碟
+Workspaces¦ワークスペース¦워크스페이스¦工作區
+Wearables portfolio¦ウェアラブル ポートフォリオ¦웨어러블 포트폴리오¦穿戴式裝置專利組合
+Matter 2026-014¦案件 2026-014¦사건 2026-014¦案件 2026-014
+Patents¦特許¦특허¦專利
+Chat History¦チャット履歴¦채팅 기록¦對話紀錄
+Ask anything about your patent work, or type "/" for skills¦特許業務について何でも質問するか、「/」でスキルを呼び出せます¦특허 업무에 대해 무엇이든 질문하거나 "/"를 입력해 스킬을 사용하세요¦詢問任何專利工作相關問題，或輸入「/」使用技能
+Skills¦スキル¦스킬¦技能
+170M+ patents¦1億7,000万件以上の特許¦1억 7천만 건 이상의 특허¦1.7 億件以上專利
+40M+ cases¦4,000万件以上の判例¦4천만 건 이상의 판례¦4,000 萬件以上判例
+Progress¦進捗¦진행 상황¦進度
+Context¦コンテキスト¦컨텍스트¦脈絡
+18 sources¦情報源18件¦출처 18건¦18 個來源`.split('\n').forEach(function(r){r=r.split('¦');if(r.length>3){K.push(r[0]);A.push(r[i])}});
+if(!window.pfL10n){window.pfL10n=function(K,A,L){var M=new Map();K.forEach(function(k,i){if(A[i]!=null)M.set(k,A[i])});function N(s){return s.replace(/\s+/g,' ').trim()}function T(n){var p=n.parentNode;if(!p||p.nodeName==='SCRIPT'||p.nodeName==='STYLE'||p.nodeName==='TEXTAREA')return;var v=n.nodeValue,k=N(v);if(!k)return;var r=M.get(k);if(r===undefined)return;var a=v.match(/^\s*/)[0],b=v.match(/\s*$/)[0];var x=a+r+b;if(x!==v)n.nodeValue=x}function E(el){if(el.tagName==='A'){var h=el.getAttribute('href')||'';if(h.charAt(0)==='/'&&h.charAt(1)!=='/'){var s=h.split('/')[1].split('#')[0].split('?')[0];if(s!=='jp'&&s!=='kr'&&s!=='tw'&&!(h.indexOf('/solutions/')===0&&h.length>11&&!window.pfSolLocal))el.setAttribute('href','/'+L+(h==='/'?'':h))}}}function W(root){if(root.nodeType===3){T(root);return}if(root.nodeType!==1)return;E(root);var it=document.createTreeWalker(root,5),n;while(n=it.nextNode()){if(n.nodeType===3)T(n);else E(n)}}function go(){W(document.body);new MutationObserver(function(ms){ms.forEach(function(mu){if(mu.type==='characterData')T(mu.target);else mu.addedNodes.forEach(W)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}}
+window.pfL10n(K,A,L);
+})();
+</script>
