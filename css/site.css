@@ -171,7 +171,7 @@ html:not(#z) .c2g3{background-size:var(--c2z) var(--c2z),100% var(--c2h,100%),10
 .sol-card .sol-chips p{gap:8px 20px!important}
 .sol-card .sol-chips a{min-height:0!important;padding:0!important;background:none!important;border-radius:0!important;font-size:14px!important;font-weight:600!important;color:#047A48!important;box-shadow:none!important;gap:5px!important}
 .sol-card .sol-chips a::before{display:none!important}
-.sol-card .sol-chips a::after{content:"\2197";transition:transform .25s ease}
+.sol-card .sol-chips a::after{content:"\2197\FE0E";transition:transform .25s ease}
 .sol-card .sol-chips a:hover::after{transform:translate(2px,-2px)}
 
 /* ==== Figure sheets: leader lines, numerals, sheet padding ==== */
@@ -199,7 +199,7 @@ html:not(#z) .c2g3{background-size:var(--c2z) var(--c2z),100% var(--c2h,100%),10
 html:not(#z) .why-stat{border-top:0!important;padding-top:0!important}
 .flex-container>.button-group>a.button-primary{background:#fff!important;border:1px solid #D5DAD6!important}
 .sol-also-chips a,a.pp-chip{background:none!important;border:0!important;padding:0!important;min-height:0!important;color:#047A48!important;font-weight:600!important}
-.sol-also-chips a::after,a.pp-chip::after{content:" \2197"}
+.sol-also-chips a::after,a.pp-chip::after{content:" \2197\FE0E"}
 .sol-also-chips p{gap:8px 22px!important}
 
 /* ==== Figure sheets: frame, product window shadow, figure tag ==== */
